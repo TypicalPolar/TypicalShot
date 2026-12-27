@@ -473,8 +473,8 @@ namespace Greenshot.Base.Core
         [DefaultValue(false)]
         bool IgnoreScreenReader { get; set; }
 
-        [Description("Read the text the applications show in a capture of the screen through UI Automation (exact text and link targets for the text selection, OCR and plugins); OCR adds the text in the rest of the capture. False uses only OCR.")]
-        [DefaultValue(true)]
+        [Description("Read the text the applications show in a capture of the screen through UI Automation (exact text and link targets for the text selection, OCR and plugins); OCR adds the text in the rest of the capture. False, the default, uses only OCR: the text is what the picture shows.")]
+        [DefaultValue(false)]
         bool ReadApplicationText { get; set; }
 
         [Description("Programs TypicalShot never asks through UI Automation (process names without .exe): no text of the application, no areas in the window capture, no snapping. For a program which hangs or is slow when it is asked; its windows are still captured, the OCR reads them.")]

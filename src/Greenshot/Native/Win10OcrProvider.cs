@@ -256,6 +256,33 @@ namespace Greenshot.Plugin.Win10
         }
 
         /// <summary>
+        /// The most pixels an image has after it was enlarged: a region is, not a whole large screen, which would take much longer
+        /// </summary>
+        private const long MaxEnlargedPixels = 6300000;
+
+        /// <summary>
+        /// Around an enlarged image: the engine reads text close to the edge less well
+        /// </summary>
+        private const int EnlargedPadding = 60;
+
+        /// <summary>
+        /// How much the image is scaled for the engine: down when it is larger than the engine takes, up to three times when it is small.
+        /// Of normal screen text (100%) the engine leaves out about one line in eight, enlarged only a few of a hundred.
+        /// </summary>
+        internal static double GetScale(int width, int height, double maxDimension)
+        {
+            double possible = Math.Min((maxDimension - 2 * EnlargedPadding) / width, (maxDimension - 2 * EnlargedPadding) / height);
+            for (double enlarged = 3d; enlarged > 1d; enlarged--)
+            {
+                if (possible >= enlarged && width * enlarged * height * enlarged <= MaxEnlargedPixels)
+                {
+                    return enlarged;
+                }
+            }
+            return Math.Min(1d, Math.Min(maxDimension / width, maxDimension / height));
+        }
+
+        /// <summary>
         /// Map a rect reported by the engine to the coordinates of the original image, removing the padding and the scale
         /// </summary>
         internal static WpfRect ToImageRect(double x, double y, double width, double height, double scale, int paddingX, int paddingY) =>
@@ -269,7 +296,7 @@ namespace Greenshot.Plugin.Win10
             new((bitmapWidth / 2d - paddingX) / scale, (bitmapHeight / 2d - paddingY) / scale);
 
         /// <summary>
-        /// The image the engine reads: a copy of the pixels, scaled down when larger than the engine supports and padded when very small
+        /// The image the engine reads: a copy of the pixels, scaled for the engine (GetScale), with a border when small
         /// </summary>
         private sealed class OcrImage
         {
@@ -324,15 +351,14 @@ namespace Greenshot.Plugin.Win10
             private static OcrImage Create(Image image)
             {
                 // The engine doesn't take images larger than MaxImageDimension (e.g. several monitors side by side): scale those down
-                double maxDimension = OcrEngine.MaxImageDimension;
-                double scale = Math.Min(1d, Math.Min(maxDimension / image.Width, maxDimension / image.Height));
+                double scale = GetScale(image.Width, image.Height, OcrEngine.MaxImageDimension);
                 Bitmap ownBitmap = null;
                 try
                 {
                     Bitmap source;
-                    if (scale < 1d)
+                    if (scale != 1d)
                     {
-                        Log.InfoFormat("Image of {0}x{1} is larger than the OCR supports, scaling it to {2:P0}", image.Width, image.Height, scale);
+                        Log.InfoFormat("Scaling the image of {0}x{1} to {2:P0} for the OCR", image.Width, image.Height, scale);
                         ownBitmap = new Bitmap(Math.Max(1, (int)(image.Width * scale)), Math.Max(1, (int)(image.Height * scale)), PixelFormat.Format32bppPArgb);
                         using var graphics = Graphics.FromImage(ownBitmap);
                         graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
@@ -350,8 +376,9 @@ namespace Greenshot.Plugin.Win10
                         source = ownBitmap = new Bitmap(image);
                     }
 
-                    int paddingX = Math.Max(0, (MinWidth - source.Width) / 2);
-                    int paddingY = Math.Max(0, (MinHeight - source.Height) / 2);
+                    int minPadding = scale > 1d ? EnlargedPadding : 0;
+                    int paddingX = Math.Max(minPadding, (MinWidth - source.Width) / 2);
+                    int paddingY = Math.Max(minPadding, (MinHeight - source.Height) / 2);
                     var softwareBitmap = CopyToSoftwareBitmap(source, paddingX, paddingY);
                     return new OcrImage(softwareBitmap, scale, paddingX, paddingY);
                 }

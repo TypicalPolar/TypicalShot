@@ -118,6 +118,23 @@ namespace Greenshot.Tests.Ocr
         }
 
         [Fact]
+        public void ToLines_ACellGivenTwice_AndDirectionMarks_AreCleanedUp()
+        {
+            var name = new NativeRect(10, 10, 100, 20);
+            var date = new NativeRect(120, 10, 80, 20);
+            var line = Line(
+                new UiAutomationTextWord(name, "very", null), new UiAutomationTextWord(name, "very", null),
+                new UiAutomationTextWord(date, "\u200E12/\u200E26/\u200E2026", null), new UiAutomationTextWord(date, "\u200E12/\u200E26/\u200E2026", null),
+                // The same word next to it is text
+                new UiAutomationTextWord(new NativeRect(210, 10, 60, 20), "very", null)
+            );
+
+            var result = ApplicationText.ToLines(new[] { line }, new NativeRect(0, 0, 500, 100), new List<NativeRect>());
+
+            Assert.Equal("very 12/26/2026 very", Assert.Single(result).Text);
+        }
+
+        [Fact]
         public void ToLines_ColumnsInOneLine_AreSplit()
         {
             var captureBounds = new NativeRect(0, 0, 2000, 600);

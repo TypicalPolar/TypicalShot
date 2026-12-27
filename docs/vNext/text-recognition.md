@@ -28,9 +28,8 @@ recognition*) looks at the picture and works out which letters are where, like a
 OCR reads very well, but not perfectly: tiny, blurry, decorated or underlined text can come out with a wrong letter. Check
 important text (a password, an IBAN, a phone number) before you use it.
 
-Greenshot often doesn't even need to guess: when you capture the screen, it also asks the programs on the screen for the text
-they show (see [where the text comes from](#where-the-text-comes-from)). That text is exact. OCR only fills in what the programs
-don't tell, e.g. text in an image or in a remote desktop.
+TypicalShot can also ask the programs on the screen for the text they show (see [where the text comes from](#where-the-text-comes-from)).
+That text is exact, but it can be more than the picture shows, so it is off unless you switch it on. Greenshot has it on.
 
 ### What Greenshot does with text
 
@@ -62,7 +61,8 @@ Greenshot Light has no OCR.
 
 ## Where the text comes from
 
-Greenshot gets text in two ways and uses both together:
+TypicalShot reads the picture with OCR. When you switch on *Read the text of the programs in a capture through UI Automation* on the
+Expert tab, it uses both ways together:
 
 | | Text from the applications | OCR |
 |---|---|---|
@@ -149,7 +149,7 @@ Without a recognition language no lines are found.
 | RapidOCR plugin settings | *Text recognition model* (`[RapidOcr] Models`) | *Accurate* (default, PP-OCRv6 small) or *Fast* (PP-OCRv6 tiny): about 3 times faster, sometimes loses a space between words or reads an icon as a character. The other model is downloaded at the next OCR. |
 | RapidOCR plugin settings | *Keep the models loaded between recognitions* (`[RapidOcr] KeepModelsLoaded`) | Faster OCR for people who read a lot of text, about 80 MB more memory. |
 | Output tab, *Details in saved images* | *Recognized text, when OCR already ran (private)* | Writes the text into saved images, so they can be found by it. |
-| Expert tab | *Read the text of the programs in a capture through UI Automation* (`[Core] ReadApplicationText`, default on) | Off uses only OCR, e.g. to find out where a wrong text comes from. |
+| Expert tab | *Read the text of the programs in a capture through UI Automation* (`[Core] ReadApplicationText`, default off, on in Greenshot) | Off uses only OCR, so the text is what the picture shows. On gives exact text and link targets, but it can be more than is visible (e.g. a shortened title in full) and in another order. |
 | Expert tab | *Programs Greenshot never asks through UI Automation* (`[Core] UiAutomationExcludedProcesses`) | Process names (with or without `.exe`). Greenshot never asks these programs for their text, their areas in the window capture or snapping; their windows are still captured and OCR reads them. |
 
 ## Privacy
@@ -177,7 +177,7 @@ Without a recognition language no lines are found.
 
 ## Details: text from the applications
 
-When Greenshot captures the screen, it also reads the text the applications show in the capture through UI Automation
+Off by default in TypicalShot. When it is on and Greenshot captures the screen, it also reads the text the applications show in the capture through UI Automation
 (Dapplo.Windows.Automation `UiAutomationText.ReadVisibleTextAsync`). That text is exact, and a link brings its target (the web
 address of a link in a browser, `mailto:` and `tel:` links). OCR only adds text where the applications gave none: text in images,
 remote desktops (Citrix, Remote Desktop, Horizon, Hyper-V, VNC only show pixels here), applications without UI Automation text.
@@ -190,6 +190,8 @@ remote desktops (Citrix, Remote Desktop, Horizon, Hyper-V, VNC only show pixels 
   so the text selection (T), the OCR step and destination, obfuscation and plugins all use them.
 - Only what is visible in the captured pixels: a word counts when its middle isn't covered by another window, password fields and
   text out of view aren't read. Neither the text nor link targets are logged, only counts and times.
+- When a region is selected, only the words in it stay with the capture: a list (e.g. the Explorer) gives a whole row as one line,
+  also the columns outside the selection. A word counts when its middle is in the selection.
 - Not for AI tool captures: windows excluded from AI tools are only blacked out in the pixels.
 - Links keep their target (`OcrWordInfo.LinkTarget`): a web address, an e-mail address (`mailto:`) or a phone number (`tel:`)
   under the visible text, e.g. a link "Download" knows the address it opens.
@@ -198,7 +200,7 @@ remote desktops (Citrix, Remote Desktop, Horizon, Hyper-V, VNC only show pixels 
 - An OCR line which is only partly under application text keeps its other words (a word goes when at least half of it is under
   application text): applications often give only a part of a line, e.g. a link or a code span. Of `see the link for more` with
   only `link` from the application, the OCR keeps `see the` and `for more` as two lines.
-- Expert setting `ReadApplicationText` (Core, default true): false uses only OCR, e.g. to find out where a wrong text comes from.
+- Expert setting `ReadApplicationText` (Core, default false, true in Greenshot): false uses only OCR.
 - Expert setting `UiAutomationExcludedProcesses` (Core, empty by default): process names Greenshot never asks through UI Automation,
   not for the text, not for the areas of the window capture and not for snapping (the log says when a window is skipped).
 

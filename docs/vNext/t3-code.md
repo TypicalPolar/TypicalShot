@@ -19,6 +19,8 @@ image goes back to the choice of the destination.
 ## What it needs
 
 - The T3 Code desktop app, running on the same computer.
+- The text comes only from the pixels of the picture, with everything you drew on it: what isn't visible in it isn't sent. The text
+  TypicalShot reads from the applications themselves (see [text-recognition.md](text-recognition.md)) isn't used here.
 - An OCR engine for the text, see [text-recognition.md](text-recognition.md).
 
 ## When the capture isn't in the message box

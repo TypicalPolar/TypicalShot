@@ -66,7 +66,9 @@ public sealed class T3CodeDestination : DestinationBase
             string text = null;
             if (_asText)
             {
-                var lines = await OcrLines.GetAsync(request.Metadata, request.Source, null, request.Ui, cancellationToken).ConfigureAwait(false);
+                // Only what the picture shows, as it is now with everything drawn on it. The capture can also have text which was read from
+                // the application (more than is visible), or from before something was made unreadable: without its details that isn't used.
+                var lines = await OcrLines.GetAsync(null, request.Source, null, request.Ui, cancellationToken).ConfigureAwait(false);
                 text = string.Join(Environment.NewLine, lines.Select(line => line.Text));
                 if (string.IsNullOrWhiteSpace(text))
                 {

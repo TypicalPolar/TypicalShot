@@ -264,6 +264,22 @@ namespace Greenshot.Base.Interfaces.Ocr
         }
 
         /// <summary>
+        /// What of a line is in the image: the words with their middle in it, the line itself when that are all, null when there are none
+        /// </summary>
+        public static IOcrLineFeature Within(IOcrLineFeature line, NativeSize imageSize)
+        {
+            if (line.Words == null || line.Words.Count == 0)
+            {
+                return line;
+            }
+            var image = new NativeRect(0, 0, imageSize.Width, imageSize.Height);
+            var words = line.Words
+                .Where(word => image.Contains(new NativePoint(word.Bounds.Left + word.Bounds.Width / 2, word.Bounds.Top + word.Bounds.Height / 2)))
+                .ToList();
+            return words.Count == line.Words.Count ? line : words.Count == 0 ? null : PartOf(line, words);
+        }
+
+        /// <summary>
         /// A part of a line: some of its words, joined as the line joins them (without spaces for Chinese and Japanese)
         /// </summary>
         private static IOcrLineFeature PartOf(IOcrLineFeature line, List<OcrWordInfo> words)
@@ -303,8 +319,9 @@ namespace Greenshot.Base.Interfaces.Ocr
             lock (captureDetails.Features)
             {
                 // The lines are moved to the crop area of now, those outside it aren't added
+                int before = captureDetails.Features.Count;
                 captureDetails.AddFeatures(lines, cropAreaWhenFound);
-                var added = lines.Where(line => captureDetails.Features.Contains(line)).Select(line => line.Bounds).ToList();
+                var added = captureDetails.Features.Skip(before).Select(line => line.Bounds).ToList();
                 // OCR lines under it give way; of a line only partly under it the other words stay, in its place
                 int replaced = 0;
                 for (int index = captureDetails.Features.Count - 1; index >= 0; index--)

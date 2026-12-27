@@ -133,7 +133,18 @@ namespace Greenshot.Base.Core
                 {
                     feature.Offset(-cropRectangle.X, -cropRectangle.Y);
                 }
-                Features.RemoveAll(feature => !IsInImage(feature, cropRectangle.Size));
+                for (int index = Features.Count - 1; index >= 0; index--)
+                {
+                    var visible = InImage(Features[index], cropRectangle.Size);
+                    if (visible == null)
+                    {
+                        Features.RemoveAt(index);
+                    }
+                    else
+                    {
+                        Features[index] = visible;
+                    }
+                }
             }
         }
 
@@ -150,16 +161,30 @@ namespace Greenshot.Base.Core
                     {
                         feature.Offset(-dx, -dy);
                     }
-                    if (CropArea.IsEmpty || IsInImage(feature, CropArea.Size))
+                    var visible = CropArea.IsEmpty ? feature : InImage(feature, CropArea.Size);
+                    if (visible != null)
                     {
-                        Features.Add(feature);
+                        Features.Add(visible);
                     }
                 }
             }
         }
 
         /// <summary>
-        /// A feature is in the image when any part of it is: a text line cut by a text selection still gives the words which were selected.
+        /// What of a feature is in the image, null for nothing: of a text line only its words which are in it. An application can give a
+        /// whole row of a list as one line, what is outside the selection must not stay with the capture.
+        /// </summary>
+        private static IDetectedFeature InImage(IDetectedFeature feature, NativeSize imageSize)
+        {
+            if (!IsInImage(feature, imageSize))
+            {
+                return null;
+            }
+            return feature is Interfaces.Plugin.IOcrLineFeature line ? Interfaces.Ocr.OcrLines.Within(line, imageSize) : feature;
+        }
+
+        /// <summary>
+        /// A feature is in the image when any part of it is.
         /// Windows always stay, they are where the selection snaps to.
         /// Text lines are in it when the rotated text is, not only the rectangle around it.
         /// </summary>
