@@ -24,6 +24,7 @@ using System;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
+using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -158,6 +159,54 @@ namespace Greenshot.Base.Wpf
             }
 
             return item;
+        }
+
+        /// <summary>
+        /// Let a left click on an item with a sub menu run its own action, WPF only opens the sub menu. Pointing at the item still opens the
+        /// sub menu, and so do the keyboard and touch (which can't point).
+        /// </summary>
+        /// <param name="item">An item of <see cref="CreateItem"/> with an action</param>
+        public static void MakeHeaderClickable(MenuItem item)
+        {
+            bool pressed = false;
+            item.PreviewMouseDown += (sender, args) => pressed = IsClickOnHeader(item, args);
+            item.PreviewMouseUp += (sender, args) =>
+            {
+                bool isClick = pressed && IsClickOnHeader(item, args);
+                pressed = false;
+                if (!isClick)
+                {
+                    return;
+                }
+
+                args.Handled = true;
+                var menu = FindContextMenu(item);
+                item.RaiseEvent(new RoutedEventArgs(MenuItem.ClickEvent, item));
+                if (menu != null && !item.StaysOpenOnClick)
+                {
+                    menu.IsOpen = false;
+                }
+            };
+        }
+
+        /// <summary>
+        /// True for the left mouse button on the item itself, not on its sub menu. Without sub items WPF raises the click.
+        /// </summary>
+        private static bool IsClickOnHeader(MenuItem item, MouseButtonEventArgs args)
+        {
+            if (args.ChangedButton != MouseButton.Left || args.StylusDevice != null || !item.HasItems)
+            {
+                return false;
+            }
+
+            // The sub menu has a window of its own: from there the visual tree doesn't lead to the item
+            var element = args.OriginalSource as DependencyObject;
+            while (element is Visual && !(element is MenuItem))
+            {
+                element = VisualTreeHelper.GetParent(element);
+            }
+
+            return ReferenceEquals(element, item);
         }
 
         /// <summary>

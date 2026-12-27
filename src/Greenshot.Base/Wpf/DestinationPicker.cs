@@ -25,6 +25,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
@@ -82,8 +83,16 @@ namespace Greenshot.Base.Wpf
             _ = picked.Task.ContinueWith(_ => registration.Dispose(), TaskScheduler.Default);
 
             // Closed in any other way (e.g. Escape): declined. WPF raises the Click of an item only after the menu closed and rendered,
-            // so the decline waits until after that.
-            menu.Closed += (_, _) => _ = menu.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() => picked.TrySetResult(null)));
+            // so the decline waits until after that. The action of a clicked item can come even later (when the window of the menu is gone).
+            bool clicked = false;
+            menu.AddHandler(MenuItem.ClickEvent, new RoutedEventHandler((_, _) => clicked = true), true);
+            menu.Closed += (_, _) => _ = menu.Dispatcher.BeginInvoke(DispatcherPriority.Background, new Action(() =>
+            {
+                if (!clicked)
+                {
+                    picked.TrySetResult(null);
+                }
+            }));
             menu.KeyDown += (_, args) =>
             {
                 // Only reaches the menu when no sub menu used it
@@ -176,6 +185,10 @@ namespace Greenshot.Base.Wpf
                 AutomationProperties.SetName(placeholder, Texts.Core.AccessibleLoading);
                 placeholder.IsEnabled = false;
                 item.Items.Add(placeholder);
+                if (!descriptor.UseDynamicsOnly)
+                {
+                    ThemedMenu.MakeHeaderClickable(item);
+                }
                 AddDynamicDestinationsAsync(item, target, captureDetails, onClick).FireAndLog($"Dynamic destinations of {destination.Designation}", Log);
             }
 
@@ -217,7 +230,8 @@ namespace Greenshot.Base.Wpf
 
                 if (!destination.Descriptor.UseDynamicsOnly)
                 {
-                    // A sub menu header can't be clicked, the destination itself (e.g. a new document) is the first sub item
+                    // A click on the item uses the destination itself (e.g. a new document). It is also the first sub item: the keyboard and
+                    // touch open the sub menu
                     item.Items.Add(CreateItem(destination, captureDetails, onClick, false));
                     item.Items.Add(ThemedMenu.CreateSeparator());
                 }

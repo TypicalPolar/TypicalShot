@@ -2897,6 +2897,43 @@ namespace Greenshot.Editor.Forms
             }
 
             propertiesToolStrip.ResumeLayout();
+            UpdatePropertiesBarVisibility();
+        }
+
+        // Control.Visible is false for every control of a window which isn't shown yet, so it doesn't tell this
+        private bool _propertiesBarHidden;
+
+        /// <summary>
+        /// The properties bar has no place in the window while there is nothing to show in it. It stays, even empty, as long as the
+        /// capture has an element with properties: selecting that element would show the bar again, and the canvas would move under
+        /// the mouse in the middle of a click or drag.
+        /// </summary>
+        private void UpdatePropertiesBarVisibility()
+        {
+            if (_surface == null)
+            {
+                return;
+            }
+
+            bool needed = propertiesToolStrip.Items.Cast<ToolStripItem>().Any(item => item.Available && item is not ToolStripSeparator)
+                          || _surface.Elements.OfType<DrawableContainer>().Any(element => element.GetFields().Count > 0);
+            if (needed != _propertiesBarHidden)
+            {
+                return;
+            }
+
+            _propertiesBarHidden = !needed;
+            propertiesToolStrip.Visible = needed;
+            if (needed)
+            {
+                // The panel forgets the row of a hidden tool strip and shows it above the others: put the rows in their order again
+                var topPanel = topToolStripContainer.TopToolStripPanel;
+                topPanel.Join(menuStrip1, 0);
+                topPanel.Join(destinationsToolStrip, 1);
+                topPanel.Join(propertiesToolStrip, 2);
+            }
+
+            AlignCanvasPositionAfterResize();
         }
 
         private void HideToolstripItems()
@@ -3540,8 +3577,20 @@ namespace Greenshot.Editor.Forms
             return new Size(newWidth, newHeight);
         }
 
+        /// <summary>
+        /// The part of the window which isn't canvas. Includes the properties bar when it's hidden: a window which fits the capture
+        /// still fits, without scroll bars, when a tool shows the bar.
+        /// </summary>
         private Size GetChromeSize()
-            => Size - panel1.ClientSize;
+        {
+            var chromeSize = Size - panel1.ClientSize;
+            if (_propertiesBarHidden)
+            {
+                chromeSize.Height += Math.Max(propertiesToolStrip.Height, propertiesToolStrip.MinimumSize.Height);
+            }
+
+            return chromeSize;
+        }
 
         /// <summary>
         /// Compute a size that the form can take without getting out of working area of the screen.

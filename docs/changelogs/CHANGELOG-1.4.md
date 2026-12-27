@@ -38,7 +38,15 @@ Continuous builds are automatically created for every commit to the `main` branc
 - The installer installs all plugins, the ones you don't choose are only switched off: switch them on later in the settings, without the installer
 - **Restart now** on the Plugins tab saves the settings and restarts Greenshot, so a change applies right away
 
+#### Destination picker
+
+**A click on an entry with a sub menu uses it**
+- *Open in image editor*, *Send to printer* and the Office destinations work with one click, pointing at them still opens the sub menu
+
 #### 🎨 Editor Enhancements
+
+**No empty row above the tabs**
+- The bar with the properties of the tools is hidden while there is nothing to show in it, e.g. for a new capture. It stays once something with properties is drawn, so the image doesn't move while you select
 
 **Tabs in the editor**
 - An editor window can show several captures as tabs, like a browser

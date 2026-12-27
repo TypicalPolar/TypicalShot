@@ -531,7 +531,8 @@ All of these are in the `[Core]` section, unless said otherwise.
   turned off or on in between (Greenshot recognizes a monitor by its device path, which stays the same until it is plugged into
   another port).
 - **Destination picker:** every destination has a fixed letter, underlined in the menu (for example `C` for the clipboard, `S` to
-  save). The letter stays the same whatever other destinations are there, so you can learn it.
+  save). The letter stays the same whatever other destinations are there, so you can learn it. A click on an entry with a sub menu
+  uses the entry itself: *Open in image editor* opens a new editor, pointing at it offers the open ones.
 - **Animations:** with *Animation effects* off in Windows (Settings, Accessibility, Visual effects) the selection, the zoomer and the
   panels jump to their place instead of sliding, as in a remote desktop session.
 - **High contrast:** with a contrast theme of Windows the selection, the rulers and the crosshair use the colors of that theme.
