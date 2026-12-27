@@ -38,6 +38,8 @@
                     <TextBlock Text="{wpf:Text T3Code.RecognizedText}" TextWrapping="Wrap" Margin="0,0,0,4"/>
                     <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="150"
                              VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{wpf:Text T3Code.RecognizedText}"/>
+                    <TextBlock Text="{Binding Hint, Mode=OneTime}" TextWrapping="Wrap" Opacity="0.8" Margin="0,4,0,0"
+                               Visibility="{Binding HasHint, Converter={StaticResource BoolToVisibility}, Mode=OneTime}"/>
                 </StackPanel>
 
                 <StackPanel Grid.Row="1" Margin="0,0,0,8">

@@ -20,14 +20,12 @@
  */
 
 using System;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Greenshot.Base.Core;
 using Greenshot.Base.Core.Enums;
 using Greenshot.Base.Core.FileFormat;
 using Greenshot.Base.Interfaces;
-using Greenshot.Base.Interfaces.Ocr;
 using Greenshot.Base.Interfaces.Plugin;
 using Greenshot.Base.Languages;
 using Greenshot.Plugin.T3Code.Api;
@@ -45,12 +43,14 @@ public sealed class T3CodeDestination : DestinationBase
     private readonly bool _asText;
     private readonly T3CodeClient _client;
     private readonly IT3CodeConfiguration _configuration;
+    private readonly T3TextReader _reader;
 
     internal T3CodeDestination(bool asText, T3CodeClient client, IT3CodeConfiguration configuration)
     {
         _asText = asText;
         _client = client;
         _configuration = configuration;
+        _reader = new T3TextReader(configuration);
     }
 
     public override string Designation => _asText ? "T3CodeText" : "T3CodeImage";
@@ -63,20 +63,17 @@ public sealed class T3CodeDestination : DestinationBase
         var texts = Texts.Get<IT3CodeLanguage>();
         try
         {
-            string text = null;
+            string text = null, hint = null;
             if (_asText)
             {
-                // Only what the picture shows, as it is now with everything drawn on it. The capture can also have text which was read from
-                // the application (more than is visible), or from before something was made unreadable: without its details that isn't used.
-                var lines = await OcrLines.GetAsync(null, request.Source, null, request.Ui, cancellationToken).ConfigureAwait(false);
-                text = string.Join(Environment.NewLine, lines.Select(line => line.Text));
+                (text, hint) = await _reader.ReadAsync(request.Source, request.Ui, cancellationToken).ConfigureAwait(false);
                 if (string.IsNullOrWhiteSpace(text))
                 {
                     return ExportResult.Failed(texts.NoText);
                 }
             }
 
-            var choice = await request.Ui.ShowDialogAsync(new T3SendViewModel(text, _client.GetTargetsAsync, _configuration), cancellationToken).ConfigureAwait(false);
+            var choice = await request.Ui.ShowDialogAsync(new T3SendViewModel(text, _client.GetTargetsAsync, _configuration, hint), cancellationToken).ConfigureAwait(false);
             if (choice == null)
             {
                 // The image: like every cancelled export, another destination can be picked

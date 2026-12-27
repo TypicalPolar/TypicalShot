@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Drawing;
 using System.IO;
@@ -29,8 +30,13 @@ using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
+using Dapplo.Windows.Common.Structs;
 using Greenshot.Base.Core;
 using Greenshot.Base.Core.Enums;
+using Greenshot.Base.Interfaces;
+using Greenshot.Base.Interfaces.Ocr;
+using Greenshot.Base.Interfaces.Plugin;
+using Greenshot.Base.Threading;
 using Greenshot.Plugin.T3Code;
 using Greenshot.Plugin.T3Code.Api;
 using Greenshot.Plugin.T3Code.ViewModels;
@@ -58,7 +64,8 @@ namespace Greenshot.Tests.Plugins
         public T3CodeTests() => TestEnvironment.EnsureInitialized();
 
         private static T3SendViewModel NewViewModel(IT3CodeConfiguration configuration, string text = null) =>
-            new T3SendViewModel(text, _ => Task.FromResult(T3Target.Parse(Snapshot, "env")), configuration);
+            new T3SendViewModel(text, _ => Task.FromResult(T3Target.Parse(Snapshot, "env")), configuration,
+                text == null ? null : "RapidOcr would read this more accurately. Switch on the plugin RapidOcr on the Plugins tab of the settings.");
 
         [Fact]
         public void Parse_ProjectsAndThreads_LatestFirst_ANewThreadPerProject()
@@ -158,6 +165,151 @@ namespace Greenshot.Tests.Plugins
 
                 window.Close();
             });
+        }
+
+        [Fact]
+        public async Task TextReader_UsesTheEngineOfTheSetting()
+        {
+            var rapid = new FakeEngine { IsReady = true };
+            var (text, hint) = await Read(new T3TextReader(Defaults(), () => new[] { rapid }, () => InlineUiDispatcher.Instance));
+            Assert.Equal("first" + Environment.NewLine + "second", text);
+            Assert.Null(hint);
+            Assert.Equal(0, rapid.Questions);
+        }
+
+        [Fact]
+        public async Task TextReader_NotDownloaded_AsksOncePerStart_AndSaysSo()
+        {
+            var rapid = new FakeEngine();
+            var reader = new T3TextReader(Defaults(), () => new[] { rapid }, () => InlineUiDispatcher.Instance);
+            Assert.Contains("isn't downloaded", (await Read(reader)).Hint);
+            Assert.Contains("isn't downloaded", (await Read(reader)).Hint);
+            Assert.Equal(1, rapid.Questions);
+            Assert.Equal(0, rapid.Reads);
+
+            // Downloaded meanwhile, e.g. chosen in the settings
+            rapid.IsReady = true;
+            Assert.Null((await Read(reader)).Hint);
+            Assert.Equal(1, rapid.Reads);
+        }
+
+        [Fact]
+        public async Task TextReader_DownloadAccepted_ReadsThisCapture()
+        {
+            var rapid = new FakeEngine { Accepts = true };
+            var (text, hint) = await Read(new T3TextReader(Defaults(), () => new[] { rapid }, () => InlineUiDispatcher.Instance));
+            Assert.StartsWith("first", text);
+            Assert.Null(hint);
+        }
+
+        [Fact]
+        public async Task TextReader_DamagedFiles_AnotherEngineReads()
+        {
+            var rapid = new FakeEngine { IsReady = true, BreaksWhileReading = true };
+            var (_, hint) = await Read(new T3TextReader(Defaults(), () => new[] { rapid }, () => InlineUiDispatcher.Instance));
+            Assert.NotNull(hint);
+        }
+
+        [Fact]
+        public async Task TextReader_PluginSwitchedOff_SaysSo_NoEngineSet_SaysNothing()
+        {
+            var configuration = Defaults();
+            var reader = new T3TextReader(configuration, Array.Empty<IOcrEngine>, () => InlineUiDispatcher.Instance);
+            Assert.Contains("Switch on the plugin RapidOcr", (await Read(reader)).Hint);
+            configuration.OcrEngine = "";
+            Assert.Null((await Read(reader)).Hint);
+        }
+
+        [Fact]
+        public async Task TextReader_NobodyToAsk_DoesntAsk()
+        {
+            var rapid = new FakeEngine { Accepts = true };
+            var reader = new T3TextReader(Defaults(), () => new[] { rapid }, () => InlineUiDispatcher.Instance);
+            using var picture = new PictureSource();
+            await reader.ReadAsync(picture, new HeadlessUserInteraction(), CancellationToken.None);
+            Assert.Equal(0, rapid.Questions);
+        }
+
+        private static T3CodeConfigurationImpl Defaults()
+        {
+            var configuration = new T3CodeConfigurationImpl();
+            configuration.ResetToDefaults();
+            return configuration;
+        }
+
+        private static async Task<(string Text, string Hint)> Read(T3TextReader reader)
+        {
+            using var picture = new PictureSource();
+            return await reader.ReadAsync(picture, new SomeUser(), CancellationToken.None);
+        }
+
+        private sealed class PictureSource : IExportSource
+        {
+            public bool IsModified => false;
+            public Task<IImageLease> RenderAsync(SurfaceOutputSettings settings, CancellationToken cancellationToken) => Task.FromResult<IImageLease>(new Lease());
+            public Task<EncodedImage> EncodeAsync(SurfaceOutputSettings settings, CancellationToken cancellationToken) => throw new NotSupportedException();
+            public Task<T> UseSurfaceAsync<T>(Func<ISurface, T> use, CancellationToken cancellationToken) => throw new NotSupportedException();
+
+            public void Dispose()
+            {
+            }
+
+            private sealed class Lease : IImageLease
+            {
+                public Image Image { get; } = new Bitmap(60, 40);
+                public void Dispose() => Image.Dispose();
+            }
+        }
+
+        private sealed class SomeUser : IUserInteraction
+        {
+            public bool IsInteractive => true;
+            public Task<T> RunWithProgressAsync<T>(string title, Func<IProgress<ProgressInfo>, CancellationToken, Task<T>> work, CancellationToken cancellationToken) => work(new Progress<ProgressInfo>(), cancellationToken);
+            public Task NotifyAsync(Notification notification) => Task.CompletedTask;
+            public Task<SurfaceOutputSettings> PromptOutputSettingsAsync(SurfaceOutputSettings current, CancellationToken cancellationToken) => throw new NotSupportedException();
+            public Task<string> PickSaveFileAsync(SaveFileRequest request, CancellationToken cancellationToken) => throw new NotSupportedException();
+            public Task<string> PickOpenFileAsync(CancellationToken cancellationToken) => throw new NotSupportedException();
+            public Task<IDestination> PickDestinationAsync(IReadOnlyList<IDestination> choices, ICaptureDetails captureDetails, CancellationToken cancellationToken) => throw new NotSupportedException();
+            public Task<TResult> ShowDialogAsync<TResult>(IDialogViewModel<TResult> viewModel, CancellationToken cancellationToken) => throw new NotSupportedException();
+            public Task<bool?> ConfirmAsync(string title, string message, bool isError, CancellationToken cancellationToken) => throw new NotSupportedException();
+        }
+
+        private sealed class FakeEngine : IOcrEngine
+        {
+            public string Id => "RapidOcr";
+            public string DisplayName => Id;
+            public bool IsReady { get; set; }
+            public bool Accepts { get; set; }
+            public bool BreaksWhileReading { get; set; }
+            public int Questions { get; private set; }
+            public int Reads { get; private set; }
+
+            public Task<bool> PrepareAsync(IntPtr owner, bool isChosen, CancellationToken cancellationToken)
+            {
+                Questions++;
+                IsReady = Accepts;
+                return Task.FromResult(Accepts);
+            }
+
+            public Task<List<IOcrLineFeature>> DoOcrAsync(Image image, string languageTag = null)
+            {
+                Reads++;
+                if (BreaksWhileReading)
+                {
+                    IsReady = false;
+                    return Task.FromResult(new List<IOcrLineFeature>());
+                }
+
+                return Task.FromResult(new[] { "first", "second" }
+                    .Select(text => (IOcrLineFeature)new DetectedOcrLine(NativeRect.Empty, text, new List<OcrWordInfo>())).ToList());
+            }
+
+            public Task<List<IOcrLineFeature>> DoOcrAsync(ISurface surface, string languageTag = null) => throw new NotSupportedException();
+
+            public Task<List<IOcrLineFeature>> DoOcrAsync(Image image, IReadOnlyList<NativeRect> parts, IProgress<OcrProgress> progress,
+                Func<IReadOnlyList<NativeRect>> knownText, Func<NativeRect?> neededArea, string languageTag = null, CancellationToken cancellationToken = default) => throw new NotSupportedException();
+
+            public IList<OcrLanguage> GetAvailableLanguages() => new List<OcrLanguage>();
         }
 
         /// <summary>

@@ -35,4 +35,8 @@ public interface IT3CodeConfiguration : IIniSection
     [Description("Also list the settled threads")]
     [DefaultValue(false)]
     bool ShowSettled { get; set; }
+
+    [Description("What reads the text for a message: the id of an OCR engine (RapidOcr or Windows). Empty: the one chosen for text recognition in the settings.")]
+    [DefaultValue("RapidOcr")]
+    string OcrEngine { get; set; }
 }

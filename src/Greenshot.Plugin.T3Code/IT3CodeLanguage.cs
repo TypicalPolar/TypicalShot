@@ -41,6 +41,16 @@ namespace Greenshot.Plugin.T3Code
         string DraftHint { get; }
 
         /// <summary>
+        /// {0} would read this more accurately, but it isn't downloaded. TypicalShot offers the download again after a restart.
+        /// </summary>
+        string EngineNotReady { get; }
+
+        /// <summary>
+        /// {0} would read this more accurately. Switch on the plugin {0} on the Plugins tab of the settings.
+        /// </summary>
+        string EngineSwitchedOff { get; }
+
+        /// <summary>
         /// T3 Code did not answer as expected, maybe after an update of T3 Code: {0}
         /// </summary>
         string Failed { get; }

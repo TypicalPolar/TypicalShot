@@ -131,7 +131,8 @@ one line per text line. It uses the text the capture already has, else it runs O
 | Rotated text | yes, one angle per capture | yes, per line |
 
 Every OCR of Greenshot uses the chosen engine: capturing text (`T`), the OCR destination, the OCR and text steps of recipes, the
-text of the editor (blur strength, Redact Text).
+text of the editor (blur strength, Redact Text). *Send to T3 Code as text* is the exception: it uses RapidOCR when it can, whatever is
+chosen here ([t3-code.md](t3-code.md#what-it-needs)).
 
 **Windows OCR** needs a language installed in Windows (*Settings*, *Time & language*, *Language & region*, add a language with its
 text recognition). Greenshot's *Language of the text* chooses which one it reads, *Automatic* follows the Windows language settings.

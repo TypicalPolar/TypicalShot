@@ -86,8 +86,9 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
     private string _search = "";
     private string _message;
 
-    public T3SendViewModel(string text, Func<CancellationToken, Task<IReadOnlyList<T3Target>>> load, IT3CodeConfiguration configuration)
+    public T3SendViewModel(string text, Func<CancellationToken, Task<IReadOnlyList<T3Target>>> load, IT3CodeConfiguration configuration, string hint = null)
     {
+        Hint = hint;
         IsText = text != null;
         _text = text;
         _load = load;
@@ -97,6 +98,13 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
     public event PropertyChangedEventHandler PropertyChanged;
 
     public bool IsText { get; }
+
+    /// <summary>
+    /// How the text could be read better, null: nothing to say
+    /// </summary>
+    public string Hint { get; }
+
+    public bool HasHint => !string.IsNullOrEmpty(Hint);
     public string WindowTitle => IsText ? Texts.Get<IT3CodeLanguage>().TextTitle : Texts.Get<IT3CodeLanguage>().ImageTitle;
 
     public string CancelText => IsText ? Texts.Get<IT3CodeLanguage>().Discard : Texts.Core.Cancel;

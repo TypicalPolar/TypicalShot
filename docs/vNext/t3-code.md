@@ -21,7 +21,10 @@ image goes back to the choice of the destination.
 - The T3 Code desktop app, running on the same computer.
 - The text comes only from the pixels of the picture, with everything you drew on it: what isn't visible in it isn't sent. The text
   TypicalShot reads from the applications themselves (see [text-recognition.md](text-recognition.md)) isn't used here.
-- An OCR engine for the text, see [text-recognition.md](text-recognition.md).
+- For the text: RapidOCR, the most accurate engine TypicalShot has. Its plugin must be switched on (*Settings*, *Plugins*), and the
+  first *Send to T3 Code as text* offers its download, about 30 MB. After *Not now* the next offer comes after a restart. Without
+  RapidOCR the engine chosen for text recognition in the settings (Windows OCR by default) reads the text, and the window says so.
+  See [text-recognition.md](text-recognition.md).
 
 ## When the capture isn't in the message box
 
@@ -41,4 +44,5 @@ T3 Code has no official way for another program to do this, so an update of T3 C
 3. `T3CodeComposer` waits with UI Automation until the window shows the thread, then presses Ctrl+V. A message which isn't sent exists
    only in the window of T3 Code, the server can't add to it.
 
-The settings are `LastTarget` and `ShowSettled` in the `[T3Code]` section of `greenshot.ini`. The texts are only in English for now.
+The settings are in the `[T3Code]` section of `greenshot.ini`: `LastTarget`, `ShowSettled` and `OcrEngine` (`RapidOcr` by default,
+`Windows`, or empty for the engine chosen for text recognition in the settings). The texts are only in English for now.

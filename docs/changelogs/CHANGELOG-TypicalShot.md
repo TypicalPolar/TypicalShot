@@ -18,7 +18,7 @@ Based on Greenshot 1.4.577.
 **Recognized text is what the picture shows**
 - Greenshot also reads the text of a capture from the applications (UI Automation). TypicalShot has that switched off: it can give more than is visible, and in another order. *Read the text of the programs in a capture through UI Automation* on the Expert tab switches it on
 - When it is on: of a line which goes past the selection only the words in the selection stay. Before, all of it was kept, e.g. the date and the size next to a file name
-- *Send to T3 Code as text* only reads the picture itself
+- *Send to T3 Code as text* only reads the picture itself, with RapidOCR: it is more accurate than Windows OCR, which still reads the text when RapidOCR is switched off or not downloaded
 
 **Windows OCR leaves out fewer lines in small captures**
 - Regions are enlarged for the OCR, which often skipped whole lines of text at the normal size (100% scaling)
