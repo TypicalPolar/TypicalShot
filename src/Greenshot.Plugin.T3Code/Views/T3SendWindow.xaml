@@ -1,0 +1,83 @@
+<Window x:Class="Greenshot.Plugin.T3Code.Views.T3SendWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wpf="clr-namespace:Greenshot.Base.Wpf;assembly=Greenshot.Base"
+        Title="{Binding WindowTitle, Mode=OneWay}"
+        Width="560" Height="560" MinWidth="380" MinHeight="380"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanResize"
+        Topmost="True"
+        Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BackgroundBrush}"
+        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"
+        WindowStyle="None">
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border BorderBrush="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BorderBrush}" BorderThickness="1">
+        <DockPanel>
+            <wpf:ThemedTitleBar DockPanel.Dock="Top"/>
+
+            <Grid Margin="16,10,16,16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <StackPanel Grid.Row="0" Margin="0,0,0,12" Visibility="{Binding IsText, Converter={StaticResource BoolToVisibility}, Mode=OneTime}">
+                    <TextBlock Text="{wpf:Text T3Code.RecognizedText}" TextWrapping="Wrap" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding Text, UpdateSourceTrigger=PropertyChanged}" AcceptsReturn="True" TextWrapping="Wrap" Height="150"
+                             VerticalContentAlignment="Top" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="{wpf:Text T3Code.RecognizedText}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Row="1" Margin="0,0,0,8">
+                    <TextBlock Text="{wpf:Text T3Code.Search}" Margin="0,0,0,4"/>
+                    <TextBox x:Name="SearchBox" Text="{Binding Search, UpdateSourceTrigger=PropertyChanged}" PreviewKeyDown="SearchBox_PreviewKeyDown"
+                             AutomationProperties.Name="{wpf:Text T3Code.Search}"/>
+                </StackPanel>
+
+                <ListBox x:Name="TargetList" Grid.Row="2" SelectedItem="{Binding Selected}" MouseDoubleClick="TargetList_MouseDoubleClick"
+                         Style="{StaticResource ThemeListBox}" ItemContainerStyle="{StaticResource ThemeListBoxItem}"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="{Binding WindowTitle, Mode=OneWay}">
+                    <ListBox.GroupStyle>
+                        <GroupStyle>
+                            <GroupStyle.HeaderTemplate>
+                                <DataTemplate>
+                                    <TextBlock Text="{Binding Name}" FontWeight="SemiBold" Margin="6,8,6,2"/>
+                                </DataTemplate>
+                            </GroupStyle.HeaderTemplate>
+                        </GroupStyle>
+                    </ListBox.GroupStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel Margin="8,2">
+                                <TextBlock DockPanel.Dock="Right" Text="{Binding Details, Mode=OneTime}" Opacity="0.7" Margin="12,0,0,0"/>
+                                <TextBlock Text="{Binding Title, Mode=OneTime}" TextTrimming="CharacterEllipsis"/>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <TextBlock Grid.Row="2" Text="{Binding Message}" TextWrapping="Wrap" Margin="12" IsHitTestVisible="False"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
+
+                <CheckBox Grid.Row="3" Content="{wpf:Text T3Code.ShowSettled}" IsChecked="{Binding ShowSettled}" Margin="0,8,0,0"/>
+                <TextBlock Grid.Row="4" Text="{wpf:Text T3Code.DraftHint}" TextWrapping="Wrap" Opacity="0.8" Margin="0,8,0,0"/>
+
+                <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                    <Button Content="{wpf:Text T3Code.Send}" Style="{StaticResource PrimaryButtonStyle}" IsDefault="True" IsEnabled="{Binding CanSend}" Margin="0,0,6,0" Click="Send_Click"/>
+                    <Button Content="{Binding CancelText, Mode=OneTime}" Style="{StaticResource SecondaryButtonStyle}" IsCancel="True"/>
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+    </Border>
+</Window>

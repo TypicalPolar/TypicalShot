@@ -16,6 +16,7 @@ work differently there, and they can still change before the release. The docume
 | [external-commands.md](external-commands.md) | External commands: handing a capture to another program, sharing a command as a file |
 | [custom-uploader.md](custom-uploader.md) | Uploading to a service of your choice with an uploader file (.sxcu) |
 | [image-search.md](image-search.md) | Searching the web for a capture with Bing or Yandex (beta) |
+| [t3-code.md](t3-code.md) | Adding a capture, or the text in it, to a message in T3 Code |
 | [editor-panels.md](editor-panels.md) | The panel area of the editor: the Selection panel with size, position and the emoji picker |
 | [stamps.md](stamps.md) | Stamps: small images to insert into the editor or give to other programs |
 | [greenboard.md](greenboard.md) | GreenBoard (beta): draw on the screen and point at it while presenting |

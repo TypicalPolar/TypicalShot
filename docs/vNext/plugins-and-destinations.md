@@ -79,6 +79,7 @@ plugin is only available while the plugin is loaded, blocking the plugin blocks 
 | `Office` | `Outlook`, `Word`, `Excel`, `Powerpoint`, `OneNote` |
 | `Pdf` | `Pdf` |
 | `RecipeEditor` | none |
+| `T3Code` | `T3CodeImage`, `T3CodeText` |
 | `Zxing` | `ZxingQrDestination` |
 
 Jira and Confluence were two plugins until 1.4 and are one now, `Atlassian`. In the plugin lists their old names still work and

@@ -38,6 +38,10 @@ Continuous builds are automatically created for every commit to the `main` branc
 - The installer installs all plugins, the ones you don't choose are only switched off: switch them on later in the settings, without the installer
 - **Restart now** on the Plugins tab saves the settings and restarts Greenshot, so a change applies right away
 
+**Send to T3 Code, as image or as text**
+- Two new destinations add a capture, or the text the OCR finds in it, to the message box of a T3 Code thread. The text is shown first, to correct, send or discard it
+- Pick the thread in a list with search, or start a new thread in a project. The message waits in T3 Code until you send it (see docs/vNext/t3-code.md)
+
 #### Capture
 
 **Show or hide the keys from the settings**

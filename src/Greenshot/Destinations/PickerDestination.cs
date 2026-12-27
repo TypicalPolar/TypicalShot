@@ -61,6 +61,11 @@ namespace Greenshot.Destinations
                     return result.WithTarget(result.Target ?? picked.Descriptor.DisplayName).WithExportedBy(result.ExportedBy ?? picked);
                 }
 
+                if (result == ExportResult.Discarded)
+                {
+                    return result;
+                }
+
                 // Export cancelled or failed: show the problem, and the picker again
                 await ExportResultHandler.ApplyAsync(picked, result, request.Source, cancellationToken).ConfigureAwait(false);
             }
