@@ -118,7 +118,7 @@ namespace Greenshot.Recipes
             }
 
             RemoveRecipeFileFromConfig(filePath);
-            Log.InfoFormat("Removed the recipe file '{0}' from Greenshot, the file stays", filePath);
+            Log.InfoFormat("Removed the recipe file '{0}' from TypicalShot, the file stays", filePath);
             NotifyRecipesChanged();
         }
 
@@ -342,7 +342,7 @@ namespace Greenshot.Recipes
                 {
                     DropExtension(extension.Id);
                 }
-                Log.InfoFormat("Recipe file '{0}' was changed outside Greenshot, asking for approval.", fullPath);
+                Log.InfoFormat("Recipe file '{0}' was changed outside TypicalShot, asking for approval.", fullPath);
                 LoadRecipeFromFile(fullPath, interactiveApproval: true, forceApprovalPrompt: false);
             }
             catch (Exception ex)

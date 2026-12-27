@@ -88,7 +88,7 @@ namespace Greenshot.Plugins.ViewModels
         }
 
         /// <summary>
-        /// The plugin's file has a valid signature with the same certificate as Greenshot.exe
+        /// The plugin's file has a valid signature with the same certificate as TypicalShot.exe
         /// </summary>
         public bool IsSignedLikeGreenshot
         {

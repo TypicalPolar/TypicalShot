@@ -333,7 +333,7 @@ namespace Greenshot.Base.Controls
                 return null;
             }
 
-            string title = string.IsNullOrWhiteSpace(_captureDetails.Title) ? "Greenshot" : _captureDetails.Title.Trim();
+            string title = string.IsNullOrWhiteSpace(_captureDetails.Title) ? "TypicalShot" : _captureDetails.Title.Trim();
             string time = _captureDetails.DateTime.ToString("T", CultureInfo.CurrentCulture);
             string format = Texts.Core.SaveAsCaptureTitle;
             try

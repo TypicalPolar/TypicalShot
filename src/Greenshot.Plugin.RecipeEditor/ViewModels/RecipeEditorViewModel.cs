@@ -2487,7 +2487,7 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
                 case WellKnownStepTypes.RecordVideo:
                     dict["SourceType"] = "ActiveWindow";
                     dict["UntilWindowCloses"] = true;
-                    dict["OutputDirectory"] = @"%USERPROFILE%\Videos\Greenshot";
+                    dict["OutputDirectory"] = @"%USERPROFILE%\Videos\TypicalShot";
                     dict["FilenamePattern"] = "Recording_{yyyyMMdd_HHmmss}.mp4";
                     dict["Preset"] = "Balanced";
                     dict["Format"] = "Mp4_H264";
@@ -2585,7 +2585,7 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
                     };
                     break;
                 case WellKnownStepTypes.UserPrompt:
-                    dict["Title"] = "Greenshot decision";
+                    dict["Title"] = "TypicalShot decision";
                     dict["Message"] = "Please confirm the next step for this capture:";
                     dict["ShowPreview"] = true;
                     dict["TimeoutSeconds"] = 0;

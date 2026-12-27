@@ -83,7 +83,7 @@
                                        Text="{Binding Version}"
                                        FontSize="{wpf:FontSize 11}"
                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                            <!-- Who signed the file: green with a check mark when it is the certificate of Greenshot.exe -->
+                            <!-- Who signed the file: green with a check mark when it is the certificate of TypicalShot.exe -->
                             <TextBlock Grid.Row="2" Grid.Column="1" FontSize="{wpf:FontSize 11}" TextWrapping="Wrap">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">

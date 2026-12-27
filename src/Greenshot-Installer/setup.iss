@@ -1,5 +1,5 @@
-; Greenshot Full Installer
-#define AppDisplayName "Greenshot"
+; TypicalShot Full Installer
+#define AppDisplayName "TypicalShot"
 #define OutputSuffix ""
 
 #include "includes\defines.iss"

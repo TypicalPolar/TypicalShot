@@ -24,6 +24,7 @@ work differently there, and they can still change before the release. The docume
 | [self-service.md](self-service.md) | The Self-Service window: checking that Greenshot is set up as expected |
 | [welcome-window.md](welcome-window.md) | The welcome window at the first start |
 | [autostart.md](autostart.md) | Starting Greenshot with Windows |
+| [typicalshot.md](typicalshot.md) | What TypicalShot has of its own, so it runs next to Greenshot |
 | [plugins-and-destinations.md](plugins-and-destinations.md) | Switching plugins and destinations on or off, and locking it for all users |
 | [policies.md](policies.md) | Configuring Greenshot with Windows policies (Group Policy, Intune), and what greenshot.ini keeps |
 | [plugin-loading.md](plugin-loading.md) | How plugins are loaded, the signature check and the question about unsigned plugins |

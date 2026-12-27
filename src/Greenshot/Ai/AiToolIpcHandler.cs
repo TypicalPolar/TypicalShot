@@ -41,7 +41,7 @@ using log4net;
 namespace Greenshot.Ai
 {
     /// <summary>
-    /// The commands of greenshot-mcp.exe (AI tools). The caller (<see cref="IpcSecurityDispatcher"/>) already checked the source,
+    /// The commands of typicalshot-mcp.exe (AI tools). The caller (<see cref="IpcSecurityDispatcher"/>) already checked the source,
     /// the connection (<see cref="AiToolCaller"/>) and, except for LIST_AI_TOOLS, the user's consent.
     /// <list type="bullet">
     /// <item>LIST_WINDOWS: the windows, with ids instead of handles (<see cref="AiWindowRefs"/>)</item>
@@ -60,7 +60,7 @@ namespace Greenshot.Ai
         public const int DefaultMaxImageSize = 1568;
 
         /// <summary>
-        /// Tool names greenshot-mcp.exe offers itself
+        /// Tool names typicalshot-mcp.exe offers itself
         /// </summary>
         private static readonly HashSet<string> ReservedToolNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "list_windows" };
 
@@ -185,7 +185,7 @@ namespace Greenshot.Ai
         }
 
         /// <summary>
-        /// LIST_AI_TOOLS: the tools greenshot-mcp.exe offers besides list_windows. Names and descriptions only, no screen contents,
+        /// LIST_AI_TOOLS: the tools typicalshot-mcp.exe offers besides list_windows. Names and descriptions only, no screen contents,
         /// so this needs no consent (the AI tool can show its tools before the user is asked).
         /// </summary>
         public static Task HandleListAiToolsAsync(IpcRequestContext context, CancellationToken cancellationToken = default)

@@ -45,12 +45,12 @@ namespace Greenshot.Base.Core
         public static string ConfigLocation => Dapplo.Ini.IniConfigRegistry.Get()?.LoadedFromPath ?? string.Empty;
 
         /// <summary>
-        /// The directory for the files Greenshot keeps on this computer: %LocalAppData%\Greenshot
+        /// The directory for the files Greenshot keeps on this computer: %LocalAppData%\TypicalShot
         /// </summary>
-        public static string LocalDataDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Greenshot");
+        public static string LocalDataDirectory => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TypicalShot");
 
         /// <summary>
-        /// True for the PortableApp and the .zip (greenshot.ini next to Greenshot.exe), these leave nothing on the system
+        /// True for the PortableApp and the .zip (greenshot.ini next to TypicalShot.exe), these leave nothing on the system
         /// </summary>
         public static bool LeavesNoTraces
         {

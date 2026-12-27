@@ -78,7 +78,7 @@ namespace Greenshot.Base.Wpf.Views
                 Background = ThemeManager.Instance.CurrentPalette.CardBorder,
                 BorderThickness = new Thickness(0)
             };
-            AutomationProperties.SetName(_progressBar, title ?? "Greenshot");
+            AutomationProperties.SetName(_progressBar, title ?? "TypicalShot");
             _cancelButton = ThemedControls.CreateButton(Texts.Core.Cancel ?? "Cancel", false, true);
             _cancelButton.IsEnabled = cancel != null;
             _cancelButton.Click += (s, e) =>

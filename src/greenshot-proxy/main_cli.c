@@ -1,5 +1,5 @@
 /*
- * greenshot-cli.exe - console command line interface for Greenshot (/SUBSYSTEM:CONSOLE).
+ * typicalshot-cli.exe - console command line interface for Greenshot (/SUBSYSTEM:CONSOLE).
  *
  * Forwards the command line unchanged to Greenshot (connection source "cli", text replies) and prints what comes
  * back. Argument parsing, validation, output formatting and --json are all done by Greenshot; only --help and
@@ -11,17 +11,17 @@
 #include "rt.h"
 
 static const char Usage[] =
-    "Greenshot Proxy CLI\n\n"
+    "TypicalShot Proxy CLI\n\n"
     "Usage:\n"
-    "  greenshot-cli [options]\n"
-    "  greenshot-cli <file...>\n\n"
+    "  typicalshot-cli [options]\n"
+    "  typicalshot-cli <file...>\n\n"
     "Options:\n"
     "  --list-recipes, -l [--json]             List all recipes configured with a CommandlineTrigger\n"
     "  --info, -i <id> [--json]                Describe the contract & variables of a recipe\n"
     "  --recipe, -r <cmd|id> [arguments]       Execute a recipe by command identifier or recipe ID\n"
     "  --file, -f <file...>                    Open one or more files using configured OpenFile triggers\n"
-    "  --reload                                Reload Greenshot configuration\n"
-    "  --exit                                  Exit running Greenshot instance\n"
+    "  --reload                                Reload TypicalShot configuration\n"
+    "  --exit                                  Exit running TypicalShot instance\n"
     "  --version, -v                           Show version\n"
     "  --help, -h                              Show this help text\n\n"
     "Recipe arguments (after --recipe <cmd|id>):\n"
@@ -32,10 +32,10 @@ static const char Usage[] =
     "  --json                                  Print the result (status, exit code, output, variables) as JSON\n"
     "  --async                                 Start the recipe and return immediately\n"
     "  --                                      Stop option parsing; remaining arguments must be key=value\n\n"
-    "  Example: greenshot-cli --recipe ocr destination=clipboard\n"
-    "  Example: greenshot-cli -r qr --file=invoice.png --query \"${Barcode.Text}\"\n\n"
+    "  Example: typicalshot-cli --recipe ocr destination=clipboard\n"
+    "  Example: typicalshot-cli -r qr --file=invoice.png --query \"${Barcode.Text}\"\n\n"
     "Exit codes:\n"
-    "  0 success, 1 failure, 2 invalid command line, 3 Greenshot not available,\n"
+    "  0 success, 1 failure, 2 invalid command line, 3 TypicalShot not available,\n"
     "  or the exit code set by the recipe (Stderr step).\n";
 
 /* Reports an error of the executable itself; with --json, stdout also gets a JSON result document */
@@ -65,7 +65,7 @@ static int RunCli(int argc, LPWSTR* argv)
     }
     if (RtEqualsIgnoreCaseW(argv[1], L"--version") || RtEqualsIgnoreCaseW(argv[1], L"-v"))
     {
-        RtWriteString(STD_OUTPUT_HANDLE, "Greenshot Proxy " PROXY_CLIENT_VERSION "\n");
+        RtWriteString(STD_OUTPUT_HANDLE, "TypicalShot Proxy " PROXY_CLIENT_VERSION "\n");
         return PROXY_EXIT_OK;
     }
 
@@ -81,20 +81,20 @@ static int RunCli(int argc, LPWSTR* argv)
     LPWSTR pwszPipeName = GetGreenshotPipeName();
     if (!pwszPipeName)
     {
-        return Fail(bJson, PROXY_EXIT_FAILURE, "Error: could not determine the Greenshot pipe name.");
+        return Fail(bJson, PROXY_EXIT_FAILURE, "Error: could not determine the TypicalShot pipe name.");
     }
 
     HANDLE hPipe = ConnectOrColdStart(pwszPipeName);
     RtFree(pwszPipeName);
     if (hPipe == INVALID_HANDLE_VALUE)
     {
-        return Fail(bJson, PROXY_EXIT_UNAVAILABLE, "Error: Greenshot is not running and could not be started.");
+        return Fail(bJson, PROXY_EXIT_UNAVAILABLE, "Error: TypicalShot is not running and could not be started.");
     }
 
     int exitCode;
     if (!SendHello(hPipe, FALSE, IPC_SOURCE_CLI, IPC_REPLY_TEXT, NULL) || !SendCliRequest(hPipe, argc, argv))
     {
-        exitCode = Fail(bJson, PROXY_EXIT_FAILURE, "Error: failed to send the command to Greenshot.");
+        exitCode = Fail(bJson, PROXY_EXIT_FAILURE, "Error: failed to send the command to TypicalShot.");
     }
     else
     {

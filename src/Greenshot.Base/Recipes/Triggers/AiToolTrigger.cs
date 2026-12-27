@@ -25,8 +25,8 @@ using System.Text.RegularExpressions;
 namespace Greenshot.Base.Recipes.Triggers
 {
     /// <summary>
-    /// Trigger which offers a recipe as a tool to AI tools (MCP clients using greenshot-mcp.exe).
-    /// Only the verified greenshot-mcp.exe connection can fire it, after the user allowed the AI tool.
+    /// Trigger which offers a recipe as a tool to AI tools (MCP clients using typicalshot-mcp.exe).
+    /// Only the verified typicalshot-mcp.exe connection can fire it, after the user allowed the AI tool.
     /// </summary>
     public class AiToolTrigger : TriggerBase
     {

@@ -320,7 +320,7 @@ namespace Greenshot.Plugin.RecipeEditor.Helpers
         {
             if (string.IsNullOrEmpty(filePath) || !File.Exists(filePath))
             {
-                throw new FileNotFoundException("Greenshot file not found", filePath);
+                throw new FileNotFoundException("TypicalShot file not found", filePath);
             }
 
             ISurface surface = SimpleServiceProvider.Current.GetInstance<Func<ISurface>>()?.Invoke() ?? new Surface();

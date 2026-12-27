@@ -1,11 +1,11 @@
 ; Every program file by name, no wildcards: scripts\check-core-files.ps1 fails the build when the build output has one that
 ; isn't listed here (or the other way around), so nothing a package brings along ships by accident.
 [Files]
-Source: {#ReleaseDir}\Greenshot.exe; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
+Source: {#ReleaseDir}\TypicalShot.exe; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 Source: {#ReleaseDir}\Greenshot.Base.dll; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 Source: {#ReleaseDir}\Greenshot.Editor.dll; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 Source: {#ReleaseDir}\Greenshot.ImageSharpDrawing.dll; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
-Source: {#ReleaseDir}\Greenshot.exe.config; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
+Source: {#ReleaseDir}\TypicalShot.exe.config; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 Source: {#ReleaseDir}\log4net.dll; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 Source: {#ReleaseDir}\log4net.xml; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 Source: {#ReleaseDir}\Dapplo.Ini.dll; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
@@ -63,9 +63,9 @@ Source: additional_files\readme.txt; DestDir: {app}; Components: greenshot; Flag
 ; Writes the start with Windows for the current user, see tasks-icons-reg.iss
 Source: additional_files\autostart.inf; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 #ifndef IsLightEdition
-; Not in Greenshot Light: it opens files with Greenshot.exe (see tasks-icons-reg.iss)
-Source: {#ReleaseDir}\greenshot-proxy.exe; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
-Source: {#ReleaseDir}\greenshot-cli.exe; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
+; Not in Greenshot Light: it opens files with TypicalShot.exe (see tasks-icons-reg.iss)
+Source: {#ReleaseDir}\typicalshot-proxy.exe; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
+Source: {#ReleaseDir}\typicalshot-cli.exe; DestDir: {app}; Components: greenshot; Flags: {#DefaultInstallFlags}
 #endif
 
 ; Core language files
@@ -75,4 +75,4 @@ Source: {#LanguagesDir}\*de-DE*; Excludes: "*installer*,*website*"; DestDir: {ap
 
 [Components]
 Name: "disablesnippingtool"; Description: {cm:disablewin11snippingtool}; Flags: disablenouninstallwarning; Types: default full custom
-Name: "greenshot"; Description: "Greenshot"; Types: default full compact custom; Flags: fixed
+Name: "greenshot"; Description: "TypicalShot"; Types: default full compact custom; Flags: fixed

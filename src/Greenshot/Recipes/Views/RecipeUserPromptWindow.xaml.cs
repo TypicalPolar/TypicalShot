@@ -103,7 +103,7 @@ namespace Greenshot.Recipes.Views
             if (!string.IsNullOrWhiteSpace(title))
             {
                 PromptTitle = title;
-                WindowTitle = $"Greenshot - {title}";
+                WindowTitle = $"TypicalShot - {title}";
                 Title = WindowTitle;
             }
 

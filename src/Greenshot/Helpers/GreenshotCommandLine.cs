@@ -77,30 +77,30 @@ namespace Greenshot.Helpers
         public int WaitForExitProcessId { get; set; }
 
         /// <summary>
-        /// The arguments after the startup options: a Greenshot command in the syntax of greenshot-cli.exe
+        /// The arguments after the startup options: a Greenshot command in the syntax of typicalshot-cli.exe
         /// (e.g. <c>--file a.png</c>, <c>a.png</c>, <c>--recipe ocr</c>, <c>--reload</c>, <c>--exit</c>).
-        /// It is sent to the running Greenshot exactly as greenshot-cli.exe sends it; empty when there is none.
+        /// It is sent to the running Greenshot exactly as typicalshot-cli.exe sends it; empty when there is none.
         /// </summary>
         public string[] CommandArguments { get; set; } = [];
     }
 
     /// <summary>
-    /// Parses Greenshot.exe's command line: leading startup options, which only Greenshot.exe itself uses
+    /// Parses TypicalShot.exe's command line: leading startup options, which only TypicalShot.exe itself uses
     /// (--language, --ini-directory, --no-run, --restore, --autostart, --help), followed by an optional Greenshot command.
     /// The command is not interpreted here: it is parsed by <see cref="CliCommandParser"/>, like every
-    /// command that reaches Greenshot through greenshot-cli.exe or greenshot-proxy.exe.
+    /// command that reaches Greenshot through typicalshot-cli.exe or typicalshot-proxy.exe.
     /// </summary>
     internal static class GreenshotCommandLine
     {
         private static readonly Option<bool> NoRunOption = new Option<bool>("--no-run")
         {
-            Description = "Exit immediately without starting or showing Greenshot."
+            Description = "Exit immediately without starting or showing TypicalShot."
         };
 
         private static readonly Option<string> LanguageOption = new Option<string>("--language")
         {
             HelpName = "language-code",
-            Description = "Set the UI language for Greenshot (e.g. en-US, de-DE) and save the configuration."
+            Description = "Set the UI language for TypicalShot (e.g. en-US, de-DE) and save the configuration."
         };
 
         private static readonly Option<string> IniDirectoryOption = new Option<string>("--ini-directory")
@@ -131,7 +131,7 @@ namespace Greenshot.Helpers
         /// </summary>
         private static readonly Option<bool> AutostartOption = new Option<bool>("--autostart")
         {
-            Description = "Started with Windows: end silently when Greenshot is running already."
+            Description = "Started with Windows: end silently when TypicalShot is running already."
         };
 
         /// <summary>
@@ -151,7 +151,7 @@ namespace Greenshot.Helpers
         private static readonly Option<int> WaitForExitOption = new Option<int>("--wait-for-exit")
         {
             Hidden = true,
-            Description = "[Reserved] Called by Greenshot to restart itself. Not intended for manual use."
+            Description = "[Reserved] Called by TypicalShot to restart itself. Not intended for manual use."
         };
 
         /// <summary>Startup options that take a value.</summary>
@@ -264,7 +264,7 @@ namespace Greenshot.Helpers
         {
             if (Kernel32Api.AttachConsole())
             {
-                Console.Error.WriteLine($"greenshot: {message}");
+                Console.Error.WriteLine($"typicalshot: {message}");
             }
         }
 
@@ -281,16 +281,16 @@ namespace Greenshot.Helpers
 
         private static RootCommand BuildRootCommand()
         {
-            var rootCommand = new RootCommand("Greenshot")
+            var rootCommand = new RootCommand("TypicalShot")
             {
-                Description = "Greenshot is a free and open source screenshot tool for Windows.\n\n" +
-                              "Usage: Greenshot.exe [startup options] [command]\n\n" +
-                              "The command has the same syntax as for greenshot-cli.exe (see greenshot-cli.exe --help), e.g.\n" +
-                              "  Greenshot.exe image.png            open a file with the recipes of its OpenFile triggers\n" +
-                              "  Greenshot.exe --recipe ocr         run a recipe\n" +
-                              "  Greenshot.exe --reload / --exit    apply a changed greenshot-fixed.ini / exit Greenshot\n" +
-                              "The command is sent to the running Greenshot; if none is running, Greenshot starts and runs it.\n" +
-                              "Unlike greenshot-cli.exe, Greenshot.exe shows no output of the command."
+                Description = "TypicalShot is a free and open source screenshot tool for Windows.\n\n" +
+                              "Usage: TypicalShot.exe [startup options] [command]\n\n" +
+                              "The command has the same syntax as for typicalshot-cli.exe (see typicalshot-cli.exe --help), e.g.\n" +
+                              "  TypicalShot.exe image.png            open a file with the recipes of its OpenFile triggers\n" +
+                              "  TypicalShot.exe --recipe ocr         run a recipe\n" +
+                              "  TypicalShot.exe --reload / --exit    apply a changed greenshot-fixed.ini / exit TypicalShot\n" +
+                              "The command is sent to the running TypicalShot; if none is running, TypicalShot starts and runs it.\n" +
+                              "Unlike typicalshot-cli.exe, TypicalShot.exe shows no output of the command."
             };
             rootCommand.Options.Add(NoRunOption);
             rootCommand.Options.Add(LanguageOption);

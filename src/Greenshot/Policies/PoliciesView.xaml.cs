@@ -64,11 +64,11 @@ namespace Greenshot.Policies
         }
 
         /// <summary>
-        /// The administrative templates (greenshot.admx with the language folders) of the sections this Greenshot has, including the loaded plugins
+        /// The administrative templates (typicalshot.admx with the language folders) of the sections this Greenshot has, including the loaded plugins
         /// </summary>
         private void OnSaveTemplatesClicked(object sender, RoutedEventArgs e)
         {
-            string templateFile = FileDialogs.PickFileToSave(Window.GetWindow(this), "ADMX (*.admx)|*.admx", "greenshot.admx");
+            string templateFile = FileDialogs.PickFileToSave(Window.GetWindow(this), "ADMX (*.admx)|*.admx", "typicalshot.admx");
             if (templateFile == null)
             {
                 return;

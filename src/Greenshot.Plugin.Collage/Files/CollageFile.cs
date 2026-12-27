@@ -428,12 +428,12 @@ internal static class CollageFile
 
         if (document == null || !string.Equals(document.Format, FormatName, StringComparison.Ordinal))
         {
-            throw new InvalidDataException("This isn't a collage of Greenshot");
+            throw new InvalidDataException("This isn't a collage of TypicalShot");
         }
 
         if (document.Version > Version)
         {
-            throw new InvalidDataException($"The collage is of version {document.Version}, this Greenshot reads up to version {Version}");
+            throw new InvalidDataException($"The collage is of version {document.Version}, this TypicalShot reads up to version {Version}");
         }
 
         return document;

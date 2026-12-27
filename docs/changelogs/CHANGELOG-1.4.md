@@ -27,6 +27,11 @@ Continuous builds are automatically created for every commit to the `main` branc
 
 ### New Features
 
+#### TypicalShot
+
+**A program of its own next to Greenshot**
+- TypicalShot has its own name, installer, settings, start with Windows and links, so it is installed and runs next to Greenshot (see docs/vNext/typicalshot.md)
+
 #### 🧩 Plugins
 
 **Switch every plugin on or off after the installation**

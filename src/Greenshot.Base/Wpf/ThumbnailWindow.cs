@@ -54,7 +54,7 @@ namespace Greenshot.Base.Wpf
             Topmost = false;
             WindowStartupLocation = WindowStartupLocation.Manual;
             Background = Brushes.White;
-            Title = "Greenshot thumbnail";
+            Title = "TypicalShot thumbnail";
 
             SourceInitialized += (sender, args) =>
             {

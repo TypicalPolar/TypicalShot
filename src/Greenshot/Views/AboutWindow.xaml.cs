@@ -112,7 +112,7 @@ namespace Greenshot.Views
             }
             catch (Exception ex)
             {
-                Log.Warn("Could not load Greenshot window icon", ex);
+                Log.Warn("Could not load TypicalShot window icon", ex);
             }
 
             DataContext = this;
@@ -124,7 +124,7 @@ namespace Greenshot.Views
             BitnessText = $"{OsInfo.Bits}-bit";
 
             WebsiteUrl = $"https://getgreenshot.org/?version={versionWithBuild}";
-            BugsUrl = $"https://getgreenshot.org/tickets/?version={versionWithBuild}";
+            BugsUrl = "https://github.com/TypicalPolar/TypicalShot/issues";
             DonationsUrl = $"https://getgreenshot.org/support/?version={versionWithBuild}";
 
             // Populate all localized strings from language files

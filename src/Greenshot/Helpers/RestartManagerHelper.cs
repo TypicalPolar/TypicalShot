@@ -49,7 +49,7 @@ namespace Greenshot.Helpers
         /// <summary>
         /// Directory where editor state is stored for restore after a system restart.
         /// </summary>
-        public static string StateDirectory => Path.Combine(Path.GetTempPath(), "Greenshot", "RestartState");
+        public static string StateDirectory => Path.Combine(Path.GetTempPath(), "TypicalShot", "RestartState");
 
         /// <summary>
         /// How long the end of the session waits for the editors to save their state
@@ -160,7 +160,7 @@ namespace Greenshot.Helpers
             }
             catch (Exception ex)
             {
-                Log.Debug("Could not tell the named pipe clients that Greenshot exits.", ex);
+                Log.Debug("Could not tell the named pipe clients that TypicalShot exits.", ex);
             }
         }
 
@@ -272,7 +272,7 @@ namespace Greenshot.Helpers
         /// </summary>
         public static void RestoreState()
         {
-            Log.InfoFormat("Greenshot started with a request to restore state.");
+            Log.InfoFormat("TypicalShot started with a request to restore state.");
             try
             {
                 string stateDir = StateDirectory;

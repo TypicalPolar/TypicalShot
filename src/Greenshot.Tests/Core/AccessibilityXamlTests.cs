@@ -52,7 +52,7 @@ namespace Greenshot.Tests.Core
         // Names of products and formats, the same in every language; compared without emoji and punctuation
         private static readonly HashSet<string> Names = new(StringComparer.Ordinal)
         {
-            "Greenshot", "Mermaid", "Dropbox", "Atlassian Jira", "Microsoft Office", "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint",
+            "TypicalShot", "Greenshot", "Mermaid", "Dropbox", "Atlassian Jira", "Microsoft Office", "Microsoft Word", "Microsoft Excel", "Microsoft PowerPoint",
             "Microsoft OneNote", "Microsoft Outlook", "MP4 H 264 AVC", "MP4 HEVC H 265", "mm", "SHA 256",
             // Key names, as on the key badges of the hotkeys
             "Ctrl", "Alt", "Shift", "Win"

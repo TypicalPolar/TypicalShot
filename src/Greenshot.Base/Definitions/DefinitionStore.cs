@@ -173,7 +173,7 @@ public class DefinitionStore<T> where T : class
         string name = Kind.NameOf(definition);
         if (string.IsNullOrWhiteSpace(name)) throw new ArgumentException("The definition has no name", nameof(definition));
 
-        if (IsBuiltInName(name)) throw new InvalidOperationException($"{name} comes with Greenshot, it can't be replaced");
+        if (IsBuiltInName(name)) throw new InvalidOperationException($"{name} comes with TypicalShot, it can't be replaced");
 
         string id;
         lock (SyncRoot)

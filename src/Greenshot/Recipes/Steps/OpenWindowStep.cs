@@ -38,7 +38,7 @@ namespace Greenshot.Recipes.Steps
     /// <summary>
     /// Opens a window of Greenshot: the tray menu, the settings, the quick settings, the about window, the help or an empty editor
     /// </summary>
-    [StepInfo(WellKnownStepTypes.OpenWindow, "Open window", "Opens a window of Greenshot: the tray menu, the settings, the quick settings, about, the help or an empty editor.", "Interaction")]
+    [StepInfo(WellKnownStepTypes.OpenWindow, "Open window", "Opens a window of TypicalShot: the tray menu, the settings, the quick settings, about, the help or an empty editor.", "Interaction")]
     [StepParameter(WindowParameter, ContractDataType.Enum, Required = true, SupportsExpressions = false, Description = "Which window to open",
         AllowedValues = new[] { TrayMenu, Settings, QuickSettings, About, Help, EmptyEditor })]
     public class OpenWindowStep : ICaptureStep

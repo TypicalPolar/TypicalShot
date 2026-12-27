@@ -40,7 +40,7 @@ namespace Greenshot.Base.Core
     public class LogHelper
     {
         private static bool _isLog4NetConfigured;
-        private const string InitMessage = "Greenshot initialization of log system failed";
+        private const string InitMessage = "TypicalShot initialization of log system failed";
 
         public static bool IsInitialized => _isLog4NetConfigured;
 
@@ -64,7 +64,7 @@ namespace Greenshot.Base.Core
             // Setup log4j, currently the file is called log4net.xml
             foreach (var logName in new[]
             {
-                "log4net.xml", @"App\Greenshot\log4net-portable.xml"
+                "log4net.xml", @"App\TypicalShot\log4net-portable.xml"
             })
             {
                 string log4NetFilename = Path.Combine(Application.StartupPath, logName);

@@ -36,7 +36,7 @@ using Xunit;
 namespace Greenshot.Tests.Ipc
 {
     /// <summary>
-    /// Command line parsing (moved from the native proxy into Greenshot) and the text frame protocol for greenshot-cli.exe.
+    /// Command line parsing (moved from the native proxy into Greenshot) and the text frame protocol for typicalshot-cli.exe.
     /// </summary>
     [Collection(TestCollections.RecipeManager)]
     public class CliProtocolTests
@@ -88,7 +88,7 @@ namespace Greenshot.Tests.Ipc
             Assert.False(result.Success);
             Assert.StartsWith("Error: ", result.Error);
             Assert.Contains(expectedMessage, result.Error);
-            Assert.Contains("greenshot-cli --help", result.Error);
+            Assert.Contains("typicalshot-cli --help", result.Error);
         }
 
         [Fact]

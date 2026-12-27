@@ -164,7 +164,7 @@ namespace Greenshot.Tests.Forms
                         {
                             Index = 1,
                             ProcessId = 1234,
-                            Path = @"C:\Program Files\Greenshot\Greenshot.exe"
+                            Path = @"C:\Program Files\Greenshot\TypicalShot.exe"
                         }
                     };
                     var instanceRunningWindow = new Greenshot.Views.InstanceRunningWindow(instances);

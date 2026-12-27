@@ -61,7 +61,7 @@ namespace Greenshot.Mcp
     /// <summary>
     /// Keeps a watch connection to Greenshot: new or changed AI tool recipes are synced right away, and when Greenshot exits
     /// greenshot-mcp waits for its next start (the user closed it) or exits (an installer updates or removes Greenshot, a
-    /// running greenshot-mcp.exe would keep the installation directory locked).
+    /// running typicalshot-mcp.exe would keep the installation directory locked).
     /// </summary>
     public sealed class GreenshotWatch : BackgroundService
     {
@@ -83,12 +83,12 @@ namespace Greenshot.Mcp
         {
             if (string.Equals(reason, "update", StringComparison.OrdinalIgnoreCase) || string.Equals(reason, "uninstall", StringComparison.OrdinalIgnoreCase))
             {
-                _logger.LogWarning("Greenshot is being updated or removed, greenshot-mcp exits.");
+                _logger.LogWarning("TypicalShot is being updated or removed, greenshot-mcp exits.");
                 _lifetime.StopApplication();
             }
             else
             {
-                _logger.LogInformation("Greenshot exited ({Reason}), waiting for it to be started again.", reason);
+                _logger.LogInformation("TypicalShot exited ({Reason}), waiting for it to be started again.", reason);
             }
         }
 
@@ -120,7 +120,7 @@ namespace Greenshot.Mcp
                 }
                 catch (Exception ex) when (ex is GreenshotConnectionException || ex is IOException || ex is UnauthorizedAccessException)
                 {
-                    _logger.LogDebug(ex, "The watch connection to Greenshot ended.");
+                    _logger.LogDebug(ex, "The watch connection to TypicalShot ended.");
                 }
 
                 try

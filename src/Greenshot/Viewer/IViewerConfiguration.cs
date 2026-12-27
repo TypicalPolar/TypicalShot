@@ -31,7 +31,7 @@ namespace Greenshot.Viewer
     /// The settings of the viewer windows, a change in a viewer becomes the default for the next viewers
     /// </summary>
     [IniSection("Viewer")]
-    [Description("Greenshot viewer configuration")]
+    [Description("TypicalShot viewer configuration")]
     public interface IViewerConfiguration : IIniSection
     {
         [Description("Open a new viewer with the capture in its real size (1:1), at most as big as the work area of the screen. False: at most MaxWidth x MaxHeight")]
@@ -70,7 +70,7 @@ namespace Greenshot.Viewer
         [DefaultValue(true)]
         bool ShowCursor { get; set; }
 
-        [Description("Was the hint shown that the viewer doesn't save the capture? Greenshot shows it once, with the first viewer")]
+        [Description("Was the hint shown that the viewer doesn't save the capture? TypicalShot shows it once, with the first viewer")]
         [NotAdministrable]
         bool UnsavedHintShown { get; set; }
     }

@@ -277,7 +277,7 @@ namespace Greenshot.Ipc
                                 !IsExtensionOriginAllowed(envelope.Origin))
                             {
                                 Log.Warn($"[SECURITY] Named pipe connection rejected: browser extension origin '{envelope.Origin}' is not allowed.");
-                                await RejectAsync(stream, connectionWriteLock, "[SECURITY] Connection rejected: this browser extension is not allowed to use Greenshot.", cancellationToken).ConfigureAwait(false);
+                                await RejectAsync(stream, connectionWriteLock, "[SECURITY] Connection rejected: this browser extension is not allowed to use TypicalShot.", cancellationToken).ConfigureAwait(false);
                                 break;
                             }
 #endif
@@ -364,7 +364,7 @@ namespace Greenshot.Ipc
                                 {
                                     status = "error",
                                     exit_code = 1,
-                                    stderr = $"Error: Greenshot failed to handle the command: {ex.Message}"
+                                    stderr = $"Error: TypicalShot failed to handle the command: {ex.Message}"
                                 }, cancellationToken).ConfigureAwait(false);
                             }
                         }
@@ -412,7 +412,7 @@ namespace Greenshot.Ipc
         /// </summary>
         public Task NotifyShutdownAsync(string reason, CancellationToken cancellationToken = default)
         {
-            Log.Info($"Telling {_connections.Count} named pipe connection(s) that Greenshot exits ({reason}).");
+            Log.Info($"Telling {_connections.Count} named pipe connection(s) that TypicalShot exits ({reason}).");
             return SendToAllAsync(_connections.Keys.ToList(), new { @event = "shutdown", reason, greenshot_running = false }, cancellationToken);
         }
 

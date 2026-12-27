@@ -24,7 +24,7 @@
     </UserControl.Resources>
     <ScrollViewer Style="{DynamicResource ThemedScrollViewer}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel>
-            <!-- The master switch, and whether greenshot-mcp.exe is there -->
+            <!-- The master switch, and whether typicalshot-mcp.exe is there -->
             <GroupBox Header="{wpf:Text Settings.AitoolsAccess}">
                 <StackPanel>
                     <CheckBox IsChecked="{Binding AiToolsEnabled, Mode=TwoWay}"
@@ -79,7 +79,7 @@
                             </Style>
                         </TextBlock.Style>
                         <Run Text="{wpf:Text Settings.AitoolsMcpDownload}"/>
-                        <Hyperlink NavigateUri="https://github.com/greenshot/greenshot/releases" RequestNavigate="McpDownload_RequestNavigate">
+                        <Hyperlink NavigateUri="https://github.com/TypicalPolar/TypicalShot/releases" RequestNavigate="McpDownload_RequestNavigate">
                             <Run Text="github.com/greenshot/greenshot/releases"/>
                         </Hyperlink>
                     </TextBlock>

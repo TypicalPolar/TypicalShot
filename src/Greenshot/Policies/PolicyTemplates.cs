@@ -35,7 +35,7 @@ using log4net;
 namespace Greenshot.Policies
 {
     /// <summary>
-    /// The Windows policies of Greenshot: the registry location (HKLM/HKCU\SOFTWARE\Policies\Greenshot\Greenshot) and the
+    /// The Windows policies of Greenshot: the registry location (HKLM/HKCU\SOFTWARE\Policies\TypicalShot\Greenshot) and the
     /// administrative templates (ADMX/ADML) for Group Policy and Intune, generated from the configuration sections.
     /// See docs/vNext/policies.md
     /// </summary>
@@ -43,14 +43,14 @@ namespace Greenshot.Policies
     {
         private static readonly ILog Log = LogManager.GetLogger(typeof(PolicyTemplates));
 
-        /// <summary>SOFTWARE\Policies\Greenshot\...</summary>
-        public const string Vendor = "Greenshot";
+        /// <summary>SOFTWARE\Policies\TypicalShot\...</summary>
+        public const string Vendor = "TypicalShot";
 
-        /// <summary>SOFTWARE\Policies\Greenshot\Greenshot</summary>
-        public const string Product = "Greenshot";
+        /// <summary>SOFTWARE\Policies\TypicalShot\TypicalShot</summary>
+        public const string Product = "TypicalShot";
 
         /// <summary>
-        /// The options for the template: file greenshot.admx, en-US\greenshot.adml.
+        /// The options for the template: file typicalshot.admx, en-US\typicalshot.adml.
         /// The revision is raised with every version, so a newer template replaces an older one in the central store.
         /// </summary>
         public static AdmxOptions CreateOptions()
@@ -58,9 +58,9 @@ namespace Greenshot.Policies
             var version = typeof(PolicyTemplates).Assembly.GetName().Version ?? new Version(1, 4);
             return new AdmxOptions(Vendor, Product)
             {
-                Prefix = "greenshot",
-                Namespace = "Greenshot.Policies",
-                SupportedOn = "Greenshot 1.4 or later",
+                Prefix = "typicalshot",
+                Namespace = "TypicalShot.Policies",
+                SupportedOn = "TypicalShot 1.4 or later",
                 Revision = $"{version.Major * 100 + version.Minor}.{Math.Max(0, version.Build)}"
             };
         }
@@ -111,10 +111,10 @@ namespace Greenshot.Policies
 
         /// <summary>
         /// Writes the templates for every configuration section of this installation (Greenshot and the plugins in the Plugins
-        /// folder) into the directory, for <c>Greenshot.exe --policy-templates &lt;directory&gt;</c> in the release build.
+        /// folder) into the directory, for <c>TypicalShot.exe --policy-templates &lt;directory&gt;</c> in the release build.
         /// Nothing is started and greenshot.ini isn't read: the sections are created with their defaults.
         /// </summary>
-        /// <param name="directory">The directory for greenshot.admx and the language folders</param>
+        /// <param name="directory">The directory for typicalshot.admx and the language folders</param>
         /// <returns>True when the templates were written</returns>
         public static bool WriteForInstallation(string directory)
         {

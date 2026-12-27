@@ -33,7 +33,7 @@ namespace Greenshot.Recipes
     /// </summary>
     public partial class RecipeManager
     {
-        private const string NoRecipeFiles = "Greenshot Light has only the built-in recipes, it doesn't load or save recipe files.";
+        private const string NoRecipeFiles = "TypicalShot Light has only the built-in recipes, it doesn't load or save recipe files.";
 
         private static RecipeValidationResult NoRecipeFilesResult()
         {

@@ -28,7 +28,7 @@ using Dapplo.Ini.WindowsPolicies;
 namespace Greenshot.Plugin.CustomUploader;
 
 [IniSection("CustomUploader")]
-[Description("Greenshot custom uploader plugin configuration (beta)")]
+[Description("TypicalShot custom uploader plugin configuration (beta)")]
 public interface ICustomUploaderConfiguration : IIniSection, IAfterLoad
 {
     [Description("The icons of the services of the uploaders (file names in the Uploaders folder), fetched at the import (base64 PNG).")]

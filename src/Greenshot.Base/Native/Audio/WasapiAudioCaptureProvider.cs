@@ -177,7 +177,7 @@ namespace Greenshot.Base.Native.Audio
             _captureThread = new Thread(CaptureLoop)
             {
                 IsBackground = true,
-                Name = "Greenshot-WasapiCapture"
+                Name = "TypicalShot-WasapiCapture"
             };
 #pragma warning restore RS0030
             _captureThread.Start();

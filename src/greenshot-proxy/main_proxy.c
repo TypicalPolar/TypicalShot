@@ -1,5 +1,5 @@
 /*
- * greenshot-proxy.exe - browser and Windows shell integration for Greenshot (/SUBSYSTEM:WINDOWS, no console).
+ * typicalshot-proxy.exe - browser and Windows shell integration for Greenshot (/SUBSYSTEM:WINDOWS, no console).
  *
  * Started by:
  *   - the browser (Native Messaging): relays frames between the extension and Greenshot,
@@ -16,8 +16,8 @@
 
 /*
  * Detects a Native Messaging launch by the browser. Only the exact arguments browsers pass are recognized:
- *   Chrome / Edge: greenshot-proxy.exe chrome-extension://<id>/ [--parent-window=<hwnd>]
- *   Firefox:       greenshot-proxy.exe <path-to-host-manifest.json> <extension-id>
+ *   Chrome / Edge: typicalshot-proxy.exe chrome-extension://<id>/ [--parent-window=<hwnd>]
+ *   Firefox:       typicalshot-proxy.exe <path-to-host-manifest.json> <extension-id>
  * The origin found here is passed on in HELLO, and Greenshot only accepts the extensions it allows.
  */
 static LPCWSTR GetExtensionOrigin(int argc, LPWSTR* argv)
@@ -55,7 +55,7 @@ static int RunProxy(int argc, LPWSTR* argv)
     }
     else
     {
-        const char* pszSource = RtStartsWithW(argv[1], L"greenshot:", TRUE) ? IPC_SOURCE_URL_SCHEME : IPC_SOURCE_OPEN_WITH;
+        const char* pszSource = (RtStartsWithW(argv[1], L"typicalshot:", TRUE) || RtStartsWithW(argv[1], L"greenshot:", TRUE)) ? IPC_SOURCE_URL_SCHEME : IPC_SOURCE_OPEN_WITH;
         HANDLE hPipe = ConnectOrColdStart(pwszPipeName);
         if (hPipe == INVALID_HANDLE_VALUE)
         {

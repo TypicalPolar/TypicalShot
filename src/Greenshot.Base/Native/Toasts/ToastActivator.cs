@@ -37,7 +37,7 @@ namespace Greenshot.Base.Native.Toasts
     [ClassInterface(ClassInterfaceType.None)]
     public sealed class ToastActivator : INotificationActivationCallback
     {
-        public const string Clsid = "DD8B2638-A274-4988-9CC7-23A6D40BACEB";
+        public const string Clsid = "037A7CA0-C493-4377-B881-A2CC06E186A0";
 
         private static readonly ILog Log = LogManager.GetLogger(typeof(ToastActivator));
 

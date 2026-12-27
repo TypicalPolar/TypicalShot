@@ -29,7 +29,7 @@ using Dapplo.Ini.WindowsPolicies;
 namespace Greenshot.Plugin.Dropbox;
 
 [IniSection("Dropbox")]
-[Description("Greenshot Dropbox Plugin configuration")]
+[Description("TypicalShot Dropbox Plugin configuration")]
 public interface IDropboxConfiguration : IIniSection, IAfterLoad
 {
     [Description("What file type to use for uploading")]

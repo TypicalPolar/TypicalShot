@@ -34,7 +34,7 @@ using Greenshot.Base.Interfaces;
 namespace Greenshot.Ai
 {
     /// <summary>
-    /// The IPC commands of AI tools (greenshot-mcp.exe): only for the "mcp" source, opt-in, and except LIST_AI_TOOLS
+    /// The IPC commands of AI tools (typicalshot-mcp.exe): only for the "mcp" source, opt-in, and except LIST_AI_TOOLS
     /// they need the user's consent for the AI tool (see <see cref="AiToolAccess"/>).
     /// </summary>
     internal sealed class AiToolsIpcExtension : IIpcCommandExtension
@@ -58,7 +58,7 @@ namespace Greenshot.Ai
 
         public IReadOnlyDictionary<string, IEnumerable<string>> SourceCommands { get; } = new Dictionary<string, IEnumerable<string>>(StringComparer.OrdinalIgnoreCase)
         {
-            // greenshot-mcp.exe: what an AI tool may do, after the user allowed it. Everything it captures goes through a recipe
+            // typicalshot-mcp.exe: what an AI tool may do, after the user allowed it. Everything it captures goes through a recipe
             // with an AI tool trigger (RUN_AI_TOOL), not through the command line recipes (RUN_RECIPE).
             [IpcSources.Mcp] = new[]
             {
@@ -73,7 +73,7 @@ namespace Greenshot.Ai
         };
 
         /// <summary>
-        /// AI tool commands only for greenshot-mcp.exe: not for the command line, a web page or the browser extension
+        /// AI tool commands only for typicalshot-mcp.exe: not for the command line, a web page or the browser extension
         /// </summary>
         public bool IsAllowedForSource(string command, string source)
         {
@@ -123,7 +123,7 @@ namespace Greenshot.Ai
         }
 
         /// <summary>
-        /// True when the command needs the user's consent for AI tools: every command from greenshot-mcp.exe except VERSION and
+        /// True when the command needs the user's consent for AI tools: every command from typicalshot-mcp.exe except VERSION and
         /// LIST_AI_TOOLS (the tool names and descriptions, so the AI tool can show its tools before the user is asked),
         /// and the AI tool commands from any source. The recipe commands (catalog, validate, propose) need the consent too; a
         /// proposed recipe additionally needs the user's approval in the recipe approval window.

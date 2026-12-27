@@ -1,7 +1,7 @@
 {
   "name": "org.greenshot.proxy",
   "description": "Greenshot Native Messaging Host",
-  "path": "greenshot-proxy.exe",
+  "path": "typicalshot-proxy.exe",
   "type": "stdio",
   "allowed_origins": [
     "chrome-extension://knldjmfmopnpolahpmmgbagdohdnhkik/"

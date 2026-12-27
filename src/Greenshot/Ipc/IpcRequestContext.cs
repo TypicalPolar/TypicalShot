@@ -42,7 +42,7 @@ namespace Greenshot.Ipc
     /// <remarks>
     /// Handlers always reply with JSON-shaped objects: streaming chunks <c>{stream, text}</c> and one final reply
     /// <c>{status, exit_code, stdout, stderr, ...}</c>. For connections that announced <c>reply_format: "text"</c> in their HELLO
-    /// (greenshot-cli.exe / greenshot-proxy.exe) these are translated to text frames, so the executables never parse JSON:
+    /// (typicalshot-cli.exe / typicalshot-proxy.exe) these are translated to text frames, so the executables never parse JSON:
     /// <c>'O' + UTF-8</c> (stdout), <c>'E' + UTF-8</c> (stderr) and <c>'X' + int32 exit code</c> (end of the reply).
     /// With <c>--json</c> the final reply object itself is sent as stdout text.
     /// </remarks>
@@ -80,7 +80,7 @@ namespace Greenshot.Ipc
 
 #if !GREENSHOT_LIGHT
         /// <summary>
-        /// Source "mcp" only: the program which uses Greenshot through greenshot-mcp.exe, as identified by Greenshot (see <see cref="AiToolCaller"/>).
+        /// Source "mcp" only: the program which uses Greenshot through typicalshot-mcp.exe, as identified by Greenshot (see <see cref="AiToolCaller"/>).
         /// </summary>
         public AiToolClient AiClient { get; set; }
 #endif
@@ -318,7 +318,7 @@ namespace Greenshot.Ipc
             }
             catch (IOException) when (!closedHere && IsClientGone())
             {
-                // Not an error: e.g. a second Greenshot.exe only forwards its command and exits, or greenshot-cli was stopped
+                // Not an error: e.g. a second TypicalShot.exe only forwards its command and exits, or greenshot-cli was stopped
                 _replyState.ClientGone = true;
                 Log.Debug($"The IPC client closed the connection, the reply to '{Envelope.Command}' is dropped.");
             }

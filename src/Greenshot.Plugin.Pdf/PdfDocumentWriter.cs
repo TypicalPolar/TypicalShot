@@ -65,7 +65,7 @@ internal static class PdfDocumentWriter
             if (bitmap == null) throw new ArgumentException("The bitmap list cannot contain null entries.", nameof(bitmaps));
         }
 
-        string creator = "Created with Greenshot v" + EnvironmentInfo.GetGreenshotVersion(true);
+        string creator = "Created with TypicalShot v" + EnvironmentInfo.GetGreenshotVersion(true);
 
         using (MemoryStream pdf = RecyclableMemoryStreamFactory.GetStream("PdfDocumentWriter"))
         {

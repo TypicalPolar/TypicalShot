@@ -1,29 +1,29 @@
 [Setup]
 ; changes associations is used when the installer installs new extensions, it clears the explorer icon cache
 ChangesAssociations=yes
-; Use the Windows Restart Manager to close Greenshot gracefully before installation (triggering
+; Use the Windows Restart Manager to close TypicalShot gracefully before installation (triggering
 ; WM_QUERYENDSESSION so it can save open editor state) and to restart it afterwards using the
 ; command line arguments registered via RegisterApplicationRestart (i.e. --restore).
 CloseApplications=yes
 RestartApplications=yes
-AppId=Greenshot
+AppId=TypicalShot
 AppName={#AppDisplayName}
 AppPublisher={#ExeName}
-AppPublisherURL=https://getgreenshot.org
-AppSupportURL=https://getgreenshot.org
-AppUpdatesURL=https://getgreenshot.org
+AppPublisherURL=https://github.com/TypicalPolar/TypicalShot
+AppSupportURL=https://github.com/TypicalPolar/TypicalShot
+AppUpdatesURL=https://github.com/TypicalPolar/TypicalShot
 AppVerName={#AppDisplayName} {#Version}
 AppVersion={#Version}
 ArchitecturesInstallIn64BitMode=x64compatible
 #ifndef IsLightEdition
-; Greenshot.exe of the full version is a 64-bit exe (see Greenshot.csproj), Greenshot Light (AnyCPU) also runs on 32-bit Windows
+; TypicalShot.exe of the full version is a 64-bit exe (see Greenshot.csproj), TypicalShot Light (AnyCPU) also runs on 32-bit Windows
 ArchitecturesAllowed=x64compatible
 #endif
 Compression=lzma2/ultra64
 SolidCompression=yes
 DefaultDirName={autopf}\{#ExeName}
 DefaultGroupName={#ExeName}
-; The GPL doesn't have to be accepted to install or use Greenshot (GPLv3 section 9), so it is shown without "I accept" (BUG-2094)
+; The GPL doesn't have to be accepted to install or use TypicalShot (GPLv3 section 9), so it is shown without "I accept" (BUG-2094)
 InfoBeforeFile=additional_files\gpl-3.0.rtf
 InfoAfterFile=additional_files\readme.txt
 LanguageDetectionMethod=uilanguage

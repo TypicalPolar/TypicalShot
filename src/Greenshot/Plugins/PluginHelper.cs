@@ -51,7 +51,7 @@ namespace Greenshot.Plugins
         private static readonly TimeSpan StartTimeout = TimeSpan.FromSeconds(30);
 
         private static readonly string ApplicationPath = Path.GetDirectoryName(Application.ExecutablePath);
-        private static readonly string PafPath = Path.Combine(Application.StartupPath, @"App\Greenshot");
+        private static readonly string PafPath = Path.Combine(Application.StartupPath, @"App\TypicalShot");
 
         private readonly Dictionary<Type, Func<object, object>> _settingsViews = new();
         private readonly List<IGreenshotPlugin> _startedPlugins = new();
@@ -69,7 +69,7 @@ namespace Greenshot.Plugins
         public IReadOnlyList<string> SwitchedOffPluginNames { get; private set; } = Array.Empty<string>();
 
         /// <summary>
-        /// The plugins which aren't signed like Greenshot.exe and weren't approved yet, the user is asked about them after the start
+        /// The plugins which aren't signed like TypicalShot.exe and weren't approved yet, the user is asked about them after the start
         /// </summary>
         public IReadOnlyList<HeldBackPlugin> HeldBackPlugins { get; private set; } = Array.Empty<HeldBackPlugin>();
 
@@ -123,7 +123,7 @@ namespace Greenshot.Plugins
         }
 
         /// <summary>
-        /// Ask about each plugin which isn't signed like Greenshot.exe, on the UI thread: Load approves its SHA-256 for the next start,
+        /// Ask about each plugin which isn't signed like TypicalShot.exe, on the UI thread: Load approves its SHA-256 for the next start,
         /// Don't load rejects it, closing the question asks again at the next start
         /// </summary>
         public void AskAboutHeldBackPlugins()

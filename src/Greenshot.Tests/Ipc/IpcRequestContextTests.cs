@@ -57,7 +57,7 @@ namespace Greenshot.Tests.Ipc
         public async Task Reply_ClientClosedThePipe_IsDroppedWithoutError(bool usesTextFrames)
         {
             string pipeName = "greenshot-test-" + Guid.NewGuid().ToString("N");
-            // Like a second Greenshot.exe: it sends its command and closes the pipe without reading the reply
+            // Like a second TypicalShot.exe: it sends its command and closes the pipe without reading the reply
             using var server = await ConnectAsync(pipeName, PipeDirection.Out, client => { });
             var context = new IpcRequestContext(CreateEnvelope(), server) { UsesTextFrames = usesTextFrames };
 

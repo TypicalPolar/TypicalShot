@@ -124,7 +124,7 @@ namespace Greenshot.Settings.ViewModels
         }
 
         /// <summary>
-        /// greenshot-mcp.exe: where it is looked for, and whether it is there
+        /// typicalshot-mcp.exe: where it is looked for, and whether it is there
         /// </summary>
         public IReadOnlyList<McpServerStatus> McpServers { get; private set; }
 

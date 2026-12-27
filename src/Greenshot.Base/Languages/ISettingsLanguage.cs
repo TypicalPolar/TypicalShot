@@ -82,7 +82,7 @@ namespace Greenshot.Base.Languages
         string AitoolsEnabled { get; }
 
         /// <summary>
-        /// AI tools (like Claude Desktop or VS Code) connect through greenshot-mcp.exe, a separate download that has to be next to Greenshot.exe. They can list your windows, take screenshots and run your recipes. While this is off, Greenshot refuses every request without asking. Each program still needs your permission the first time it connects.
+        /// AI tools (like Claude Desktop or VS Code) connect through typicalshot-mcp.exe, a separate download that has to be next to TypicalShot.exe. They can list your windows, take screenshots and run your recipes. While this is off, Greenshot refuses every request without asking. Each program still needs your permission the first time it connects.
         /// </summary>
         string AitoolsEnabledDescription { get; }
 
@@ -102,7 +102,7 @@ namespace Greenshot.Base.Languages
         string AitoolsExcludedDescription { get; }
 
         /// <summary>
-        /// Download Greenshot-MCP for this version from the releases page and extract it next to Greenshot.exe:
+        /// Download Greenshot-MCP for this version from the releases page and extract it next to TypicalShot.exe:
         /// </summary>
         string AitoolsMcpDownload { get; }
 
@@ -407,7 +407,7 @@ namespace Greenshot.Base.Languages
         string RestrictForAllUsersTitle { get; }
 
         /// <summary>
-        /// Copy these lines into greenshot-fixed.ini next to Greenshot.exe. Users can't switch on what these lines block.
+        /// Copy these lines into greenshot-fixed.ini next to TypicalShot.exe. Users can't switch on what these lines block.
         /// </summary>
         string AdministratorSettingsDescription { get; }
 

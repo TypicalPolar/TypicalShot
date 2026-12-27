@@ -80,7 +80,7 @@ var
 	GreenshotCanBeRestartedByRM: Boolean;
 
 const
-  GreenshotMutexes = 'F48E86D3-E34C-4DB7-8F8F-9A0EA55F0D08,Global\F48E86D3-E34C-4DB7-8F8F-9A0EA55F0D08,Local\F48E86D3-E34C-4DB7-8F8F-9A0EA55F0D08';
+  GreenshotMutexes = 'EAF8E795-3FE1-460C-B0C2-F1EC84796F32,Global\EAF8E795-3FE1-460C-B0C2-F1EC84796F32,Local\EAF8E795-3FE1-460C-B0C2-F1EC84796F32';
 
 function HasCommandLineSwitch(Switch: String): Boolean;
 var
@@ -92,8 +92,8 @@ begin
       Result := True;
 end;
 
-// Asks the running Greenshot to exit, like a click on Exit in its menu: it saves its settings and asks about unsaved editors.
-// Greenshot up to 1.3 takes /exit, newer ones --exit. Returns True when no Greenshot runs anymore (waits up to 10 seconds).
+// Asks the running TypicalShot to exit, like a click on Exit in its menu: it saves its settings and asks about unsaved editors.
+// TypicalShot up to 1.3 takes /exit, newer ones --exit. Returns True when no TypicalShot runs anymore (waits up to 10 seconds).
 function CloseRunningGreenshot(ExePath, Version: String): Boolean;
 var
   ExitArgument: String;
@@ -108,10 +108,10 @@ begin
     ExitArgument := '--exit';
   if not FileExists(ExePath) then
   begin
-    Log('Greenshot runs, but ' + ExePath + ' is missing, it can not be asked to exit.');
+    Log('TypicalShot runs, but ' + ExePath + ' is missing, it can not be asked to exit.');
     exit;
   end;
-  Log('Asking the running Greenshot to exit: ' + ExePath + ' ' + ExitArgument);
+  Log('Asking the running TypicalShot to exit: ' + ExePath + ' ' + ExitArgument);
   ExecAsOriginalUser(ExePath, ExitArgument, '', SW_HIDE, ewNoWait, ResultCode);
   Waited := 0;
   while (Waited < 10000) and CheckForMutexes(GreenshotMutexes) do
@@ -121,9 +121,9 @@ begin
   end;
   Result := not CheckForMutexes(GreenshotMutexes);
   if Result then
-    Log('Greenshot exited.')
+    Log('TypicalShot exited.')
   else
-    Log('Greenshot still runs after 10 seconds.');
+    Log('TypicalShot still runs after 10 seconds.');
 end;
 
 function InitializeSetup(): Boolean;
@@ -135,15 +135,15 @@ var
 begin
   IsOldVersion := False;
 
-  // Try to find the previous installation path of Greenshot
-  if RegQueryStringValue(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\Greenshot_is1', 'Inno Setup: App Path', PrevAppDir) or
-     RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\Greenshot_is1', 'Inno Setup: App Path', PrevAppDir) or
-     RegQueryStringValue(HKLM, 'Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Greenshot_is1', 'Inno Setup: App Path', PrevAppDir) then
+  // Try to find the previous installation path of TypicalShot
+  if RegQueryStringValue(HKLM, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\TypicalShot_is1', 'Inno Setup: App Path', PrevAppDir) or
+     RegQueryStringValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Uninstall\TypicalShot_is1', 'Inno Setup: App Path', PrevAppDir) or
+     RegQueryStringValue(HKLM, 'Software\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\TypicalShot_is1', 'Inno Setup: App Path', PrevAppDir) then
   begin
     if PrevAppDir <> '' then
     begin
       // Read the version of the old executable
-      if GetVersionNumbers(PrevAppDir + '\Greenshot.exe', VersionMS, VersionLS) then
+      if GetVersionNumbers(PrevAppDir + '\TypicalShot.exe', VersionMS, VersionLS) then
       begin
         Major := VersionMS shr 16;
         Minor := VersionMS and $FFFF;
@@ -159,16 +159,16 @@ begin
     end;
   end;
 
-  // If Greenshot is running AND it is an old version that doesn't support the Restart Manager, abort.
+  // If TypicalShot is running AND it is an old version that doesn't support the Restart Manager, abort.
   // We use a loop with the built-in translated msgSetupAppRunningError so the user can close it and click OK.
   // Unattended nobody can close it: it's asked to exit. With /SUPPRESSMSGBOXES the message box answers Cancel, the setup ends instead of waiting.
   if IsOldVersion and (HasCommandLineSwitch('/SILENT') or HasCommandLineSwitch('/VERYSILENT')) then
-    CloseRunningGreenshot(PrevAppDir + '\Greenshot.exe', '1.3');
+    CloseRunningGreenshot(PrevAppDir + '\TypicalShot.exe', '1.3');
   while IsOldVersion and CheckForMutexes(GreenshotMutexes) do
   begin
-    if SuppressibleMsgBox(FmtMessage(SetupMessage(msgSetupAppRunningError), ['Greenshot']), mbError, MB_OKCANCEL, IDCANCEL) = IDCANCEL then
+    if SuppressibleMsgBox(FmtMessage(SetupMessage(msgSetupAppRunningError), ['TypicalShot']), mbError, MB_OKCANCEL, IDCANCEL) = IDCANCEL then
     begin
-      Log('Greenshot runs and was not closed, the setup ends.');
+      Log('TypicalShot runs and was not closed, the setup ends.');
       Result := False;
       Exit;
     end;
@@ -181,19 +181,19 @@ begin
 end;
 
 /////////////////////////////////////////////////////////////////////
-// greenshot-mcp.exe (a separate download, extracted next to Greenshot.exe) keeps running in the AI tool while it waits for
-// Greenshot, and locks its file in the installation directory. Greenshot tells it to exit when the Restart Manager closes
-// Greenshot; this is the fallback for an install, an update and an uninstall.
+// typicalshot-mcp.exe (a separate download, extracted next to TypicalShot.exe) keeps running in the AI tool while it waits for
+// TypicalShot, and locks its file in the installation directory. TypicalShot tells it to exit when the Restart Manager closes
+// TypicalShot; this is the fallback for an install, an update and an uninstall.
 /////////////////////////////////////////////////////////////////////
 procedure CloseMcpServer();
 var
   ResultCode: Integer;
 begin
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM greenshot-mcp.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM typicalshot-mcp.exe', '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
 
 // autostart.inf wrote the Run value, only this user's can be removed: Windows skips the ones of other users
-// when the file is gone. Another Greenshot, e.g. a portable one, keeps its value.
+// when the file is gone. Another TypicalShot, e.g. a portable one, keeps its value.
 procedure RemoveAutostart();
 var
   RunValue: String;
@@ -213,7 +213,7 @@ begin
   end;
 end;
 
-// Greenshot 1.3 installed for the current user by default (in the profile). An installation for all users doesn't replace it, Inno Setup
+// TypicalShot 1.3 installed for the current user by default (in the profile). An installation for all users doesn't replace it, Inno Setup
 // only finds the previous installation in the registry of the install mode it runs in. Both would stay, and uninstalling the old one later
 // removes the Run value and the Print key setting of this one. So it's removed first, when the user agrees: this installation writes both
 // values again afterwards (task "startup", component "disablesnippingtool"). See docs/vNext/autostart.md.
@@ -224,7 +224,7 @@ var
 begin
   if not IsAdminInstallMode then
     exit;
-  UninstallKey := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\Greenshot_is1';
+  UninstallKey := 'Software\Microsoft\Windows\CurrentVersion\Uninstall\TypicalShot_is1';
   if not RegQueryStringValue(HKCU, UninstallKey, 'InstallLocation', Location) then
     exit;
   if not RegQueryStringValue(HKCU, UninstallKey, 'UninstallString', Uninstaller) then
@@ -245,11 +245,11 @@ begin
     exit;
   end;
 
-  // The user wants it gone: a Greenshot which still runs is asked to exit, its uninstaller refuses to run otherwise (AppMutex).
+  // The user wants it gone: a TypicalShot which still runs is asked to exit, its uninstaller refuses to run otherwise (AppMutex).
   // If it doesn't exit, the old uninstaller asks the user to close it (not when very silent).
-  CloseRunningGreenshot(AddBackslash(Location) + 'Greenshot.exe', Version);
+  CloseRunningGreenshot(AddBackslash(Location) + 'TypicalShot.exe', Version);
 
-  // Not very silent while this setup shows something: the old uninstaller can ask to close a Greenshot which still runs
+  // Not very silent while this setup shows something: the old uninstaller can ask to close a TypicalShot which still runs
   if HasCommandLineSwitch('/VERYSILENT') then
     Parameters := '/VERYSILENT /NORESTART'
   else
@@ -269,8 +269,8 @@ function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
 	CloseMcpServer();
 	RemoveOlderPerUserInstallation();
-	// We must check if Greenshot is running HERE at the handoff point before installation.
-	// This prevents a stale snapshot if the user closes/starts Greenshot while sitting on the wizard pages.
+	// We must check if TypicalShot is running HERE at the handoff point before installation.
+	// This prevents a stale snapshot if the user closes/starts TypicalShot while sitting on the wizard pages.
 	// PrepareToInstall fires right before the Restart Manager checks for locked files.
 	GreenshotWasRunning := CheckForMutexes(GreenshotMutexes);
 	Result := '';
@@ -286,8 +286,8 @@ begin
     GreenshotCanBeRestartedByRM := False;
 
     // At this point (right before installation starts), {app} is fully initialized
-    // and we can check the version of the OLD Greenshot.exe before it gets overwritten.
-    if GetVersionNumbers(ExpandConstant('{app}\Greenshot.exe'), VersionMS, VersionLS) then
+    // and we can check the version of the OLD TypicalShot.exe before it gets overwritten.
+    if GetVersionNumbers(ExpandConstant('{app}\TypicalShot.exe'), VersionMS, VersionLS) then
     begin
       Major := VersionMS shr 16;
       Minor := VersionMS and $FFFF;
@@ -308,20 +308,24 @@ begin
 end;
 
 function ShouldDisableSnippingTool: Boolean;
+var
+  Enabled: Cardinal;
 begin
-  Result := WizardIsComponentSelected('disablesnippingtool');
+  // Another tool, e.g. Greenshot, may have switched it off already: then it isn't ours to switch on again when TypicalShot is uninstalled
+  Result := WizardIsComponentSelected('disablesnippingtool')
+    and not (RegQueryDWordValue(HKCU, 'Control Panel\Keyboard', 'PrintScreenKeyForSnippingEnabled', Enabled) and (Enabled = 0));
 end;
 
 /////////////////////////////////////////////////////////////////////
 // Restart manager support. This is needed to avoid launching a duplicate
-// Greenshot instance when the Restart Manager already handles restart.
+// TypicalShot instance when the Restart Manager already handles restart.
 // When CloseApplications=yes and RestartApplications=yes (setup-header.iss),
-// the RM will close Greenshot before installation and restart it afterwards.
-// In that case, the "Start Greenshot" [Run] entry must be skipped.
+// the RM will close TypicalShot before installation and restart it afterwards.
+// In that case, the "Start TypicalShot" [Run] entry must be skipped.
 /////////////////////////////////////////////////////////////////////
 function NotAlreadyRestarted: Boolean;
 begin
-  // Skip the 'Start Greenshot' post-install option if it was running before installation
+  // Skip the 'Start TypicalShot' post-install option if it was running before installation
   // AND the installed version is new enough to support the Windows Restart Manager.
   Result := not (GreenshotWasRunning and GreenshotCanBeRestartedByRM);
 end;

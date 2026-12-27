@@ -91,7 +91,7 @@ namespace Greenshot.Recipes.Catalog
                 }
                 if (attempt == 2)
                 {
-                    Log.WarnFormat("The signature of the recipe catalog index ({0} bytes) is not from a key Greenshot trusts.", index.Length);
+                    Log.WarnFormat("The signature of the recipe catalog index ({0} bytes) is not from a key TypicalShot trusts.", index.Length);
                     throw new RecipeCatalogException(Texts.Recipe.CatalogNotSigned);
                 }
             }

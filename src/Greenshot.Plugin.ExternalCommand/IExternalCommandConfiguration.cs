@@ -30,7 +30,7 @@ using Greenshot.Base.Core;
 namespace Greenshot.Plugin.ExternalCommand;
 
 [IniSection("ExternalCommand")]
-[Description("Greenshot ExternalCommand Plugin configuration")]
+[Description("TypicalShot ExternalCommand Plugin configuration")]
 [NotChangeableByLink]
 public interface IExternalCommandConfiguration : IIniSection, IAfterLoad
 {

@@ -95,7 +95,7 @@ namespace Greenshot.Editor.Drawing
             catch (Exception ex)
             {
                 // Includes the SecurityAccessDeniedException of the binder for types which aren't allowed
-                Log.Warn("Couldn't read the Greenshot elements from the clipboard.", ex);
+                Log.Warn("Couldn't read the TypicalShot elements from the clipboard.", ex);
                 return null;
             }
         }

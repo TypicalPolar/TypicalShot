@@ -37,7 +37,7 @@ using Microsoft.Win32.SafeHandles;
 namespace Greenshot.Ai
 {
     /// <summary>
-    /// The program which uses Greenshot through greenshot-mcp.exe (e.g. Claude, VS Code), identified by Greenshot itself.
+    /// The program which uses Greenshot through typicalshot-mcp.exe (e.g. Claude, VS Code), identified by Greenshot itself.
     /// </summary>
     public sealed class AiToolClient
     {
@@ -57,7 +57,7 @@ namespace Greenshot.Ai
         public string Signer { get; set; }
 
         /// <summary>
-        /// The process id of greenshot-mcp.exe: one MCP session of the AI tool (window ids from list_windows belong to it)
+        /// The process id of typicalshot-mcp.exe: one MCP session of the AI tool (window ids from list_windows belong to it)
         /// </summary>
         public uint ServerProcessId { get; set; }
 
@@ -66,14 +66,14 @@ namespace Greenshot.Ai
 
     /// <summary>
     /// Identifies who is on the other end of a named pipe connection with source "mcp", instead of trusting the HELLO frame:
-    /// the client process must be greenshot-mcp.exe from Greenshot's own directory (or a path the user configured in
+    /// the client process must be typicalshot-mcp.exe from Greenshot's own directory (or a path the user configured in
     /// AiToolsMcpServerPaths), and the AI tool is the program which started it (shells like cmd.exe in between are skipped).
     /// </summary>
     public static class AiToolCaller
     {
         private static readonly ILog Log = LogManager.GetLogger(typeof(AiToolCaller));
 
-        public const string McpServerFileName = "greenshot-mcp.exe";
+        public const string McpServerFileName = "typicalshot-mcp.exe";
 
         /// <summary>
         /// Programs which only launch the AI tool's command, the AI tool is their parent
@@ -102,7 +102,7 @@ namespace Greenshot.Ai
 
             if (!IsTrustedMcpServer(serverPath, AppDomain.CurrentDomain.BaseDirectory, GetAdditionalMcpServerPaths()))
             {
-                error = $"Only {McpServerFileName} from Greenshot's directory may connect as an AI tool, not '{serverPath ?? "unknown"}'.";
+                error = $"Only {McpServerFileName} from TypicalShot's directory may connect as an AI tool, not '{serverPath ?? "unknown"}'.";
                 return false;
             }
 
@@ -132,7 +132,7 @@ namespace Greenshot.Ai
         }
 
         /// <summary>
-        /// True when the path is greenshot-mcp.exe in Greenshot's directory, or one of the additionally allowed paths
+        /// True when the path is typicalshot-mcp.exe in Greenshot's directory, or one of the additionally allowed paths
         /// (the executable itself or its directory).
         /// </summary>
         internal static bool IsTrustedMcpServer(string serverPath, string greenshotDirectory, IEnumerable<string> additionalPaths)
@@ -174,7 +174,7 @@ namespace Greenshot.Ai
         }
 
         /// <summary>
-        /// The executable of the program which started greenshot-mcp.exe, skipping launchers like cmd.exe.
+        /// The executable of the program which started typicalshot-mcp.exe, skipping launchers like cmd.exe.
         /// </summary>
         private static string FindAiToolPath(uint serverProcessId)
         {

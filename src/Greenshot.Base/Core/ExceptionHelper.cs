@@ -38,15 +38,15 @@ namespace Greenshot.Base.Core
         private static readonly ILog Log = LogManager.GetLogger(typeof(ExceptionHelper));
 
         public const string StackTraceHashMarker = "[stack-trace-hash:";
-        public const string GitHubRepoOwner = "greenshot";
-        public const string GitHubRepoName = "greenshot";
+        public const string GitHubRepoOwner = "TypicalPolar";
+        public const string GitHubRepoName = "TypicalShot";
 
         // Regex to extract exception type from "Exception: <Full.Type.Name>: message" or "<Full.Type.Name>: message"
         private static readonly Regex ExceptionTypeRegex = new(@"^(?:Exception:\s+)?([A-Za-z0-9_.]+(?:Exception|Error))(?::\s*(.*))?$", RegexOptions.Compiled);
 
         // Regex to match and normalize stack frame method calls across Windows locales (en: "at", de: "bei", fr: "à", es: "en", zh: "在", etc.)
         // Matches any leading localized word (or none), followed by method signature starting with Greenshot. or Dapplo. up to closing parenthesis
-        private static readonly Regex StackFrameRegex = new(@"^(?:[^\s(]+\s+)?((?:Greenshot|Dapplo)\.[^(]+(?:\([^)]*\))?)", RegexOptions.Compiled);
+        private static readonly Regex StackFrameRegex = new(@"^(?:[^\s(]+\s+)?((?:TypicalShot|Dapplo)\.[^(]+(?:\([^)]*\))?)", RegexOptions.Compiled);
 
         // Fallback regex to match non-Greenshot/Dapplo stack frames across locales
         private static readonly Regex FallbackStackFrameRegex = new(@"^(?:[^\s(]+\s+)?([A-Za-z0-9_.]+\.[^(]+(?:\([^)]*\))?)", RegexOptions.Compiled);

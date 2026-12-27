@@ -205,6 +205,12 @@ namespace Greenshot.ViewModels
 
         public async Task CheckVersionAsync()
         {
+            if (!UpdateService.HasUpdateFeed)
+            {
+                LatestReleaseVersion ??= Texts.Core.BugreportUnavailable;
+                IsCheckingVersion = false;
+                return;
+            }
             IsCheckingVersion = true;
             try
             {

@@ -4,8 +4,8 @@
 
 .DESCRIPTION
     Uses prepare-portable.ps1, like the release workflow. The ZIP files are named after the installer that was just
-    built: Greenshot-INSTALLER-<version>.exe gives Greenshot-PORTABLE-<version>.zip and Greenshot-Light-PORTABLE-<version>.zip.
-    Greenshot Light is its own build of Greenshot.exe (bin\Release-Light, see Greenshot.csproj).
+    built: TypicalShot-INSTALLER-<version>.exe gives TypicalShot-PORTABLE-<version>.zip and TypicalShot-Light-PORTABLE-<version>.zip.
+    Greenshot Light is its own build of TypicalShot.exe (bin\Release-Light, see Greenshot.csproj).
 #>
 param(
     [Parameter(Mandatory = $true)]
@@ -20,14 +20,14 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$installer = Get-ChildItem -Path $InstallerDir -Filter 'Greenshot-INSTALLER-*.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$installer = Get-ChildItem -Path $InstallerDir -Filter 'TypicalShot-INSTALLER-*.exe' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
 if (-not $installer) {
-    throw "No Greenshot-INSTALLER-*.exe found in $InstallerDir"
+    throw "No TypicalShot-INSTALLER-*.exe found in $InstallerDir"
 }
-$version = $installer.BaseName.Substring('Greenshot-INSTALLER-'.Length)
+$version = $installer.BaseName.Substring('TypicalShot-INSTALLER-'.Length)
 
 $prepareScript = Join-Path $RepositoryRootPath 'prepare-portable.ps1'
-foreach ($edition in @(@{ Prefix = 'Greenshot'; Light = $false; Path = $BuildArtifactsPath }, @{ Prefix = 'Greenshot-Light'; Light = $true; Path = $LightBuildArtifactsPath })) {
+foreach ($edition in @(@{ Prefix = 'TypicalShot'; Light = $false; Path = $BuildArtifactsPath }, @{ Prefix = 'TypicalShot-Light'; Light = $true; Path = $LightBuildArtifactsPath })) {
     $staging = Join-Path ([System.IO.Path]::GetTempPath()) ("greenshot-portable-" + [guid]::NewGuid().ToString('N'))
     try {
         & $prepareScript -RepositoryRootPath $RepositoryRootPath -BuildArtifactsPath $edition.Path -OutputPath $staging -Light:$edition.Light

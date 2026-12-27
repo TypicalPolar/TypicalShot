@@ -27,7 +27,7 @@ using Dapplo.Ini.Interfaces;
 namespace Greenshot.Plugin.Pdf.Configuration;
 
 [IniSection("Pdf")]
-[Description("Greenshot PDF Plugin configuration")]
+[Description("TypicalShot PDF Plugin configuration")]
 public interface IPdfConfiguration : IIniSection
 {
     [Description("Selected PDF page size (Image, Custom, A3, A4, A5, A6, Letter)")]

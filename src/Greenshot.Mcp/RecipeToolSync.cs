@@ -103,13 +103,13 @@ namespace Greenshot.Mcp
             catch (Exception ex) when (ex is GreenshotConnectionException || ex is IOException || ex is UnauthorizedAccessException || ex is TimeoutException)
             {
                 // Greenshot isn't running: keep the tools, calling one starts Greenshot
-                _logger.LogDebug(ex, "Could not get the AI tools from Greenshot.");
+                _logger.LogDebug(ex, "Could not get the AI tools from TypicalShot.");
                 return;
             }
 
             if (!string.Equals((string?)reply["status"], "ok", StringComparison.OrdinalIgnoreCase) || reply["tools"] is not JsonArray entries)
             {
-                _logger.LogWarning("Greenshot did not list its AI tools: {Error}", (string?)reply["stderr"]);
+                _logger.LogWarning("TypicalShot did not list its AI tools: {Error}", (string?)reply["stderr"]);
                 return;
             }
 

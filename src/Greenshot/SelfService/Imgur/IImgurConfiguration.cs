@@ -34,7 +34,7 @@ namespace Greenshot.SelfService.Imgur
     [IniSection("Imgur")]
     // The delete keys of earlier uploads, nothing an administrator sets
     [NotAdministrable]
-    [Description("Your earlier anonymous Imgur uploads, Greenshot no longer uploads to Imgur")]
+    [Description("Your earlier anonymous Imgur uploads, TypicalShot no longer uploads to Imgur")]
     [NotChangeableByLink]
     public interface IImgurConfiguration : IIniSection
     {

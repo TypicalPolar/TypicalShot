@@ -136,7 +136,7 @@ public sealed class DefinitionFolder : IDictionary<string, string>, IDefinitionI
         string iniDirectory = Path.GetDirectoryName(GreenshotEnvironment.ConfigLocation);
         if (string.IsNullOrEmpty(iniDirectory))
         {
-            iniDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Greenshot");
+            iniDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TypicalShot");
         }
 
         return Path.Combine(iniDirectory, folderName);
@@ -213,7 +213,7 @@ public sealed class DefinitionFolder : IDictionary<string, string>, IDefinitionI
                 // Only what Greenshot wrote or imported: a file somebody put into the folder is ignored, the user imports it
                 if (!_approvals.IsKnown(PathOf(fileName)))
                 {
-                    Log.InfoFormat("{0} wasn't written or imported by Greenshot, it is ignored (import it to use it)", PathOf(fileName));
+                    Log.InfoFormat("{0} wasn't written or imported by TypicalShot, it is ignored (import it to use it)", PathOf(fileName));
                     continue;
                 }
 

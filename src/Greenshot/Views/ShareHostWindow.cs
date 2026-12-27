@@ -99,7 +99,7 @@ namespace Greenshot.Views
             ShowInTaskbar = false;
             Topmost = true;
             WindowStartupLocation = WindowStartupLocation.Manual;
-            Title = "Greenshot share";
+            Title = "TypicalShot share";
 
             SourceInitialized += OnSourceInitialized;
             ContentRendered += OnContentRendered;
@@ -239,7 +239,7 @@ namespace Greenshot.Views
 
                 var dataPackage = request.Data;
                 dataPackage.Properties.Title = _title ?? "Share a screenshot";
-                dataPackage.Properties.ApplicationName = "Greenshot";
+                dataPackage.Properties.ApplicationName = "TypicalShot";
                 dataPackage.Properties.Thumbnail = imageRandomAccessStreamReference;
                 dataPackage.Properties.LogoBackgroundColor = Color.FromArgb(0xff, 0x3d, 0x3d, 0x3d);
 

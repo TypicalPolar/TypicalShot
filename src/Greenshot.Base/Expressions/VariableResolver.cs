@@ -347,12 +347,12 @@ namespace Greenshot.Base.Expressions
                 switch (purpose)
                 {
                     case TemplatePurpose.Folder:
-                        return "${{{0}}} can't be used here: this is a folder or a path, and the value of {0} comes from outside Greenshot " +
+                        return "${{{0}}} can't be used here: this is a folder or a path, and the value of {0} comes from outside TypicalShot " +
                                "(the capture, an opened file, the command line or a recipe variable), so it could point anywhere. " +
                                "Such a value may only be part of a file name. Use a fixed folder here, e.g. ${{user.pictures}}";
                     case TemplatePurpose.Command:
                     case TemplatePurpose.Argument:
-                        return "${{{0}}} can't be used here: this is part of a command, and the value of {0} comes from outside Greenshot " +
+                        return "${{{0}}} can't be used here: this is part of a command, and the value of {0} comes from outside TypicalShot " +
                                "(the capture, an opened file, the command line or a recipe variable), so it could run anything";
                 }
             }

@@ -42,11 +42,17 @@ namespace Greenshot.Helpers
         private readonly object _lifecycleLock = new object();
         private static readonly ILog Log = LogManager.GetLogger(typeof(UpdateService));
         private static readonly ICoreConfiguration CoreConfig = IniConfigRegistry.GetSection<ICoreConfiguration>();
-        private static readonly Uri UpdateFeed = new Uri("https://getgreenshot.org/update-feed.json");
-        private static readonly Uri Downloads = new Uri("https://getgreenshot.org/downloads");
+        // TypicalShot has no update feed yet. Not the one of Greenshot: it would offer Greenshot as an update of TypicalShot.
+        private static readonly Uri UpdateFeed = null;
+        private static readonly Uri Downloads = new Uri("https://github.com/TypicalPolar/TypicalShot/releases");
         // The longest single wait of the background loop, Task.Delay throws above about 24.8 days
         private static readonly TimeSpan MaxWait = TimeSpan.FromDays(1);
         private CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+
+        /// <summary>
+        /// False when there is no feed to ask for a newer version: the check does nothing then
+        /// </summary>
+        public static bool HasUpdateFeed => UpdateFeed != null;
 
         /// <summary>
         /// URI pointing to the Greenshot downloads webpage, for any other edition than Full with ?edition=light (etc.)
@@ -308,6 +314,12 @@ namespace Greenshot.Helpers
         /// <returns>True if the update check completed successfully, false if an error occurred (e.g. offline).</returns>
         public async Task<bool> CheckForUpdatesAsync(bool showNotification = false, CancellationToken cancellationToken = default)
         {
+            if (!HasUpdateFeed)
+            {
+                Log.Debug("There is no update feed, not checking for updates.");
+                return true;
+            }
+
             Log.InfoFormat("Checking for updates from {0}", UpdateFeed);
 
             try

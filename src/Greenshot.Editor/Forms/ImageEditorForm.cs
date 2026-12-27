@@ -3098,7 +3098,7 @@ namespace Greenshot.Editor.Forms
 
         private void SaveElementsToolStripMenuItemClick(object sender, EventArgs e)
         {
-            string path = FileDialogs.PickFileToSave(Handle, "Greenshot templates (*.gst)|*.gst", Path.GetFileName(OutputTemplates.PreviewFileName(_surface.CaptureDetails)));
+            string path = FileDialogs.PickFileToSave(Handle, "TypicalShot templates (*.gst)|*.gst", Path.GetFileName(OutputTemplates.PreviewFileName(_surface.CaptureDetails)));
             if (path != null)
             {
                 using Stream streamWrite = File.OpenWrite(path);
@@ -3108,7 +3108,7 @@ namespace Greenshot.Editor.Forms
 
         private void LoadElementsToolStripMenuItemClick(object sender, EventArgs e)
         {
-            string path = FileDialogs.PickFileToOpen(Handle, "Greenshot templates (*.gst)|*.gst");
+            string path = FileDialogs.PickFileToOpen(Handle, "TypicalShot templates (*.gst)|*.gst");
             if (path != null)
             {
                 using (Stream streamRead = File.OpenRead(path))

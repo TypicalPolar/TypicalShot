@@ -75,7 +75,7 @@ namespace Greenshot.Destinations.ImageSearch
             }
 
             var page = new StringBuilder();
-            page.Append("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"no-referrer\"><title>Greenshot</title></head><body>");
+            page.Append("<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"referrer\" content=\"no-referrer\"><title>TypicalShot</title></head><body>");
             page.Append("<form id=\"search\" method=\"post\" enctype=\"multipart/form-data\" action=\"").Append(WebUtility.HtmlEncode(actionUri.AbsoluteUri)).Append("\">");
             foreach (var field in fields)
             {

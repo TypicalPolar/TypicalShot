@@ -27,7 +27,7 @@ using Greenshot.Plugin.Office.OfficeInterop;
 namespace Greenshot.Plugin.Office
 {
     [IniSection("Office")]
-    [Description("Greenshot Office configuration")]
+    [Description("TypicalShot Office configuration")]
     public interface IOfficeConfiguration : IIniSection
     {
         [Description("Default type for emails. (Text, HTML)")]

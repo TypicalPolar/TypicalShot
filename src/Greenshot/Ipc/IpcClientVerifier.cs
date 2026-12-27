@@ -29,7 +29,7 @@ namespace Greenshot.Ipc
     /// <summary>
     /// Checks that the program on the other end of a pipe connection is one of Greenshot's own executables, from Greenshot's
     /// directory, and that it announced a source this executable uses. Other programs can't talk to the pipe directly;
-    /// they can only start these executables, which then decide the source (e.g. greenshot-cli.exe is always "cli").
+    /// they can only start these executables, which then decide the source (e.g. typicalshot-cli.exe is always "cli").
     /// Source "mcp" is checked by AiToolCaller, which also identifies the AI tool.
     /// </summary>
     public static class IpcClientVerifier
@@ -37,11 +37,11 @@ namespace Greenshot.Ipc
         private static readonly Dictionary<string, string[]> SourcesByExecutable = new Dictionary<string, string[]>(StringComparer.OrdinalIgnoreCase)
         {
             // A second Greenshot instance forwards its command line
-            ["Greenshot.exe"] = new[] { IpcSources.Cli },
-            // greenshot-cli.exe, the console front end
-            ["greenshot-cli.exe"] = new[] { IpcSources.Cli },
-            // greenshot-proxy.exe: greenshot: URLs, Explorer "Open with" and the browser extension (native messaging)
-            ["greenshot-proxy.exe"] = new[] { IpcSources.UrlScheme, IpcSources.OpenWith, IpcSources.NativeMessaging }
+            ["TypicalShot.exe"] = new[] { IpcSources.Cli },
+            // typicalshot-cli.exe, the console front end
+            ["typicalshot-cli.exe"] = new[] { IpcSources.Cli },
+            // typicalshot-proxy.exe: greenshot: URLs, Explorer "Open with" and the browser extension (native messaging)
+            ["typicalshot-proxy.exe"] = new[] { IpcSources.UrlScheme, IpcSources.OpenWith, IpcSources.NativeMessaging }
         };
 
         /// <summary>
@@ -66,7 +66,7 @@ namespace Greenshot.Ipc
             if (fileName == null || !SourcesByExecutable.TryGetValue(fileName, out var sources) ||
                 !string.Equals(PipeClientProcess.NormalizeDirectory(Path.GetDirectoryName(clientPath)), PipeClientProcess.NormalizeDirectory(greenshotDirectory), StringComparison.OrdinalIgnoreCase))
             {
-                error = $"Only Greenshot's own programs may connect, not '{clientPath ?? "unknown"}'.";
+                error = $"Only TypicalShot's own programs may connect, not '{clientPath ?? "unknown"}'.";
                 return false;
             }
             if (Array.FindIndex(sources, s => string.Equals(s, source, StringComparison.OrdinalIgnoreCase)) < 0)

@@ -142,7 +142,7 @@ namespace Greenshot.Tests.Forms
             Assert.NotNull(sysInfo.EnvironmentReport);
 
             Assert.Contains("Memory", sysInfo.EnvironmentReport);
-            Assert.Contains("Greenshot", sysInfo.EnvironmentReport);
+            Assert.Contains("TypicalShot", sysInfo.EnvironmentReport);
             Assert.Contains("PID:", sysInfo.ProcessStatsText);
         }
 
@@ -779,7 +779,7 @@ namespace Greenshot.Tests.Forms
             {
                 File.WriteAllText(Path.Combine(baseDir, "match.dll"), "match");
                 File.WriteAllText(Path.Combine(baseDir, "Plugins", "mismatch.dll"), "changed content");
-                File.WriteAllText(Path.Combine(baseDir, "Greenshot.exe"), "not in the manifest");
+                File.WriteAllText(Path.Combine(baseDir, "TypicalShot.exe"), "not in the manifest");
 
                 string manifestPath = Path.Combine(baseDir, "checksum.SHA256");
                 File.WriteAllLines(manifestPath, new[]
@@ -802,7 +802,7 @@ namespace Greenshot.Tests.Forms
                 Assert.Contains(vm.AllItems, i => i.RelativePath == "match.dll" && i.Status == ChecksumStatus.Match);
                 Assert.Contains(vm.AllItems, i => i.RelativePath == @"Plugins\mismatch.dll" && i.Status == ChecksumStatus.Mismatch);
                 Assert.Contains(vm.AllItems, i => i.RelativePath == "missing.dll" && i.Status == ChecksumStatus.Missing);
-                Assert.Contains(vm.AllItems, i => i.RelativePath == "Greenshot.exe" && i.Status == ChecksumStatus.Unlisted);
+                Assert.Contains(vm.AllItems, i => i.RelativePath == "TypicalShot.exe" && i.Status == ChecksumStatus.Unlisted);
                 Assert.Equal(1, vm.MatchedCount);
                 Assert.Equal(1, vm.MismatchedCount);
                 Assert.Equal(1, vm.MissingCount);
@@ -879,10 +879,10 @@ namespace Greenshot.Tests.Forms
             Assert.True(ChecksumSectionViewModel.CanSkipFile(@"Plugins\Office\Languages\language_office-de-DE.xml"));
             Assert.True(ChecksumSectionViewModel.CanSkipFile(@"Languages\custom.xml"));
 
-            Assert.False(ChecksumSectionViewModel.CanSkipFile("Greenshot.exe"));
+            Assert.False(ChecksumSectionViewModel.CanSkipFile("TypicalShot.exe"));
             Assert.False(ChecksumSectionViewModel.CanSkipFile("log4net-release.xml"));
             Assert.False(ChecksumSectionViewModel.CanSkipFile("checksum.SHA256"));
-            Assert.False(ChecksumSectionViewModel.CanSkipFile("Greenshot.exe.config"));
+            Assert.False(ChecksumSectionViewModel.CanSkipFile("TypicalShot.exe.config"));
             Assert.False(ChecksumSectionViewModel.CanSkipFile(""));
             Assert.False(ChecksumSectionViewModel.CanSkipFile(null));
         }

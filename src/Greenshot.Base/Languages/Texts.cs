@@ -264,10 +264,10 @@ namespace Greenshot.Base.Languages
             if (applicationFolder != null)
             {
                 // PortableApps.com layout
-                candidates.Add(Path.Combine(applicationFolder, @"App\Greenshot\Languages"));
+                candidates.Add(Path.Combine(applicationFolder, @"App\TypicalShot\Languages"));
             }
 
-            candidates.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"Greenshot\Languages"));
+            candidates.Add(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), @"TypicalShot\Languages"));
             if (applicationFolder != null)
             {
                 candidates.Add(Path.Combine(applicationFolder, "Languages"));

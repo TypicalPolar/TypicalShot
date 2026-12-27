@@ -48,7 +48,7 @@ namespace Greenshot.Helpers
         /// </summary>
         internal const string StartupApprovedRun32Key = @"Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run32";
 
-        internal const string ValueName = "Greenshot";
+        internal const string ValueName = "TypicalShot";
 
         /// <summary>
         /// The Run value: the quoted path with --autostart, so a second start at the logon ends silently (see GreenshotApplication.Start).
@@ -57,7 +57,7 @@ namespace Greenshot.Helpers
         internal static string CreateRunValue(string executablePath) => $"\"{executablePath}\" --autostart";
 
         /// <summary>
-        /// Does this Greenshot start with Windows? An entry for another Greenshot.exe doesn't count, nor one switched off in Windows.
+        /// Does this Greenshot start with Windows? An entry for another TypicalShot.exe doesn't count, nor one switched off in Windows.
         /// </summary>
         public static bool IsAutostartEnabled()
         {
@@ -68,7 +68,7 @@ namespace Greenshot.Helpers
             }
             catch (Exception ex)
             {
-                Log.Error("Couldn't check if Greenshot starts with Windows", ex);
+                Log.Error("Couldn't check if TypicalShot starts with Windows", ex);
                 return false;
             }
         }
@@ -86,7 +86,7 @@ namespace Greenshot.Helpers
             }
             catch (Exception ex)
             {
-                Log.Error("Couldn't let Greenshot start with Windows", ex);
+                Log.Error("Couldn't let TypicalShot start with Windows", ex);
             }
         }
 
@@ -102,7 +102,7 @@ namespace Greenshot.Helpers
             }
             catch (Exception ex)
             {
-                Log.Error("Couldn't stop Greenshot from starting with Windows", ex);
+                Log.Error("Couldn't stop TypicalShot from starting with Windows", ex);
             }
         }
 
@@ -125,7 +125,7 @@ namespace Greenshot.Helpers
             {
                 if (machineLocation.StartsExecutable(executablePath) && machineLocation.IsApproved())
                 {
-                    Log.Info("Greenshot already starts with Windows for all users.");
+                    Log.Info("TypicalShot already starts with Windows for all users.");
                     return;
                 }
             }
@@ -144,7 +144,7 @@ namespace Greenshot.Helpers
                     approvedKey.DeleteValue(ValueName, false);
                 }
             }
-            Log.InfoFormat("Greenshot starts with Windows: {0}", executablePath);
+            Log.InfoFormat("TypicalShot starts with Windows: {0}", executablePath);
         }
 
         internal static void DisableAutostart(RunLocations locations, string executablePath)

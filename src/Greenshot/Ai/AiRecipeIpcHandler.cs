@@ -41,7 +41,7 @@ using log4net;
 namespace Greenshot.Ai
 {
     /// <summary>
-    /// AI tools writing recipes (greenshot-mcp.exe). The caller (<see cref="IpcSecurityDispatcher"/>) already checked the source,
+    /// AI tools writing recipes (typicalshot-mcp.exe). The caller (<see cref="IpcSecurityDispatcher"/>) already checked the source,
     /// the connection (<see cref="AiToolCaller"/>) and the user's consent for the AI tool.
     /// <list type="bullet">
     /// <item>RECIPE_CATALOG: what a recipe can use on this PC: step types with their contracts, destinations, triggers and the existing recipes</item>
@@ -213,14 +213,14 @@ namespace Greenshot.Ai
         private static readonly object[] TriggerTypes =
         {
             new { type = TriggerConfig.TypeHotkey, parameters = "Hotkey (e.g. \"Ctrl+Shift+F9\")", note = "starts when the user presses the hotkey" },
-            new { type = TriggerConfig.TypeContextMenu, parameters = "MenuItemText, Group, Order", note = "an entry in the Greenshot menu" },
+            new { type = TriggerConfig.TypeContextMenu, parameters = "MenuItemText, Group, Order", note = "an entry in the TypicalShot menu" },
             new { type = TriggerConfig.TypeEditor, parameters = "MenuItemText, Group, Order", note = "an entry in the editor's recipe menu, works on the open image" },
             new { type = TriggerConfig.TypeClipboard, parameters = "OnImageCopied, FormatFilter", note = "runs on its own when an image is copied" },
             new { type = TriggerConfig.TypeManual, parameters = "", note = "only started from the recipe list" },
-            new { type = TriggerConfig.TypeCommandline, parameters = "Command, Description, FireAndForget, Stdout, Arguments, AllowBrowserInvocation", note = "greenshot-cli.exe run <Command>" },
-            new { type = TriggerConfig.TypeOpenFile, parameters = "Filter, FireAndForget", note = "runs for files opened with Greenshot" },
+            new { type = TriggerConfig.TypeCommandline, parameters = "Command, Description, FireAndForget, Stdout, Arguments, AllowBrowserInvocation", note = "typicalshot-cli.exe run <Command>" },
+            new { type = TriggerConfig.TypeOpenFile, parameters = "Filter, FireAndForget", note = "runs for files opened with TypicalShot" },
             new { type = TriggerConfig.TypeExtension, parameters = "Browser, FireAndForget", note = "handles captures from the browser extension" },
-            new { type = TriggerConfig.TypeNotification, parameters = "", note = "handles the capture of a clicked Greenshot notification" },
+            new { type = TriggerConfig.TypeNotification, parameters = "", note = "handles the capture of a clicked TypicalShot notification" },
             new { type = TriggerConfig.TypeAiTool, parameters = "ToolName, Title, Description, ReadOnly, Destructive, Arguments, MaxImageSize", note = "offers the recipe as a tool to AI tools" }
         };
 
@@ -740,7 +740,7 @@ namespace Greenshot.Ai
             }
             if (string.IsNullOrEmpty(configDirectory))
             {
-                configDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Greenshot");
+                configDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TypicalShot");
             }
             return Path.Combine(configDirectory, "Recipes", "AI");
         }
@@ -765,7 +765,7 @@ namespace Greenshot.Ai
             catch (Exception ex)
             {
                 Log.Error($"Could not save the recipe '{recipe.Id}' to '{filePath}'.", ex);
-                return $"The user approved the recipe, but Greenshot could not save it: {ex.Message}";
+                return $"The user approved the recipe, but TypicalShot could not save it: {ex.Message}";
             }
 
             Log.InfoFormat("Saved the recipe '{0}' proposed by {1} to '{2}'.", recipe.Id, client, filePath);

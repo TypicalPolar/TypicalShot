@@ -36,9 +36,9 @@ namespace Greenshot.Tests.Core
         private const string AppIdsKey = @"Software\Classes\AppUserModelId";
 
         [Theory]
-        [InlineData("\"C:\\Program Files\\Greenshot\\Greenshot.exe\" -ToastActivated", "Greenshot.exe")]
-        [InlineData("C:\\Tools\\Greenshot.exe -ToastActivated", "Greenshot.exe")]
-        [InlineData("\"C:\\Users\\a b\\Downloads\\Greenshot-PORTABLE-1.3.304-RELEASE\\Greenshot.exe\"", "Greenshot.exe")]
+        [InlineData("\"C:\\Program Files\\Greenshot\\TypicalShot.exe\" -ToastActivated", "TypicalShot.exe")]
+        [InlineData("C:\\Tools\\TypicalShot.exe -ToastActivated", "TypicalShot.exe")]
+        [InlineData("\"C:\\Users\\a b\\Downloads\\Greenshot-PORTABLE-1.3.304-RELEASE\\TypicalShot.exe\"", "TypicalShot.exe")]
         [InlineData("\"C:\\Tools\\MyGreenshot.exe\" -ToastActivated", "MyGreenshot.exe")]
         [InlineData("", null)]
         [InlineData(null, null)]

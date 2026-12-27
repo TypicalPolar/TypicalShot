@@ -42,7 +42,7 @@ namespace Greenshot.Tests.Forms
         [InlineData(@"Plugins\Greenshot.Plugin.Atlassian\Greenshot.Plugin.Atlassian.pdb", true)]
         // A library left behind by an older version, and program files, are not skipped
         [InlineData("Nodify.dll", false)]
-        [InlineData("Greenshot.exe", false)]
+        [InlineData("TypicalShot.exe", false)]
         [InlineData(@"Languages\Greenshot.Base.dll", false)]
         [InlineData(@"Plugins\Greenshot.Plugin.Atlassian\readme.txt", false)]
         public void CanSkipFile_SkipsOnlyFilesThatAreNotProgramFiles(string path, bool skipped)

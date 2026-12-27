@@ -31,7 +31,7 @@ namespace Greenshot.Ipc
     /// </summary>
     public static class NamedPipeEndpoint
     {
-        private const string PipePrefix = "Greenshot_";
+        private const string PipePrefix = "TypicalShot_";
 
         public static string GetUserSid()
         {

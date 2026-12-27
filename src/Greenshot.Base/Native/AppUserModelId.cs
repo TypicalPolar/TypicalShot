@@ -34,7 +34,7 @@ namespace Greenshot.Base.Native
         /// <summary>
         /// The app id of Greenshot, the same as the one of the start menu shortcut (see tasks-icons-reg.iss) and of the toasts
         /// </summary>
-        public const string Greenshot = "Greenshot";
+        public const string TypicalShot = "TypicalShot";
 
         /// <summary>
         /// Gives this process the app id, before it shows a window or its tray icon. It writes nothing, the registration of the

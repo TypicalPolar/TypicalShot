@@ -51,15 +51,15 @@ namespace Greenshot.Ipc.Cli
         internal static CliParseResult Ok(IpcEnvelope envelope) => new CliParseResult(envelope, null, envelope.Json);
 
         internal static CliParseResult Fail(string detail, bool json, bool showUsageHint = true) =>
-            new CliParseResult(null, "Error: " + detail + (showUsageHint ? "\nUse 'greenshot-cli --help' for usage." : string.Empty), json);
+            new CliParseResult(null, "Error: " + detail + (showUsageHint ? "\nUse 'typicalshot-cli --help' for usage." : string.Empty), json);
     }
 
     /// <summary>
-    /// Parses the raw command line forwarded by greenshot-cli.exe / greenshot-proxy.exe (CLI request) into the command to dispatch.
+    /// Parses the raw command line forwarded by typicalshot-cli.exe / typicalshot-proxy.exe (CLI request) into the command to dispatch.
     /// What is accepted depends on the connection source, which the executable announced in its HELLO frame:
     /// <list type="bullet">
-    /// <item><c>cli</c>: the full command line syntax of greenshot-cli.exe</item>
-    /// <item><c>url_scheme</c>: exactly one <c>greenshot:</c> URL</item>
+    /// <item><c>cli</c>: the full command line syntax of typicalshot-cli.exe</item>
+    /// <item><c>url_scheme</c>: exactly one <c>typicalshot:</c> URL</item>
     /// <item><c>open_with</c>: file paths, optionally preceded by <c>--file</c></item>
     /// </list>
     /// The resulting command is still subject to the per-source whitelist of <see cref="IpcSecurityDispatcher"/>.
@@ -105,9 +105,9 @@ namespace Greenshot.Ipc.Cli
 
         private static CliParseResult ParseUrlScheme(IList<string> argv, string cwd)
         {
-            if (argv.Count != 1 || !argv[0].StartsWith("greenshot:", StringComparison.OrdinalIgnoreCase))
+            if (argv.Count != 1 || !UrlScheme.IsMatch(argv[0]))
             {
-                return CliParseResult.Fail("expected exactly one greenshot: URL.", false, false);
+                return CliParseResult.Fail("expected exactly one typicalshot: URL.", false, false);
             }
             var envelope = CreateEnvelope("URL_SCHEME", cwd);
             envelope.RawInput = argv[0];
@@ -178,7 +178,7 @@ namespace Greenshot.Ipc.Cli
                 return CliParseResult.Ok(CreateEnvelope(command, cwd));
             }
 
-            if (first.StartsWith("greenshot:", StringComparison.OrdinalIgnoreCase))
+            if (UrlScheme.IsMatch(first))
             {
                 if (argv.Count > 1)
                 {

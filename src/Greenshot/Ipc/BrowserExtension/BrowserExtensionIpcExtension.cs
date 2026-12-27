@@ -127,8 +127,8 @@ namespace Greenshot.Ipc.BrowserExtension
             if (shell == null)
             {
                 importedBmp.Dispose();
-                Log.Warn("IMPORT_CAPTURE rejected: Greenshot is not ready to import captures.");
-                await ReplyImportCaptureAsync(context, false, "Error: Greenshot is not ready to import captures.").ConfigureAwait(false);
+                Log.Warn("IMPORT_CAPTURE rejected: TypicalShot is not ready to import captures.");
+                await ReplyImportCaptureAsync(context, false, "Error: TypicalShot is not ready to import captures.").ConfigureAwait(false);
                 return;
             }
 
@@ -182,7 +182,7 @@ namespace Greenshot.Ipc.BrowserExtension
                 // The window handle is gone (Greenshot is shutting down)
                 importedBmp.Dispose();
                 Log.Warn("IMPORT_CAPTURE could not be handed to the UI thread", ex);
-                await ReplyImportCaptureAsync(context, false, "Error: Greenshot is not ready to import captures.").ConfigureAwait(false);
+                await ReplyImportCaptureAsync(context, false, "Error: TypicalShot is not ready to import captures.").ConfigureAwait(false);
                 return;
             }
 

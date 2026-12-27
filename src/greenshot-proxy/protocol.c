@@ -79,11 +79,11 @@ int ReceiveTextReply(HANDLE hPipe, BOOL bPrint)
         UINT32_T length = 0;
         if (!ReadExact(hPipe, FALSE, &length, sizeof(length)))
         {
-            return ReplyError(bPrint, "Error: the connection to Greenshot was closed before a result was received.\n");
+            return ReplyError(bPrint, "Error: the connection to TypicalShot was closed before a result was received.\n");
         }
         if (length < 1 || length > MAX_PAYLOAD_SIZE)
         {
-            return ReplyError(bPrint, "Error: received an invalid response from Greenshot.\n");
+            return ReplyError(bPrint, "Error: received an invalid response from TypicalShot.\n");
         }
 
         BYTE* pFrame = (BYTE*)RtAlloc(length);
@@ -94,7 +94,7 @@ int ReceiveTextReply(HANDLE hPipe, BOOL bPrint)
         if (!ReadExact(hPipe, FALSE, pFrame, length))
         {
             RtFree(pFrame);
-            return ReplyError(bPrint, "Error: the connection to Greenshot was closed before a result was received.\n");
+            return ReplyError(bPrint, "Error: the connection to TypicalShot was closed before a result was received.\n");
         }
 
         BYTE type = pFrame[0];
@@ -112,7 +112,7 @@ int ReceiveTextReply(HANDLE hPipe, BOOL bPrint)
         if (type != TEXT_FRAME_STDOUT && type != TEXT_FRAME_STDERR)
         {
             RtFree(pFrame);
-            return ReplyError(bPrint, "Error: received an invalid response from Greenshot.\n");
+            return ReplyError(bPrint, "Error: received an invalid response from TypicalShot.\n");
         }
 
         if (bPrint)

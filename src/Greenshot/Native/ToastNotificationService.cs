@@ -83,18 +83,18 @@ namespace Greenshot.Plugin.Win10
                 {
                     RemoveOldRegistrations();
                 }
-                DesktopToasts.Register(ToastNotificationService.AppId, "Greenshot", WriteIcon(), $"\"{Application.ExecutablePath}\"");
+                DesktopToasts.Register(ToastNotificationService.AppId, "TypicalShot", WriteIcon(), $"\"{Application.ExecutablePath}\"");
                 var setting = DesktopToasts.GetSetting(ToastNotificationService.AppId);
                 if (setting == NotificationSetting.DisabledByManifest)
                 {
                     // Not a choice of the user, like the other settings (see IsEnabled): this Greenshot can't show toasts at all
                     ToastActivator.Activated -= service.HandleClick;
-                    Log.InfoFormat("Windows can't show Greenshot's toasts ({0}), the tray icon shows the notifications.", setting);
+                    Log.InfoFormat("Windows can't show TypicalShot's toasts ({0}), the tray icon shows the notifications.", setting);
                     return null;
                 }
                 if (setting != NotificationSetting.Enabled)
                 {
-                    Log.InfoFormat("Notifications are turned off ({0}), Greenshot shows none while they are off.", setting);
+                    Log.InfoFormat("Notifications are turned off ({0}), TypicalShot shows none while they are off.", setting);
                 }
                 return service;
             }
@@ -160,7 +160,7 @@ namespace Greenshot.Plugin.Win10
         /// <summary>
         /// The app id of Greenshot, the same as the one of the start menu shortcut (see tasks-icons-reg.iss)
         /// </summary>
-        public const string AppId = "Greenshot";
+        public const string AppId = "TypicalShot";
 
         private static readonly ILog Log = LogManager.GetLogger(typeof(ToastNotificationService));
         private static readonly ICoreConfiguration CoreConfiguration = IniConfigRegistry.GetSection<ICoreConfiguration>();
@@ -190,7 +190,7 @@ namespace Greenshot.Plugin.Win10
                 }
                 catch (Exception ex)
                 {
-                    Log.Warn("Couldn't read whether Windows shows Greenshot's toasts.", ex);
+                    Log.Warn("Couldn't read whether Windows shows TypicalShot's toasts.", ex);
                     return false;
                 }
             }
@@ -227,7 +227,7 @@ namespace Greenshot.Plugin.Win10
             }
             if (notification.Lines.Count > 0)
             {
-                content.AddText(notification.Title ?? "Greenshot");
+                content.AddText(notification.Title ?? "TypicalShot");
                 if (notification.Lines.Count == 1 && statusIcon == null)
                 {
                     // One destination: its icon is the big image (visible also when the toast is collapsed in the notification

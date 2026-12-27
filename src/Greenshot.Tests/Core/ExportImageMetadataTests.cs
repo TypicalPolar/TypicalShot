@@ -71,7 +71,7 @@ namespace Greenshot.Tests.Core
         {
             var captureDetails = new CaptureDetails { CaptureMode = CaptureMode.Region };
             var metadata = ExportImageMetadata.ForExport(captureDetails, [], "Author", "Copyright");
-            Assert.StartsWith("Greenshot ", metadata.Software);
+            Assert.StartsWith("TypicalShot ", metadata.Software);
             Assert.False(metadata.HasDetails);
             Assert.Null(metadata.Author);
             Assert.Null(metadata.Copyright);

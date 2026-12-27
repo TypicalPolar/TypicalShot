@@ -1,3 +1,8 @@
+TypicalShot
+===========
+
+TypicalShot is a modified version of Greenshot, and is not made or endorsed by the Greenshot team. It installs and runs next to Greenshot, see [docs/vNext/typicalshot.md](docs/vNext/typicalshot.md). The rest of this file is the README of Greenshot.
+
 Greenshot - a free screenshot tool optimized for productivity
 =============================================================
 

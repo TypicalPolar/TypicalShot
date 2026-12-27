@@ -29,7 +29,7 @@ using Dapplo.Ini.WindowsPolicies;
 namespace Greenshot.Plugin.Box;
 
 [IniSection("Box")]
-[Description("Greenshot Box Plugin configuration")]
+[Description("TypicalShot Box Plugin configuration")]
 public interface IBoxConfiguration : IIniSection, IAfterLoad
 {
     [Description("What file type to use for uploading")]

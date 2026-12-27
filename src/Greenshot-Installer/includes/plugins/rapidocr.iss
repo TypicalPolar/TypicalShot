@@ -33,4 +33,4 @@ cn.rapidocr=RapidOCR 文本识别插件（选择后下载模型）
 
 [UninstallDelete]
 // The downloaded onnxruntime.dll and models next to greenshot.ini (only greenshot.ini itself is kept)
-Type: filesandordirs; Name: "{userappdata}\Greenshot\RapidOCR"
+Type: filesandordirs; Name: "{userappdata}\TypicalShot\RapidOCR"

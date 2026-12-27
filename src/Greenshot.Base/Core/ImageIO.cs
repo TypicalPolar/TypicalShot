@@ -516,7 +516,7 @@ namespace Greenshot.Base.Core
             return TmpDirectory;
         }
 
-        private static string TmpDirectory => Path.Combine(Path.GetTempPath(), "Greenshot", "Files");
+        private static string TmpDirectory => Path.Combine(Path.GetTempPath(), "TypicalShot", "Files");
 
         /// <summary>
         /// Removes the files in Greenshot's temp directory which are older than the lifetime of a temp file, e.g. left by an earlier run

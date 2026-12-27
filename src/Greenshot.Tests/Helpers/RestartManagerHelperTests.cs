@@ -32,7 +32,7 @@ namespace Greenshot.Tests.Helpers
         /// Splits the arguments the way Windows does for the restarted process.
         /// The executable name follows different rules, so a dummy one is put in front and left out of the result.
         /// </summary>
-        private static string[] SplitArguments(string arguments) => Shell32Api.SplitCommandLine("Greenshot.exe " + arguments).Skip(1).ToArray();
+        private static string[] SplitArguments(string arguments) => Shell32Api.SplitCommandLine("TypicalShot.exe " + arguments).Skip(1).ToArray();
 
         [Fact]
         public void CreateRestartArguments_WithoutIniDirectory_OnlyRestores()

@@ -31,9 +31,9 @@ namespace Greenshot.Ipc.BrowserExtension
 {
     /// <summary>
     /// Decides which browser extensions may talk to Greenshot over a native_messaging connection.
-    /// The browser only starts greenshot-proxy.exe for extensions listed in the native messaging host manifest,
+    /// The browser only starts typicalshot-proxy.exe for extensions listed in the native messaging host manifest,
     /// and the proxy passes the caller's origin on in HELLO. Greenshot checks that origin against the same list,
-    /// so a host manifest registered elsewhere (pointing at greenshot-proxy.exe) does not open Greenshot to other extensions.
+    /// so a host manifest registered elsewhere (pointing at typicalshot-proxy.exe) does not open Greenshot to other extensions.
     /// Allowed are the official extension IDs plus whatever the host manifests next to Greenshot allow
     /// (the self-service debug page writes a development extension ID into org.greenshot.proxy.json).
     /// </summary>
@@ -62,7 +62,7 @@ namespace Greenshot.Ipc.BrowserExtension
             _manifestDirectory = manifestDirectory;
         }
 
-        /// <summary>Policy for the installed Greenshot: the manifests are installed next to Greenshot.exe and greenshot-proxy.exe</summary>
+        /// <summary>Policy for the installed Greenshot: the manifests are installed next to TypicalShot.exe and typicalshot-proxy.exe</summary>
         public static ExtensionOriginPolicy ForApplicationDirectory() => new ExtensionOriginPolicy(AppDomain.CurrentDomain.BaseDirectory);
 
         /// <summary>

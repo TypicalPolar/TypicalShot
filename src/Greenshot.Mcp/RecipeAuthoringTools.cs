@@ -40,25 +40,25 @@ namespace Greenshot.Mcp
     public sealed class RecipeAuthoringTools
     {
         [McpServerTool(Name = "get_recipe_schema", Title = "Get the recipe schema", ReadOnly = true, Idempotent = true, OpenWorld = false)]
-        [Description("Returns the JSON schema of Greenshot recipes. A recipe is a capture workflow: triggers " +
+        [Description("Returns the JSON schema of TypicalShot recipes. A recipe is a capture workflow: triggers " +
                      "(hotkey, menu entry, command line, AI tool, ...) start a flow of steps (capture source, selection, effects, OCR, " +
                      "destinations such as file, clipboard, editor or an upload). Use it with get_recipe_catalog to write a recipe the user asked for.")]
         public static CallToolResult GetRecipeSchema()
         {
             var builder = new StringBuilder();
-            builder.AppendLine("# Greenshot recipe JSON schema");
+            builder.AppendLine("# TypicalShot recipe JSON schema");
             builder.AppendLine(ReadResource("recipe.schema.json"));
             builder.AppendLine();
             builder.AppendLine("# Examples");
-            builder.AppendLine("Greenshot's own recipes and automatic steps are the examples: get_recipe_catalog lists them, and with " +
-                               "recipe_id it returns the JSON of one of them, always in the format of this Greenshot.");
+            builder.AppendLine("TypicalShot's own recipes and automatic steps are the examples: get_recipe_catalog lists them, and with " +
+                               "recipe_id it returns the JSON of one of them, always in the format of this TypicalShot.");
             return new CallToolResult { Content = [new TextContentBlock { Text = builder.ToString() }] };
         }
 
         [McpServerTool(Name = "get_recipe_catalog", Title = "Get the recipe catalog", ReadOnly = true, Idempotent = true, OpenWorld = false)]
-        [Description("Returns what recipes can use in this Greenshot: the trigger types, the step types with their parameters, the " +
+        [Description("Returns what recipes can use in this TypicalShot: the trigger types, the step types with their parameters, the " +
                      "destinations (uploads=true sends the capture to the internet), the user's recipes (id, name, triggers), the slots " +
-                     "and the automatic steps (steps Greenshot adds to other recipes, like a border on every capture), and the option types. " +
+                     "and the automatic steps (steps TypicalShot adds to other recipes, like a border on every capture), and the option types. " +
                      "With recipe_id it returns the JSON of that recipe or automatic step instead, to change it with update_recipe.")]
         public static Task<CallToolResult> GetRecipeCatalogAsync(McpServer server,
             [Description("Optional: the id of a recipe to get its JSON")] string? recipe_id = null,
@@ -88,8 +88,8 @@ namespace Greenshot.Mcp
         }
 
         [McpServerTool(Name = "propose_recipe", Title = "Propose a new recipe", ReadOnly = false, Destructive = false, Idempotent = false, OpenWorld = false)]
-        [Description("Shows a new recipe to the user in Greenshot, marked as written by you, with what it does and what it needs. " +
-                     "Greenshot saves it only when the user approves it; the user decides which triggers are switched on (they start off) " +
+        [Description("Shows a new recipe to the user in TypicalShot, marked as written by you, with what it does and what it needs. " +
+                     "TypicalShot saves it only when the user approves it; the user decides which triggers are switched on (they start off) " +
                      "and allows uploads, files and external commands. Waits for the user's decision. The id must not be used by another recipe. " +
                      "It can also be an automatic step (\"kind\": \"extension\"): the user sees which recipes it changes, and it starts switched off.")]
         public static Task<CallToolResult> ProposeRecipeAsync(McpServer server,
@@ -102,9 +102,9 @@ namespace Greenshot.Mcp
         }
 
         [McpServerTool(Name = "update_recipe", Title = "Propose a change to a recipe", ReadOnly = false, Destructive = true, Idempotent = false, OpenWorld = false)]
-        [Description("Shows a changed version of an existing recipe or automatic step (also a built-in one) to the user in Greenshot, with the changed lines. " +
-                     "Get the current JSON with get_recipe_catalog(recipe_id). Greenshot saves it only when the user approves it; a built-in " +
-                     "recipe can be restored in Greenshot's recipe manager. Waits for the user's decision.")]
+        [Description("Shows a changed version of an existing recipe or automatic step (also a built-in one) to the user in TypicalShot, with the changed lines. " +
+                     "Get the current JSON with get_recipe_catalog(recipe_id). TypicalShot saves it only when the user approves it; a built-in " +
+                     "recipe can be restored in TypicalShot's recipe manager. Waits for the user's decision.")]
         public static Task<CallToolResult> UpdateRecipeAsync(McpServer server,
             [Description("The id of the recipe to change")] string recipe_id,
             [Description("The complete changed recipe as a JSON object, checked with validate_recipe")] string recipe_json,
@@ -156,8 +156,8 @@ namespace Greenshot.Mcp
     [McpServerResourceType]
     public sealed class RecipeAuthoringResources
     {
-        [McpServerResource(UriTemplate = "greenshot-mcp://recipes/schema", Name = "recipe_schema", Title = "Greenshot recipe JSON schema", MimeType = "application/schema+json")]
-        [Description("The JSON schema of Greenshot recipes")]
+        [McpServerResource(UriTemplate = "greenshot-mcp://recipes/schema", Name = "recipe_schema", Title = "TypicalShot recipe JSON schema", MimeType = "application/schema+json")]
+        [Description("The JSON schema of TypicalShot recipes")]
         public static string GetRecipeSchema() => RecipeAuthoringTools.ReadResource("recipe.schema.json");
     }
 }

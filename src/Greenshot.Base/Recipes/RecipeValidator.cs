@@ -235,7 +235,7 @@ namespace Greenshot.Base.Recipes
                 }
                 else if (major != "2")
                 {
-                    result.AddError($"Unsupported {what.ToLowerInvariant()} version '{definition.Version}'. This version of Greenshot supports version 2.x recipes.");
+                    result.AddError($"Unsupported {what.ToLowerInvariant()} version '{definition.Version}'. This version of TypicalShot supports version 2.x recipes.");
                 }
             }
 
@@ -1096,7 +1096,7 @@ namespace Greenshot.Base.Recipes
                 if (option.DefaultValue != null && !option.TryConvert(option.DefaultValue, out _))
                 {
                     string hint = option.Type == ContractDataType.DirectoryPath
-                        ? @" A folder is a full path, which may use ${user.*} and ${machine.*} values like ${user.pictures}\Greenshot."
+                        ? @" A folder is a full path, which may use ${user.*} and ${machine.*} values like ${user.pictures}\TypicalShot."
                         : string.Empty;
                     result.AddError($"Option '{option.Key}': the default '{option.DefaultValue}' is not a valid {option.Type}.{hint}");
                 }

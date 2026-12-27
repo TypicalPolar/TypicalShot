@@ -162,7 +162,7 @@
                                 <TextBlock Text="{Binding BugsLabelText}" Foreground="{Binding TextSecondaryBrush}"/>
                                 <Run Text=" "/>
                                 <Hyperlink NavigateUri="{Binding BugsUrl}" RequestNavigate="OnHyperlinkRequestNavigate">
-                                    <Run Text="https://getgreenshot.org/tickets"/>
+                                    <Run Text="https://github.com/TypicalPolar/TypicalShot/issues"/>
                                 </Hyperlink>
                             </TextBlock>
                         </Grid>

@@ -35,7 +35,7 @@ using Dapplo.Ini.WindowsPolicies;
 namespace Greenshot.Base.Core
 {
     [IniSection("Core")]
-    [Description("Greenshot core configuration")]
+    [Description("TypicalShot core configuration")]
     public interface ICoreConfiguration : IIniSection, INotifyPropertyChanged, IAfterLoad, IBeforeSave
     {
         [Description("The language in IETF format (e.g. en-US)")]
@@ -85,7 +85,7 @@ namespace Greenshot.Base.Core
         [NotAdministrable]
         bool CaptureDeviceCloseAfterCapture { get; set; }
 
-        [Description("Was the welcome window shown? Greenshot shows it once, at its first start")]
+        [Description("Was the welcome window shown? TypicalShot shows it once, at its first start")]
         bool WelcomeShown { get; set; }
 
         [Description("Image search engines (Bing, Yandex) the user doesn't want to be asked about any more before a capture is sent to them")]
@@ -281,7 +281,7 @@ namespace Greenshot.Base.Core
         [Description("The footer of printouts, a template like ${payload.time:D} ${payload.time:T} - ${payload.title}; see docs/vNext/variables.md.")]
         string OutputPrintFooterTemplate { get; set; }
 
-        [Description("The wav-file to play when a capture is taken, loaded only once at the Greenshot startup")]
+        [Description("The wav-file to play when a capture is taken, loaded only once at the TypicalShot startup")]
         [DefaultValue("default")]
         string NotificationSound { get; set; }
 
@@ -311,7 +311,7 @@ namespace Greenshot.Base.Core
         [NotChangeableByLink]
         List<string> ExcludePluginNames { get; set; }
 
-        [Description("The plugins which weren't chosen in the setup when Greenshot last looked. Greenshot keeps this list itself: only what changed in the setup since then changes ExcludePluginNames.")]
+        [Description("The plugins which weren't chosen in the setup when TypicalShot last looked. TypicalShot keeps this list itself: only what changed in the setup since then changes ExcludePluginNames.")]
         [NotAdministrable]
         [NotChangeableByLink]
         List<string> SetupExcludedPluginNames { get; set; }
@@ -340,22 +340,22 @@ namespace Greenshot.Base.Core
         [NotChangeableByLink]
         List<string> AllowedDestinations { get; set; }
 
-        [Description("SHA-256 of plugins which aren't signed like Greenshot.exe, allowed to load. The user adds them by answering the question, an administrator can list them in greenshot-fixed.ini.")]
+        [Description("SHA-256 of plugins which aren't signed like TypicalShot.exe, allowed to load. The user adds them by answering the question, an administrator can list them in greenshot-fixed.ini.")]
         [PolicyCategory(PolicyCategories.Common)]
         [NotChangeableByLink]
         List<string> PluginApprovedHashes { get; set; }
 
-        [Description("SHA-256 of plugins which aren't signed like Greenshot.exe, the user chose not to load them.")]
+        [Description("SHA-256 of plugins which aren't signed like TypicalShot.exe, the user chose not to load them.")]
         [NotAdministrable]
         [NotChangeableByLink]
         List<string> PluginRejectedHashes { get; set; }
 
-        [Description("SHA-256 of plugins whose signature was checked: valid and of the same signer as Greenshot.exe. Greenshot keeps this list itself.")]
+        [Description("SHA-256 of plugins whose signature was checked: valid and of the same signer as TypicalShot.exe. TypicalShot keeps this list itself.")]
         [NotAdministrable]
         [NotChangeableByLink]
         List<string> PluginVerifiedHashes { get; set; }
 
-        [Description("Ask whether to load a plugin which isn't signed like Greenshot.exe. False in greenshot-fixed.ini: such a plugin only loads when PluginApprovedHashes lists it.")]
+        [Description("Ask whether to load a plugin which isn't signed like TypicalShot.exe. False in greenshot-fixed.ini: such a plugin only loads when PluginApprovedHashes lists it.")]
         [DefaultValue(true)]
         [PolicyCategory(PolicyCategories.Common)]
         [NotChangeableByLink]
@@ -408,7 +408,7 @@ namespace Greenshot.Base.Core
         [DefaultValue(false)]
         bool MinimizeWorkingSetSize { get; set; }
 
-        [Description("Draw Greenshot's windows with the graphics card (WPF hardware rendering). Off by default: WPF keeps its graphics device until Greenshot exits (about 45 MB of driver memory, after a capture window several hundred MB), and in software the capture window draws as many frames with less CPU. Takes effect after a restart.")]
+        [Description("Draw TypicalShot's windows with the graphics card (WPF hardware rendering). Off by default: WPF keeps its graphics device until TypicalShot exits (about 45 MB of driver memory, after a capture window several hundred MB), and in software the capture window draws as many frames with less CPU. Takes effect after a restart.")]
         [DefaultValue(false)]
         bool HardwareRendering { get; set; }
 
@@ -477,7 +477,7 @@ namespace Greenshot.Base.Core
         [DefaultValue(true)]
         bool ReadApplicationText { get; set; }
 
-        [Description("Programs Greenshot never asks through UI Automation (process names without .exe): no text of the application, no areas in the window capture, no snapping. For a program which hangs or is slow when it is asked; its windows are still captured, the OCR reads them.")]
+        [Description("Programs TypicalShot never asks through UI Automation (process names without .exe): no text of the application, no areas in the window capture, no snapping. For a program which hangs or is slow when it is asked; its windows are still captured, the OCR reads them.")]
         [PolicyCategory(PolicyCategories.Common)]
         List<string> UiAutomationExcludedProcesses { get; set; }
 
@@ -524,7 +524,7 @@ namespace Greenshot.Base.Core
         [DefaultValue("")]
         string MailApiBCC { get; set; }
 
-        [Description("Version of Greenshot which created this .ini")]
+        [Description("Version of TypicalShot which created this .ini")]
         [NotAdministrable]
         string LastSaveWithVersion { get; }
 
@@ -540,7 +540,7 @@ namespace Greenshot.Base.Core
         [DefaultValue(true)]
         bool ProcessEXIFOrientation { get; set; }
 
-        [Description("Which details are written into exported images, the program name and resolution are always written. Options: CaptureTime (when the screen was captured), Author (ExportMetadataAuthor and ExportMetadataCopyright), and the private ones Source (window title, web address), Text (text OCR found), Barcodes (content of barcodes and QR codes). Private details are written into saved files; before they leave the computer (upload, e-mail, Office) Greenshot asks, a flow without a window removes them. Empty: none of them.")]
+        [Description("Which details are written into exported images, the program name and resolution are always written. Options: CaptureTime (when the screen was captured), Author (ExportMetadataAuthor and ExportMetadataCopyright), and the private ones Source (window title, web address), Text (text OCR found), Barcodes (content of barcodes and QR codes). Private details are written into saved files; before they leave the computer (upload, e-mail, Office) TypicalShot asks, a flow without a window removes them. Empty: none of them.")]
         [DefaultValue("CaptureTime")]
         List<ExportMetadataField> ExportMetadata { get; set; }
 
@@ -584,7 +584,7 @@ namespace Greenshot.Base.Core
         [DefaultValue("16,16")]
         NativeSize IconSize { get; set; }
 
-        [Description("The colors of Greenshot's windows and menus: System (follow the Windows settings), Light or Dark. A high contrast theme of Windows always wins.")]
+        [Description("The colors of TypicalShot's windows and menus: System (follow the Windows settings), Light or Dark. A high contrast theme of Windows always wins.")]
         [DefaultValue("System")]
         UiTheme Theme { get; set; }
 
@@ -596,7 +596,7 @@ namespace Greenshot.Base.Core
         [NotChangeableByLink]
         List<string> AllowedCertificateThumbprints { get; set; }
 
-        [Description("Let AI tools use Greenshot through greenshot-mcp (opt-in). When false, every greenshot-mcp request is refused without asking. Lock it with greenshot-fixed.ini.")]
+        [Description("Let AI tools use TypicalShot through greenshot-mcp (opt-in). When false, every greenshot-mcp request is refused without asking. Lock it with greenshot-fixed.ini.")]
         [DefaultValue(false)]
         [PolicyCategory(PolicyCategories.Common)]
         [NotChangeableByLink]
@@ -608,11 +608,11 @@ namespace Greenshot.Base.Core
         [NotChangeableByLink]
         bool AiToolsAllowRecipeProposals { get; set; }
 
-        [Description("Programs (full paths) which the user allowed to list windows, take screenshots and run recipes through greenshot-mcp. Greenshot asks the first time a program connects.")]
+        [Description("Programs (full paths) which the user allowed to list windows, take screenshots and run recipes through greenshot-mcp. TypicalShot asks the first time a program connects.")]
         [NotChangeableByLink]
         List<string> AiToolsAllowedClients { get; set; }
 
-        [Description("Additional locations of greenshot-mcp.exe (the file or its directory) which may connect, besides Greenshot's own directory; only used by Debug builds.")]
+        [Description("Additional locations of typicalshot-mcp.exe (the file or its directory) which may connect, besides TypicalShot's own directory; only used by Debug builds.")]
         [NotChangeableByLink]
         List<string> AiToolsMcpServerPaths { get; set; }
 
@@ -621,7 +621,7 @@ namespace Greenshot.Base.Core
         [NotChangeableByLink]
         List<string> AiToolsExcludedProcesses { get; set; }
 
-        [Description("Show a notification every time an AI tool takes a screenshot with Greenshot.")]
+        [Description("Show a notification every time an AI tool takes a screenshot with TypicalShot.")]
         [DefaultValue(true)]
         [NotChangeableByLink]
         bool AiToolsNotifyOnCapture { get; set; }

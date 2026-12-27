@@ -27,7 +27,7 @@ using System.IO;
 namespace Greenshot.Ai
 {
     /// <summary>
-    /// A place where greenshot-mcp.exe may be, for the settings: next to Greenshot.exe, and in Debug builds the
+    /// A place where typicalshot-mcp.exe may be, for the settings: next to TypicalShot.exe, and in Debug builds the
     /// AiToolsMcpServerPaths locations (the same places <see cref="AiToolCaller.IsTrustedMcpServer"/> accepts).
     /// </summary>
     public sealed class McpServerStatus
@@ -35,7 +35,7 @@ namespace Greenshot.Ai
         /// <summary>
         /// The download page of greenshot-mcp (a separate release download)
         /// </summary>
-        public const string DownloadUrl = "https://github.com/greenshot/greenshot/releases";
+        public const string DownloadUrl = "https://github.com/TypicalPolar/TypicalShot/releases";
 
         public string Path { get; private set; }
 
@@ -59,24 +59,24 @@ namespace Greenshot.Ai
         {
             get
             {
-                string where = IsAdditional ? "in an AiToolsMcpServerPaths location (Debug build)" : "next to Greenshot.exe";
+                string where = IsAdditional ? "in an AiToolsMcpServerPaths location (Debug build)" : "next to TypicalShot.exe";
                 if (!Exists)
                 {
                     return $"{AiToolCaller.McpServerFileName} was not found {where}";
                 }
                 return IsOtherVersion
-                    ? $"{AiToolCaller.McpServerFileName} was found {where}, but it is version {Version}: use the one for this Greenshot"
+                    ? $"{AiToolCaller.McpServerFileName} was found {where}, but it is version {Version}: use the one for this TypicalShot"
                     : $"{AiToolCaller.McpServerFileName} was found {where}" + (string.IsNullOrEmpty(Version) ? "" : $" (version {Version})");
             }
         }
 
         /// <summary>
-        /// The places greenshot-mcp.exe is looked for, Greenshot's own directory first
+        /// The places typicalshot-mcp.exe is looked for, Greenshot's own directory first
         /// </summary>
         public static IReadOnlyList<McpServerStatus> Find()
         {
             string greenshotDirectory = AppDomain.CurrentDomain.BaseDirectory;
-            string greenshotVersion = GetVersion(System.IO.Path.Combine(greenshotDirectory, "Greenshot.exe"));
+            string greenshotVersion = GetVersion(System.IO.Path.Combine(greenshotDirectory, "TypicalShot.exe"));
             var result = new List<McpServerStatus> { Create(System.IO.Path.Combine(greenshotDirectory, AiToolCaller.McpServerFileName), false, greenshotVersion) };
             foreach (string additional in AiToolCaller.GetAdditionalMcpServerPaths() ?? Array.Empty<string>())
             {

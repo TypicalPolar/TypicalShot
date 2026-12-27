@@ -129,7 +129,7 @@ namespace Greenshot.Base.Video
         {
             if (string.IsNullOrWhiteSpace(_options.OutputFilePath))
             {
-                var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "Greenshot");
+                var directory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyVideos), "TypicalShot");
                 Directory.CreateDirectory(directory);
                 _options.OutputFilePath = Path.Combine(directory, $"Greenshot_Recording_{DateTime.Now:yyyyMMdd_HHmmss}.mp4");
             }
@@ -161,7 +161,7 @@ namespace Greenshot.Base.Video
             {
                 try
                 {
-                    _sleepBlocker = SystemStateApi.PreventSystemSleep("Greenshot is recording a video");
+                    _sleepBlocker = SystemStateApi.PreventSystemSleep("TypicalShot is recording a video");
                 }
                 catch (Win32Exception ex)
                 {

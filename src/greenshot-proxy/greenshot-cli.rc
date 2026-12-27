@@ -13,13 +13,13 @@ BEGIN
     BEGIN
         BLOCK "040904b0"
         BEGIN
-            VALUE "CompanyName", "Greenshot"
-            VALUE "FileDescription", "Greenshot command line"
+            VALUE "CompanyName", "TypicalShot"
+            VALUE "FileDescription", "TypicalShot command line"
             VALUE "FileVersion", "1.4.0.0"
             VALUE "InternalName", "greenshot-cli"
             VALUE "LegalCopyright", "Copyright (C) 2007-2026 Thomas Braun, Jens Klingen, Robin Krom"
-            VALUE "OriginalFilename", "greenshot-cli.exe"
-            VALUE "ProductName", "Greenshot"
+            VALUE "OriginalFilename", "typicalshot-cli.exe"
+            VALUE "ProductName", "TypicalShot"
             VALUE "ProductVersion", "1.4.0.0"
         END
     END

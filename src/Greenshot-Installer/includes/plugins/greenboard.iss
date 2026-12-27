@@ -10,7 +10,7 @@ Source: {#SolutionDir}\Greenshot.Plugin.GreenBoard\Licenses\*; DestDir: {app}\Pl
 
 [UninstallDelete]
 // The downloaded animation player (libSkiaSharp.dll) next to greenshot.ini; the Animations folder holds the user's own files and stays
-Type: filesandordirs; Name: "{userappdata}\Greenshot\Skia"
+Type: filesandordirs; Name: "{userappdata}\TypicalShot\Skia"
 
 [INI]
 ; Not chosen: installed, but switched off until the user switches it on in the settings (see all-plugins.iss)
