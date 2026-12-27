@@ -38,6 +38,11 @@ Continuous builds are automatically created for every commit to the `main` branc
 - The installer installs all plugins, the ones you don't choose are only switched off: switch them on later in the settings, without the installer
 - **Restart now** on the Plugins tab saves the settings and restarts Greenshot, so a change applies right away
 
+#### Capture
+
+**Show or hide the keys from the settings**
+- *Show the keys during a capture* on the Capture tab switches the Keys panel on or off, until now only `F1` during a capture did
+
 #### Destination picker
 
 **A click on an entry with a sub menu uses it**

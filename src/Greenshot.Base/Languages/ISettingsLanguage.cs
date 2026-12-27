@@ -172,6 +172,11 @@ namespace Greenshot.Base.Languages
         string CaptureMousepointer { get; }
 
         /// <summary>
+        /// Show the keys during a capture (F1)
+        /// </summary>
+        string CaptureShowKeys { get; }
+
+        /// <summary>
         /// Keep the HDR content of HDR displays (for JPEG XR files)
         /// </summary>
         string CaptureHdr { get; }

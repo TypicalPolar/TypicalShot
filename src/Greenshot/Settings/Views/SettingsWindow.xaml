@@ -274,6 +274,10 @@
                                 <CheckBox Content="{wpf:Text Settings.CaptureWindowsInteractive}"
                                           IsChecked="{Binding CoreConfiguration.CaptureWindowsInteractive, Mode=TwoWay}"
                                           IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=CaptureWindowsInteractive}"/>
+                                <!-- The same setting as F1 in the capture screen -->
+                                <CheckBox Content="{wpf:Text Settings.CaptureShowKeys}"
+                                          IsChecked="{Binding CoreConfiguration.CaptureHelpVisible, Mode=TwoWay}"
+                                          IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=CaptureHelpVisible}"/>
 
                                 <Grid Margin="0,5">
                                     <Grid.ColumnDefinitions>

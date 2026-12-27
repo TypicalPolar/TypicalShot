@@ -456,7 +456,8 @@ greenshot.ini, so you can also set them there (see [Settings](#settings-which-ch
 | Window details | `D` | no | |
 | The mode | `Space`, `F`, `T` | no, each capture starts in the mode you started it with | |
 
-So if the keys panel is gone, it isn't lost: you hid it with `F1` once, and `F1` brings it back.
+So if the keys panel is gone, it isn't lost: you hid it with `F1` once, and `F1` brings it back. *Show the keys during a capture* on the
+Capture tab of the settings does the same.
 
 ## Settings which change capturing
 

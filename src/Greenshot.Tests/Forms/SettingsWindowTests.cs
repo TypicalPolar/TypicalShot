@@ -225,6 +225,69 @@ namespace Greenshot.Tests.Forms
         }
 
         [Fact]
+        public void SettingsWindow_CaptureTab_SwitchesTheKeysPanel()
+        {
+            Exception threadEx = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    var window = new SettingsWindow { ShowActivated = false };
+                    window.SettingsTabControl.SelectedIndex = 1;
+                    window.Show();
+                    window.UpdateLayout();
+                    // The settings work on a copy until they are saved, nothing of the user changes here
+                    var configuration = ((SettingsViewModel)window.DataContext).CoreConfiguration;
+                    var checkBox = Assert.Single(FindAll<System.Windows.Controls.CheckBox>(window), box => Equals(box.Content, Texts.Settings.CaptureShowKeys));
+                    configuration.CaptureHelpVisible = true;
+                    checkBox.IsChecked = false;
+                    Assert.False(configuration.CaptureHelpVisible);
+                    checkBox.IsChecked = true;
+                    Assert.True(configuration.CaptureHelpVisible);
+
+                    string file = Environment.GetEnvironmentVariable("GREENSHOT_SETTINGS_PREVIEW");
+                    if (!string.IsNullOrEmpty(file))
+                    {
+                        window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                        var picture = new System.Windows.Media.Imaging.RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+                        picture.Render(window);
+                        var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder { Frames = { System.Windows.Media.Imaging.BitmapFrame.Create(picture) } };
+                        using var stream = System.IO.File.Create(file);
+                        encoder.Save(stream);
+                    }
+
+                    window.Close();
+                }
+                catch (Exception ex)
+                {
+                    threadEx = ex;
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+
+            Assert.Null(threadEx);
+        }
+
+        private static System.Collections.Generic.IEnumerable<T> FindAll<T>(System.Windows.DependencyObject parent) where T : System.Windows.DependencyObject
+        {
+            for (int index = 0; index < System.Windows.Media.VisualTreeHelper.GetChildrenCount(parent); index++)
+            {
+                var child = System.Windows.Media.VisualTreeHelper.GetChild(parent, index);
+                if (child is T match)
+                {
+                    yield return match;
+                }
+
+                foreach (var descendant in FindAll<T>(child))
+                {
+                    yield return descendant;
+                }
+            }
+        }
+
+        [Fact]
         public void UnlistedDestinationNames_SkipsDestinationsWhichHaveARow()
         {
             var config = new CoreConfigurationImpl();
