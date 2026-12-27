@@ -198,19 +198,33 @@ namespace Greenshot.Settings.Views
             }
         }
 
-        private void OkButton_Click(object sender, RoutedEventArgs e)
+        private void OkButton_Click(object sender, RoutedEventArgs e) => SaveAndClose();
+
+        /// <summary>
+        /// Like OK, then Greenshot restarts: e.g. plugins are only switched on or off at the start
+        /// </summary>
+        internal void SaveAndRestart()
+        {
+            if (SaveAndClose())
+            {
+                SimpleServiceProvider.Current.GetInstance<IGreenshotShell>(isOptional: true)?.Restart();
+            }
+        }
+
+        /// <returns>false when a value can't be stored, the window stays open and shows it</returns>
+        private bool SaveAndClose()
         {
             // A box with a value that can't be stored (red frame) keeps the window open: show that box instead
             if (FindInvalidInput(SettingsTabControl) is { } invalidInput)
             {
                 ShowInput(invalidInput);
-                return;
+                return false;
             }
             // "Send it to:" with nothing ticked: a capture would go nowhere, the tab says so in red
             if (_viewModel.IsSendToEmpty)
             {
                 ShowInput(SendToRadioButton);
-                return;
+                return false;
             }
             // A changed setting (a hotkey, a trigger's condition or the language): only the triggers which differ now are registered again
             if (SaveSettings())
@@ -223,6 +237,7 @@ namespace Greenshot.Settings.Views
 
             DialogResult = true;
             Close();
+            return true;
         }
 
         /// <summary>

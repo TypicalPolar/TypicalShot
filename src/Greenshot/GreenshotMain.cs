@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net;
@@ -122,6 +123,11 @@ public class GreenshotMain
         }
 #endif
 
+        if (options.WaitForExitProcessId != 0)
+        {
+            WaitForExit(options.WaitForExitProcessId);
+        }
+
         // Register custom value converters (NativeRect, Color, etc.) before building the registry.
         IniValueConverters.Register();
         Editor.EditorInitialize.RegisterValueConverters();
@@ -208,6 +214,29 @@ public class GreenshotMain
         LOG.Info("Starting: " + EnvironmentInfo.EnvironmentToString(false));
 
         GreenshotApplication.Start(options);
+    }
+
+    /// <summary>
+    /// Greenshot restarts itself: wait for the end of the previous process, it holds the mutex and greenshot.ini
+    /// </summary>
+    private static void WaitForExit(int processId)
+    {
+        try
+        {
+            using var previousProcess = Process.GetProcessById(processId);
+            if (!previousProcess.WaitForExit(30000))
+            {
+                LOG.WarnFormat("The previous Greenshot (process {0}) didn't end within 30 seconds, starting anyway.", processId);
+            }
+        }
+        catch (ArgumentException)
+        {
+            // It ended already
+        }
+        catch (Exception ex)
+        {
+            LOG.Warn("Couldn't wait for the end of the previous Greenshot", ex);
+        }
     }
 
     internal static void Application_ThreadException(object sender, ThreadExceptionEventArgs e)

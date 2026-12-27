@@ -311,6 +311,11 @@ namespace Greenshot.Base.Core
         [NotChangeableByLink]
         List<string> ExcludePluginNames { get; set; }
 
+        [Description("The plugins which weren't chosen in the setup when Greenshot last looked. Greenshot keeps this list itself: only what changed in the setup since then changes ExcludePluginNames.")]
+        [NotAdministrable]
+        [NotChangeableByLink]
+        List<string> SetupExcludedPluginNames { get; set; }
+
         [Description("Plugins the administrator blocked, names like ExcludePluginNames. For greenshot-fixed.ini.")]
         [PolicyCategory(PolicyCategories.Common)]
         [NotChangeableByLink]

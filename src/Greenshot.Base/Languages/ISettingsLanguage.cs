@@ -352,6 +352,11 @@ namespace Greenshot.Base.Languages
         string PluginsRestart { get; }
 
         /// <summary>
+        /// Restart now
+        /// </summary>
+        string RestartNow { get; }
+
+        /// <summary>
         /// Switched off
         /// </summary>
         string PluginOff { get; }

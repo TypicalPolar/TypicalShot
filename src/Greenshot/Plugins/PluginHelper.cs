@@ -64,6 +64,11 @@ namespace Greenshot.Plugins
         public IReadOnlyList<string> FoundPluginNames { get; private set; } = Array.Empty<string>();
 
         /// <summary>
+        /// The names of the plugins which weren't loaded because the user (or the setup) switched them off, as it was at the start
+        /// </summary>
+        public IReadOnlyList<string> SwitchedOffPluginNames { get; private set; } = Array.Empty<string>();
+
+        /// <summary>
         /// The plugins which aren't signed like Greenshot.exe and weren't approved yet, the user is asked about them after the start
         /// </summary>
         public IReadOnlyList<HeldBackPlugin> HeldBackPlugins { get; private set; } = Array.Empty<HeldBackPlugin>();
@@ -249,6 +254,11 @@ namespace Greenshot.Plugins
             }
 
             FoundPluginNames = pluginFiles.Select(ConfigurationRestrictions.PluginNameFromFile).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+            // The setup installs every plugin, the ones which weren't chosen there are switched off
+            PluginSetupChoice.ApplyFromFile(CoreConfig, pluginFiles);
+            SwitchedOffPluginNames = FoundPluginNames.Where(name => !ConfigurationRestrictions.IsPluginAllowed(CoreConfig, name)
+                && !ConfigurationRestrictions.IsPluginBlockedByAdministrator(CoreConfig, name)).ToList();
 
             // Instantiate all plugins first, greenshot.ini is already loaded so the include / exclude settings apply before a plugin is loaded,
             // then the signature check (see docs/vNext/plugin-loading.md)

@@ -64,13 +64,26 @@ namespace Greenshot.Helpers
         /// <param name="iniDirectory">The active --ini-directory (absolute) or null</param>
         internal static string CreateRestartArguments(string iniDirectory)
         {
+            return "--restore" + CreateIniDirectoryArgument(iniDirectory);
+        }
+
+        /// <summary>
+        /// Creates the command line to start Greenshot again after this one exited: the new one waits for the end of this process
+        /// </summary>
+        /// <param name="processId">The process which exits</param>
+        /// <param name="iniDirectory">The active --ini-directory (absolute) or null</param>
+        internal static string CreateStartAgainArguments(int processId, string iniDirectory) =>
+            $"--wait-for-exit {processId}{CreateIniDirectoryArgument(iniDirectory)}";
+
+        private static string CreateIniDirectoryArgument(string iniDirectory)
+        {
             if (string.IsNullOrEmpty(iniDirectory))
             {
-                return "--restore";
+                return string.Empty;
             }
 
             // A trailing backslash (e.g. D:\) would escape the closing quote, so double it
-            return $"--restore --ini-directory \"{(iniDirectory.EndsWith(@"\") ? iniDirectory + @"\" : iniDirectory)}\"";
+            return $" --ini-directory \"{(iniDirectory.EndsWith(@"\") ? iniDirectory + @"\" : iniDirectory)}\"";
         }
 
         /// <summary>

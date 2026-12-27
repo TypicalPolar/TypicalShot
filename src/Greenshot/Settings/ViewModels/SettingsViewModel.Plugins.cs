@@ -97,6 +97,15 @@ namespace Greenshot.Settings.ViewModels
         public bool ArePluginExclusionsFixed => ConfigurationRestrictions.ArePluginExclusionsFixed(CoreConfiguration);
 
         /// <summary>
+        /// A check box differs from what runs: a loaded plugin is switched off, or one which was switched off at the start is switched on.
+        /// Also when that was saved before, until Greenshot restarts.
+        /// </summary>
+        public bool IsPluginRestartNeeded => Plugins != null && Plugins.Any(item => IsRestartNeeded(item, PluginHelper.Instance.SwitchedOffPluginNames));
+
+        internal static bool IsRestartNeeded(PluginViewModel item, IEnumerable<string> switchedOffAtStart) =>
+            item.CanChangeAllowed && (item.IsAllowed ? switchedOffAtStart.Contains(item.PluginName, StringComparer.OrdinalIgnoreCase) : item.Plugin != null);
+
+        /// <summary>
         /// The loaded plugins, the plugins which are installed but not loaded, and those which the settings name but aren't installed
         /// </summary>
         private void InitializePlugins()
@@ -157,6 +166,17 @@ namespace Greenshot.Settings.ViewModels
             {
                 item.IsAllowed = ConfigurationRestrictions.IsPluginAllowed(CoreConfiguration, item.PluginName);
                 item.CanChangeAllowed = !ArePluginExclusionsFixed && !ConfigurationRestrictions.IsPluginBlockedByAdministrator(CoreConfiguration, item.PluginName);
+            }
+
+            foreach (var item in items)
+            {
+                item.PropertyChanged += (sender, args) =>
+                {
+                    if (args.PropertyName == nameof(PluginViewModel.IsAllowed))
+                    {
+                        OnPropertyChanged(nameof(IsPluginRestartNeeded));
+                    }
+                };
             }
 
             Plugins = new ObservableCollection<PluginViewModel>(items.OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase));

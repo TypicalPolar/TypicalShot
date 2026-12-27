@@ -219,6 +219,10 @@ namespace Greenshot.Shell
                 Dispatcher.PushFrame(MessageLoop);
                 GC.KeepAlive(shell);
                 Log.Debug("The message loop ended.");
+                if (_restartAfterExit)
+                {
+                    StartAgain();
+                }
             }
             catch (Exception ex)
             {
@@ -238,6 +242,31 @@ namespace Greenshot.Shell
         internal static void EndMessageLoop()
         {
             MessageLoop.Continue = false;
+        }
+
+        private static bool _restartAfterExit;
+
+        /// <summary>
+        /// Start Greenshot again when the shutdown is done
+        /// </summary>
+        internal static void RestartAfterExit() => _restartAfterExit = true;
+
+        /// <summary>
+        /// Start a new Greenshot, which waits until this process ended: until then greenshot.ini is locked
+        /// </summary>
+        private static void StartAgain()
+        {
+            try
+            {
+                using var currentProcess = Process.GetCurrentProcess();
+                var arguments = RestartManagerHelper.CreateStartAgainArguments(currentProcess.Id, IniConfigRegistry.Get().OverrideDirectory);
+                Log.InfoFormat("Starting Greenshot again: {0}", arguments);
+                using var newProcess = Process.Start(new ProcessStartInfo(Application.ExecutablePath, arguments) { UseShellExecute = false });
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Couldn't start Greenshot again", ex);
+            }
         }
 
         /// <summary>

@@ -72,6 +72,11 @@ namespace Greenshot.Helpers
         public bool Autostart { get; set; }
 
         /// <summary>
+        /// The id of the Greenshot process which started this one to restart itself: wait until it ended. 0 when there is none.
+        /// </summary>
+        public int WaitForExitProcessId { get; set; }
+
+        /// <summary>
         /// The arguments after the startup options: a Greenshot command in the syntax of greenshot-cli.exe
         /// (e.g. <c>--file a.png</c>, <c>a.png</c>, <c>--recipe ocr</c>, <c>--reload</c>, <c>--exit</c>).
         /// It is sent to the running Greenshot exactly as greenshot-cli.exe sends it; empty when there is none.
@@ -140,8 +145,17 @@ namespace Greenshot.Helpers
             Description = "[Reserved] Called by Windows for a click on a notification. Not intended for manual use."
         };
 
+        /// <summary>
+        /// Used by Greenshot when it restarts itself, e.g. after plugins were switched on or off
+        /// </summary>
+        private static readonly Option<int> WaitForExitOption = new Option<int>("--wait-for-exit")
+        {
+            Hidden = true,
+            Description = "[Reserved] Called by Greenshot to restart itself. Not intended for manual use."
+        };
+
         /// <summary>Startup options that take a value.</summary>
-        private static readonly HashSet<string> OptionsWithValue = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "--language", "--ini-directory", "--policy-templates" };
+        private static readonly HashSet<string> OptionsWithValue = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "--language", "--ini-directory", "--policy-templates", "--wait-for-exit" };
 
         /// <summary>Startup options without a value, including the help options.</summary>
         private static readonly HashSet<string> Flags = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { "--no-run", "--restore", "--autostart", "-Embedding", "--help", "-h", "-?" };
@@ -223,6 +237,7 @@ namespace Greenshot.Helpers
                     PolicyTemplatesDirectory = parseResult.GetValue(PolicyTemplatesOption),
                     Restore = parseResult.GetValue(RestoreOption),
                     Autostart = parseResult.GetValue(AutostartOption),
+                    WaitForExitProcessId = parseResult.GetValue(WaitForExitOption),
                     CommandArguments = commandArguments
                 };
             });
@@ -284,6 +299,7 @@ namespace Greenshot.Helpers
             rootCommand.Options.Add(RestoreOption);
             rootCommand.Options.Add(AutostartOption);
             rootCommand.Options.Add(EmbeddingOption);
+            rootCommand.Options.Add(WaitForExitOption);
 
             return rootCommand;
         }

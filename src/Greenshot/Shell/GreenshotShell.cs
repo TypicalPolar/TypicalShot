@@ -498,10 +498,18 @@ namespace Greenshot.Shell
             AsyncCommand.Run(ExitAsync, "Exit Greenshot");
         }
 
+        /// <inheritdoc />
+        public void Restart()
+        {
+            AsyncCommand.Run(() => ExitAsync(true), "Restart Greenshot");
+        }
+
         /// <summary>
         /// Shutdown / cleanup: wait (bounded) for the running flows, stop the plugins and the STA workers, then exit.
         /// </summary>
-        public async Task ExitAsync()
+        public Task ExitAsync() => ExitAsync(false);
+
+        private async Task ExitAsync(bool restart)
         {
             if (Interlocked.CompareExchange(ref _shutdownState, 1, 0) != 0)
             {
@@ -515,6 +523,12 @@ namespace Greenshot.Shell
                 Log.Info("The exit was cancelled in an editor, Greenshot keeps running.");
                 Volatile.Write(ref _shutdownState, 0);
                 return;
+            }
+
+            // Only now: a cancelled restart must not start Greenshot again at a later exit
+            if (restart)
+            {
+                GreenshotApplication.RestartAfterExit();
             }
 
             Log.Info("Exit: " + EnvironmentInfo.EnvironmentToString(false));

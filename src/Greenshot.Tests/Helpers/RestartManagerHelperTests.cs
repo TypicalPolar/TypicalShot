@@ -56,5 +56,19 @@ namespace Greenshot.Tests.Helpers
             Assert.True(options.Restore);
             Assert.Equal(iniDirectory, options.IniDirectory);
         }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData(@"D:\")]
+        public void CreateStartAgainArguments_WaitsForTheProcess_WithTheSameDirectory(string iniDirectory)
+        {
+            CommandLineOptions options = GreenshotCommandLine.Parse(SplitArguments(RestartManagerHelper.CreateStartAgainArguments(1234, iniDirectory)));
+
+            Assert.NotNull(options);
+            Assert.Equal(1234, options.WaitForExitProcessId);
+            Assert.False(options.Restore);
+            Assert.Equal(iniDirectory, options.IniDirectory);
+            Assert.Empty(options.CommandArguments);
+        }
     }
 }

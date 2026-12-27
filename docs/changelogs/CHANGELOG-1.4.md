@@ -27,6 +27,12 @@ Continuous builds are automatically created for every commit to the `main` branc
 
 ### New Features
 
+#### 🧩 Plugins
+
+**Switch every plugin on or off after the installation**
+- The installer installs all plugins, the ones you don't choose are only switched off: switch them on later in the settings, without the installer
+- **Restart now** on the Plugins tab saves the settings and restarts Greenshot, so a change applies right away
+
 #### 🎨 Editor Enhancements
 
 **Tabs in the editor**
