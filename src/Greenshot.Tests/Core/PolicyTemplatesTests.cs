@@ -62,7 +62,7 @@ namespace Greenshot.Tests.Core
                 Assert.Contains("\"OutputFileFormat\"", admx);
                 Assert.Contains("\"BlockedDestinations\"", admx);
                 Assert.Contains(PolicyCategories.Common, adml);
-                Assert.Contains("TypicalShot 1.4 or later", adml);
+                Assert.Contains("TypicalShot 0.1 or later", adml);
             }
             finally
             {

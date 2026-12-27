@@ -505,8 +505,8 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
 
         private void ExecuteGetMoreRecipes()
         {
-            // The catalog filters by the file version (1.4.123), the assembly version is only 1.4.0.0
-            string url = _catalog?.CatalogUrl ?? RecipeCatalogUrl + Uri.EscapeDataString(typeof(EnvironmentInfo).Assembly.GetName().Version?.ToString(3) ?? string.Empty);
+            // The catalog filters by the Greenshot version
+            string url = _catalog?.CatalogUrl ?? RecipeCatalogUrl + EnvironmentInfo.GreenshotBaseVersion;
             try
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });

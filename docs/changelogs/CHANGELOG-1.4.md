@@ -27,35 +27,7 @@ Continuous builds are automatically created for every commit to the `main` branc
 
 ### New Features
 
-#### TypicalShot
-
-**A program of its own next to Greenshot**
-- TypicalShot has its own name, installer, settings, start with Windows and links, so it is installed and runs next to Greenshot (see docs/vNext/typicalshot.md)
-
-#### 🧩 Plugins
-
-**Switch every plugin on or off after the installation**
-- The installer installs all plugins, the ones you don't choose are only switched off: switch them on later in the settings, without the installer
-- **Restart now** on the Plugins tab saves the settings and restarts Greenshot, so a change applies right away
-
-**Send to T3 Code, as image or as text**
-- Two new destinations add a capture, or the text the OCR finds in it, to the message box of a T3 Code thread. The text is shown first, to correct, send or discard it
-- Pick the thread in a list with search, or start a new thread in a project. The message waits in T3 Code until you send it (see docs/vNext/t3-code.md)
-
-#### Capture
-
-**Show or hide the keys from the settings**
-- *Show the keys during a capture* on the Capture tab switches the Keys panel on or off, until now only `F1` during a capture did
-
-#### Destination picker
-
-**A click on an entry with a sub menu uses it**
-- *Open in image editor*, *Send to printer* and the Office destinations work with one click, pointing at them still opens the sub menu
-
 #### 🎨 Editor Enhancements
-
-**No empty row above the tabs**
-- The bar with the properties of the tools is hidden while there is nothing to show in it, e.g. for a new capture. It stays once something with properties is drawn, so the image doesn't move while you select
 
 **Tabs in the editor**
 - An editor window can show several captures as tabs, like a browser

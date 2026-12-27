@@ -91,7 +91,7 @@ namespace Greenshot.Ipc.BrowserExtension
 
         private static async Task HandleHandshakeAsync(IpcRequestContext context)
         {
-            string versionStr = Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "1.4.0";
+            string versionStr = Greenshot.Base.Core.EnvironmentInfo.GreenshotBaseVersion.ToString();
 
             var response = new
             {

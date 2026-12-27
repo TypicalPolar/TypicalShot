@@ -47,6 +47,11 @@ namespace Greenshot.Base.Languages
         string AboutHost { get; }
 
         /// <summary>
+        /// Based on Greenshot {0}
+        /// </summary>
+        string AboutBasedOn { get; }
+
+        /// <summary>
         /// Icons from Yusuke Kamiyamane's Fugue icon set (Creative Commons Attribution 3.0 license)
         /// </summary>
         string AboutIcons { get; }

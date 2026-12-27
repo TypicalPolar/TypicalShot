@@ -170,7 +170,8 @@ namespace Greenshot.Base.Core
             elements.WriteTo(destination);
             using var writer = new BinaryWriter(destination, Encoding.ASCII, true);
             writer.Write(elementsLength);
-            Version v = typeof(ImageIO).Assembly.GetName().Version;
+            // The format is the one of Greenshot, so its version
+            Version v = EnvironmentInfo.GreenshotBaseVersion;
             writer.Write(Encoding.ASCII.GetBytes($"Greenshot{v.Major:00}.{v.Minor:00}"));
         }
 

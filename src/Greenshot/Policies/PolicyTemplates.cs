@@ -55,12 +55,12 @@ namespace Greenshot.Policies
         /// </summary>
         public static AdmxOptions CreateOptions()
         {
-            var version = typeof(PolicyTemplates).Assembly.GetName().Version ?? new Version(1, 4);
+            var version = typeof(PolicyTemplates).Assembly.GetName().Version ?? new Version(0, 1);
             return new AdmxOptions(Vendor, Product)
             {
                 Prefix = "typicalshot",
                 Namespace = "TypicalShot.Policies",
-                SupportedOn = "TypicalShot 1.4 or later",
+                SupportedOn = "TypicalShot 0.1 or later",
                 Revision = $"{version.Major * 100 + version.Minor}.{Math.Max(0, version.Build)}"
             };
         }

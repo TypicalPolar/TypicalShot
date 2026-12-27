@@ -102,7 +102,8 @@ begin
   Result := not CheckForMutexes(GreenshotMutexes);
   if Result then
     exit;
-  if (Pos('0.', Version) = 1) or (Pos('1.0', Version) = 1) or (Pos('1.1', Version) = 1) or (Pos('1.2', Version) = 1) or (Pos('1.3', Version) = 1) then
+  // 0.x is a TypicalShot version, newer than those of Greenshot
+  if (Pos('1.0', Version) = 1) or (Pos('1.1', Version) = 1) or (Pos('1.2', Version) = 1) or (Pos('1.3', Version) = 1) then
     ExitArgument := '/exit'
   else
     ExitArgument := '--exit';
@@ -152,8 +153,6 @@ begin
         if (Major = 1) and (Minor = 3) and (Revision <= 315) then
           IsOldVersion := True;
         if (Major = 1) and (Minor < 3) then
-          IsOldVersion := True;
-        if (Major = 0) then
           IsOldVersion := True;
       end;
     end;
@@ -293,8 +292,8 @@ begin
       Minor := VersionMS and $FFFF;
       Revision := VersionLS shr 16;
 
-      // Restart Manager restart is only correctly supported in 1.4.143 and newer.
-      if (Major > 1) then
+      // Restart Manager restart is only correctly supported in 1.4.143 and newer. 0.x is a TypicalShot version, all of them support it.
+      if (Major > 1) or (Major = 0) then
         GreenshotCanBeRestartedByRM := True
       else if (Major = 1) then
       begin

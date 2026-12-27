@@ -51,6 +51,15 @@ namespace Greenshot.Base.Core
             }
         }
 
+        /// <summary>
+        /// The Greenshot version TypicalShot is based on, raise it when a newer Greenshot is merged (see UPSTREAM.md). TypicalShot has its
+        /// own version: compare with this one where the number of a Greenshot version is meant, e.g. what a recipe needs.
+        /// </summary>
+        public static Version GreenshotBaseVersion { get; } = new Version(1, 4, 577);
+
+        /// <summary>
+        /// The version of TypicalShot, see <see cref="GreenshotBaseVersion"/> for the one of Greenshot
+        /// </summary>
         public static string GetGreenshotVersion(bool shortVersion = false) => GetVersion(Assembly.GetExecutingAssembly(), shortVersion);
 
         /// <summary>
@@ -94,7 +103,7 @@ namespace Greenshot.Base.Core
         public static string EnvironmentToString(bool newline)
         {
             StringBuilder environment = new();
-            environment.Append("Software version: " + GetGreenshotVersion() + EditionInfo.Suffix);
+            environment.Append("Software version: " + GetGreenshotVersion() + EditionInfo.Suffix + ", based on Greenshot " + GreenshotBaseVersion);
             if (GreenshotEnvironment.IsPortable)
             {
                 environment.Append(" Portable");

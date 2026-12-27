@@ -1,6 +1,6 @@
 # TypicalShot next to Greenshot
 
-TypicalShot is a modified version of [Greenshot](https://github.com/greenshot/greenshot), forked from the 1.4 development version. It is installed and runs next to Greenshot: nothing below is shared, so neither one replaces, closes or reconfigures the other.
+TypicalShot is a modified version of [Greenshot](https://github.com/greenshot/greenshot), forked from the 1.4 development version. It has its own version number, [UPSTREAM.md](../../UPSTREAM.md) says which Greenshot version it is based on. It is installed and runs next to Greenshot: nothing below is shared, so neither one replaces, closes or reconfigures the other.
 
 | | TypicalShot |
 |---|---|
