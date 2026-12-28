@@ -16,9 +16,30 @@ starts when you send the message in T3 Code yourself.
 *Discard* only throws the text away and ends a new capture; an image in the editor stays as it is. *Cancel* in the window for an
 image goes back to the choice of the destination.
 
+## Threads on another computer
+
+T3 Code can be connected to other computers, and its window then shows their threads too. TypicalShot asks each computer itself, so
+it has to be paired once with each of them:
+
+1. On the other computer create a pairing link: in its T3 Code under *Settings*, *Sharing & access*, or run `t3 pair` there. The link
+   works once and only for a few minutes. `t3 pair --scope orchestration:read` makes one which can't be used for more than reading.
+2. In the window of *Send to T3 Code* choose **Other computers...**, paste the link and choose **Add**.
+
+Its projects are then in the list, with the name of the computer behind them.
+
+- **The T3 Code on this computer must be connected to that computer as well**: the capture is pasted into its window.
+- TypicalShot asks for a key which can only read, whatever the link allows, and refuses one which can do more. It is stored encrypted
+  for your Windows user and only works together with a second key which is never sent. The other T3 Code lists it as *TypicalShot*
+  (or with the label of the link) under *Sharing & access*; revoke it there.
+- The key is renewed when it is used. After 30 days without use the computer has to be added again.
+- The address in the link must be reachable from this computer. Without https it is only accepted in your own network (or Tailscale).
+- **+ New thread** is only there for the projects of this computer: T3 Code has no way to ask for one on another computer. Start the
+  thread in T3 Code, then it is in the list.
+- A computer which doesn't answer within 10 seconds is named above the buttons, the others are listed anyway.
+
 ## What it needs
 
-- The T3 Code desktop app, running on the same computer.
+- The T3 Code desktop app, running on the computer you make the capture on.
 - The text comes only from the pixels of the picture, with everything you drew on it: what isn't visible in it isn't sent. The text
   TypicalShot reads from the applications themselves (see [text-recognition.md](text-recognition.md)) isn't used here.
 - For the text: RapidOCR, the most accurate engine TypicalShot has. Its plugin must be switched on (*Settings*, *Plugins*), and the
@@ -39,10 +60,12 @@ T3 Code has no official way for another program to do this, so an update of T3 C
 
 1. `T3CodeClient` reads the address of the local server from `~/.t3/userdata/server-runtime.json` (or `T3CODE_HOME`), gets a key which
    can only read and ends by itself from `t3 auth session issue`, and reads the thread list. The key is kept in memory only and
-   only sent to this computer.
+   only sent to this computer. The lists of paired computers come from `T3Computers`: a token of `/oauth/token` with the scope
+   `orchestration:read`, bound to a key pair (DPoP).
 2. It opens the thread with a `t3code://threads/...` link, or a new thread with `t3 app <project folder>`.
 3. `T3CodeComposer` waits with UI Automation until the window shows the thread, then presses Ctrl+V. A message which isn't sent exists
    only in the window of T3 Code, the server can't add to it.
 
-The settings are in the `[T3Code]` section of `greenshot.ini`: `LastTarget`, `ShowSettled` and `OcrEngine` (`RapidOcr` by default,
+The settings are in the `[T3Code]` section of `greenshot.ini`: `LastTarget`, `ShowSettled`, `Computers` (encrypted) and
+`OcrEngine` (`RapidOcr` by default,
 `Windows`, or empty for the engine chosen for text recognition in the settings). The texts are only in English for now.

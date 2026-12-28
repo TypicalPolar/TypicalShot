@@ -64,7 +64,7 @@ namespace Greenshot.Tests.Plugins
         public T3CodeTests() => TestEnvironment.EnsureInitialized();
 
         private static T3SendViewModel NewViewModel(IT3CodeConfiguration configuration, string text = null) =>
-            new T3SendViewModel(text, _ => Task.FromResult(T3Target.Parse(Snapshot, "env")), configuration,
+            new T3SendViewModel(text, _ => Task.FromResult(new T3TargetList(T3Target.Parse(Snapshot, "env"))), configuration,
                 text == null ? null : "RapidOcr would read this more accurately. Switch on the plugin RapidOcr on the Plugins tab of the settings.");
 
         [Fact]
@@ -153,18 +153,182 @@ namespace Greenshot.Tests.Plugins
                 Pump(() => false, 300);
                 Assert.Equal(viewModel.Items.Count, window.TargetList.Items.Count);
                 Assert.Same(viewModel.Selected, window.TargetList.SelectedItem);
-                string folder = Environment.GetEnvironmentVariable("GREENSHOT_T3CODE_PREVIEW");
-                if (!string.IsNullOrEmpty(folder))
-                {
-                    var picture = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
-                    picture.Render(window);
-                    var encoder = new PngBitmapEncoder { Frames = { BitmapFrame.Create(picture) } };
-                    using var file = File.Create(Path.Combine(folder, text == null ? "image.png" : "text.png"));
-                    encoder.Save(file);
-                }
-
+                Save(window, text == null ? "image.png" : "text.png");
                 window.Close();
             });
+        }
+
+        [Theory]
+        [InlineData("http://192.168.1.20:3773/pair#token=ABC", "http://192.168.1.20:3773/", "ABC")]
+        [InlineData(" http://10.0.0.5:3773/pair#token=A%2BB ", "http://10.0.0.5:3773/", "A+B")]
+        [InlineData("https://some.example.com/pair#token=ABC", "https://some.example.com/", "ABC")]
+        [InlineData("https://app.t3.codes/pair?host=http%3A%2F%2F100.64.1.2%3A3773#token=ABC", "http://100.64.1.2:3773/", "ABC")]
+        [InlineData("t3code://pair?pairingUrl=http%3A%2F%2F127.0.0.1%3A3773%2Fpair%23token%3DABC", "http://127.0.0.1:3773/", "ABC")]
+        [InlineData("http://some.example.com/pair#token=ABC", null, null)]
+        [InlineData("http://172.32.0.1:3773/pair#token=ABC", null, null)]
+        [InlineData("http://192.168.1.20:3773/pair", null, null)]
+        [InlineData("file:///C:/pair#token=ABC", null, null)]
+        [InlineData("ABC", null, null)]
+        [InlineData(null, null, null)]
+        public void PairingLink_OnlyEncryptedOrTheOwnNetwork(string text, string address, string code)
+        {
+            var link = T3PairingLink.Parse(text);
+            Assert.Equal(address, link?.Address.AbsoluteUri);
+            Assert.Equal(code, link?.Code);
+        }
+
+        [Fact]
+        public async Task Computers_Pair_List_Renew_Remove()
+        {
+            var configuration = new T3CodeConfigurationImpl();
+            var server = new FakeServer();
+            var computers = new T3Computers(configuration, () => server.Http, () => { });
+            await computers.AddAsync("http://192.168.1.20:3773/pair#token=CODE", CancellationToken.None);
+            var computer = Assert.Single(computers.All);
+            Assert.Equal("Workshop", computer.Name);
+            Assert.Contains("scope=orchestration%3Aread", server.LastForm);
+
+            // Stored encrypted, and read again by the next start
+            Assert.DoesNotContain("token-1", configuration.Computers);
+            computers = new T3Computers(configuration, () => server.Http, () => { });
+            computer = Assert.Single(computers.All);
+            var home = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            var list = await new T3CodeClient(home, computers).GetTargetsAsync(CancellationToken.None);
+            Assert.Equal(new[] { "t3", "t4", "t2", "t1" }, list.Targets.Select(target => target.Key));
+            Assert.Equal("Busy (Workshop)", list.Targets[0].Project.ToString());
+            Assert.Equal("t3code://threads/remote/t3", list.Targets[0].Link);
+            // The T3 Code of this computer isn't running: said, but the others are listed
+            Assert.Contains("not running", list.Problem);
+
+            // Expired: renewed with the key it had
+            computer.TokenExpires = DateTime.UtcNow;
+            await computers.GetThreadsAsync(computer, CancellationToken.None);
+            Assert.Equal("token-2", computer.Token);
+            Assert.Contains("subject_token=token-1", server.LastForm);
+
+            // Revoked there
+            server.Refuses = true;
+            var exception = await Assert.ThrowsAsync<InvalidOperationException>(() => computers.GetThreadsAsync(computer, CancellationToken.None));
+            Assert.Contains("Workshop doesn't accept", exception.Message);
+
+            computers.Remove(computer);
+            Assert.Empty(new T3Computers(configuration, () => server.Http, () => { }).All);
+        }
+
+        [Fact]
+        public async Task Computers_AKeyWhichCanDoMore_IsntKept()
+        {
+            var server = new FakeServer { Scope = "orchestration:read orchestration:operate" };
+            var computers = new T3Computers(new T3CodeConfigurationImpl(), () => server.Http, () => { });
+            await Assert.ThrowsAsync<InvalidOperationException>(() => computers.AddAsync("http://192.168.1.20:3773/pair#token=CODE", CancellationToken.None));
+            Assert.Empty(computers.All);
+        }
+
+        /// <summary>
+        /// Only on request, with a pairing link of a T3 Code which runs (t3 pair --scope orchestration:read)
+        /// </summary>
+        [Fact]
+        public async Task Live_PairsAndReadsTheThreads()
+        {
+            string link = Environment.GetEnvironmentVariable("GREENSHOT_T3CODE_PAIR");
+            Assert.SkipWhen(string.IsNullOrEmpty(link), "Set GREENSHOT_T3CODE_PAIR to a pairing link");
+            var computers = new T3Computers(new T3CodeConfigurationImpl(), () => Greenshot.Base.Http.HttpService.WithoutRedirects, () => { });
+            await computers.AddAsync(link, TestContext.Current.CancellationToken);
+            var computer = Assert.Single(computers.All);
+            string first = computer.Token;
+            computer.TokenExpires = DateTime.UtcNow;
+            var list = await new T3CodeClient(Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N")), computers).GetTargetsAsync(TestContext.Current.CancellationToken);
+            Assert.NotEqual(first, computer.Token);
+            Assert.NotEmpty(list.Targets);
+            TestContext.Current.TestOutputHelper?.WriteLine($"{computer.Name}: {list.Targets.Count} threads, {list.Targets.Count(target => !target.IsSettled)} not settled");
+        }
+
+        /// <summary>
+        /// Checks the proofs as T3 Code does
+        /// </summary>
+        private sealed class FakeServer : System.Net.Http.HttpMessageHandler
+        {
+            private int _tokens;
+
+            public FakeServer() => Http = new Greenshot.Base.Http.HttpService(this, TimeSpan.FromSeconds(5));
+
+            public Greenshot.Base.Http.HttpService Http { get; }
+            public string Scope { get; set; } = "orchestration:read";
+            public bool Refuses { get; set; }
+            public string LastForm { get; private set; }
+
+            protected override async Task<System.Net.Http.HttpResponseMessage> SendAsync(System.Net.Http.HttpRequestMessage request, CancellationToken cancellationToken)
+            {
+                string path = request.RequestUri.AbsolutePath;
+                if (path == "/.well-known/t3/environment")
+                {
+                    return Answer(@"{""environmentId"":""remote"",""label"":""Workshop""}");
+                }
+
+                var proof = request.Headers.GetValues("DPoP").Single().Split('.');
+                using var header = System.Text.Json.JsonDocument.Parse(Decode(proof[0]));
+                using var payload = System.Text.Json.JsonDocument.Parse(Decode(proof[1]));
+                var key = header.RootElement.GetProperty("jwk");
+                Assert.False(key.TryGetProperty("d", out _));
+                using var ecdsa = System.Security.Cryptography.ECDsa.Create(new System.Security.Cryptography.ECParameters
+                {
+                    Curve = System.Security.Cryptography.ECCurve.NamedCurves.nistP256,
+                    Q = new System.Security.Cryptography.ECPoint { X = Decode(key.GetProperty("x").GetString()), Y = Decode(key.GetProperty("y").GetString()) }
+                });
+                Assert.True(ecdsa.VerifyData(System.Text.Encoding.ASCII.GetBytes(proof[0] + "." + proof[1]), Decode(proof[2]), System.Security.Cryptography.HashAlgorithmName.SHA256));
+                Assert.Equal("http://192.168.1.20:3773" + path, payload.RootElement.GetProperty("htu").GetString());
+                Assert.Equal(request.Method.Method, payload.RootElement.GetProperty("htm").GetString());
+                if (Refuses)
+                {
+                    return new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.Unauthorized);
+                }
+
+                if (path == "/oauth/token")
+                {
+                    LastForm = await request.Content.ReadAsStringAsync();
+                    return Answer($@"{{""access_token"":""token-{++_tokens}"",""token_type"":""DPoP"",""expires_in"":3600,""scope"":""{Scope}""}}");
+                }
+
+                Assert.Equal("DPoP token-" + _tokens, request.Headers.GetValues("Authorization").Single());
+                Assert.True(payload.RootElement.TryGetProperty("ath", out _));
+                return Answer(Snapshot);
+            }
+
+            private static System.Net.Http.HttpResponseMessage Answer(string json) =>
+                new System.Net.Http.HttpResponseMessage(System.Net.HttpStatusCode.OK) { Content = new System.Net.Http.StringContent(json) };
+
+            private static byte[] Decode(string text) => Convert.FromBase64String(text.Replace('-', '+').Replace('_', '/').PadRight((text.Length + 3) / 4 * 4, '='));
+        }
+
+        [Fact]
+        public void ComputersWindow_ShowsTheComputers()
+        {
+            RunOnSta(() =>
+            {
+                var configuration = new T3CodeConfigurationImpl();
+                configuration.Computers = System.Text.Json.JsonSerializer.Serialize(new[] { new T3Computer { Name = "Workshop", Address = new Uri("http://192.168.1.20:3773/") } }).Encrypt();
+                var window = new T3ComputersWindow(new T3ComputersViewModel(new T3Computers(configuration))) { ShowActivated = false, WindowStartupLocation = System.Windows.WindowStartupLocation.CenterScreen };
+                window.Show();
+                Pump(() => false, 300);
+                Assert.True(window.ActualHeight > 250);
+                Save(window, "computers.png");
+                window.Close();
+            });
+        }
+
+        private static void Save(System.Windows.Window window, string name)
+        {
+            string folder = Environment.GetEnvironmentVariable("GREENSHOT_T3CODE_PREVIEW");
+            if (string.IsNullOrEmpty(folder))
+            {
+                return;
+            }
+
+            var picture = new RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+            picture.Render(window);
+            var encoder = new PngBitmapEncoder { Frames = { BitmapFrame.Create(picture) } };
+            using var file = File.Create(Path.Combine(folder, name));
+            encoder.Save(file);
         }
 
         [Fact]
@@ -319,7 +483,7 @@ namespace Greenshot.Tests.Plugins
         public async Task Live_ReadsTheThreads()
         {
             Assert.SkipUnless(Environment.GetEnvironmentVariable("GREENSHOT_T3CODE_LIVE") == "1", "Set GREENSHOT_T3CODE_LIVE=1, needs a running T3 Code");
-            var targets = await new T3CodeClient().GetTargetsAsync(TestContext.Current.CancellationToken);
+            var targets = (await new T3CodeClient().GetTargetsAsync(TestContext.Current.CancellationToken)).Targets;
             Assert.Contains(targets, target => target.IsNewThread);
             Assert.Contains(targets, target => !target.IsNewThread && target.Title != null);
         }

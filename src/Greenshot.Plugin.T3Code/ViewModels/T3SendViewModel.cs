@@ -69,7 +69,7 @@ public sealed class T3TargetItem
     /// <summary>
     /// The name for a screen reader
     /// </summary>
-    public override string ToString() => $"{Title}, {Project.Title}{(Details == null ? "" : ", " + Details)}";
+    public override string ToString() => $"{Title}, {Project}{(Details == null ? "" : ", " + Details)}";
 }
 
 /// <summary>
@@ -77,7 +77,7 @@ public sealed class T3TargetItem
 /// </summary>
 public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPropertyChanged
 {
-    private readonly Func<CancellationToken, Task<IReadOnlyList<T3Target>>> _load;
+    private readonly Func<CancellationToken, Task<T3TargetList>> _load;
     private readonly IT3CodeConfiguration _configuration;
     private IReadOnlyList<T3Target> _targets = Array.Empty<T3Target>();
     private IReadOnlyList<T3TargetItem> _items = Array.Empty<T3TargetItem>();
@@ -85,9 +85,11 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
     private string _text;
     private string _search = "";
     private string _message;
+    private string _problem;
 
-    public T3SendViewModel(string text, Func<CancellationToken, Task<IReadOnlyList<T3Target>>> load, IT3CodeConfiguration configuration, string hint = null)
+    public T3SendViewModel(string text, Func<CancellationToken, Task<T3TargetList>> load, IT3CodeConfiguration configuration, string hint = null, T3Computers computers = null)
     {
+        Computers = computers;
         Hint = hint;
         IsText = text != null;
         _text = text;
@@ -105,6 +107,27 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
     public string Hint { get; }
 
     public bool HasHint => !string.IsNullOrEmpty(Hint);
+
+    /// <summary>
+    /// For the window which adds and removes them
+    /// </summary>
+    public T3Computers Computers { get; }
+
+    /// <summary>
+    /// Computers which are missing in the list, null: none
+    /// </summary>
+    public string Problem
+    {
+        get => _problem;
+        private set
+        {
+            _problem = value;
+            Changed();
+            Changed(nameof(HasProblem));
+        }
+    }
+
+    public bool HasProblem => Problem != null;
     public string WindowTitle => IsText ? Texts.Get<IT3CodeLanguage>().TextTitle : Texts.Get<IT3CodeLanguage>().ImageTitle;
 
     public string CancelText => IsText ? Texts.Get<IT3CodeLanguage>().Discard : Texts.Core.Cancel;
@@ -186,7 +209,9 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
         Message = Texts.Get<IT3CodeLanguage>().Loading;
         try
         {
-            _targets = await _load(cancellationToken).ConfigureAwait(true);
+            var list = await _load(cancellationToken).ConfigureAwait(true);
+            _targets = list.Targets;
+            Problem = list.Problem;
         }
         catch (OperationCanceledException)
         {
@@ -194,6 +219,10 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
         }
         catch (Exception exception)
         {
+            _targets = Array.Empty<T3Target>();
+            Items = Array.Empty<T3TargetItem>();
+            Selected = null;
+            Problem = null;
             Message = exception.Message;
             return;
         }
@@ -223,7 +252,7 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
         var items = _targets
             .Where(target => ShowSettled || !target.IsSettled)
             .Select(target => new T3TargetItem(target))
-            .Where(item => words.All(word => Contains(item.Title, word) || Contains(item.Project.Title, word)))
+            .Where(item => words.All(word => Contains(item.Title, word) || Contains(item.Project.ToString(), word)))
             .ToList();
         Items = items;
         Message = items.Count == 0 ? Texts.Get<IT3CodeLanguage>().NoThreads : null;

@@ -114,6 +114,21 @@ public partial class T3SendWindow : Window
         }
     }
 
+    /// <summary>
+    /// Add or remove other computers, then list the threads again
+    /// </summary>
+    private void Computers_Click(object sender, RoutedEventArgs e)
+    {
+        var viewModel = new T3ComputersViewModel(_viewModel.Computers);
+        new T3ComputersWindow(viewModel) { Owner = this }.ShowDialog();
+        if (viewModel.HasChanged)
+        {
+            _viewModel.LoadAsync(_closed.Token).FireAndLog("Read the threads of T3 Code", Log);
+        }
+
+        SearchBox.Focus();
+    }
+
     private void Send_Click(object sender, RoutedEventArgs e) => Accept();
 
     private void Accept()

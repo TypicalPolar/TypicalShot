@@ -23,6 +23,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Net;
 using System.Net.Http;
 using System.Text.Json;
@@ -41,13 +42,16 @@ namespace Greenshot.Plugin.T3Code.Api;
 /// </summary>
 public sealed class T3CodeClient
 {
+    internal const string ThreadsPath = "/api/orchestration/shell?omitIdleSubagents=1&compactShell=1";
     private static readonly TimeSpan KeyLifetime = TimeSpan.FromMinutes(30);
     private readonly string _home;
+    private readonly T3Computers _computers;
     private string _key;
     private DateTime _keyExpires;
 
-    public T3CodeClient(string home = null)
+    public T3CodeClient(string home = null, T3Computers computers = null)
     {
+        _computers = computers;
         _home = home ?? Environment.GetEnvironmentVariable("T3CODE_HOME");
         if (string.IsNullOrWhiteSpace(_home))
         {
@@ -58,19 +62,58 @@ public sealed class T3CodeClient
     private static IT3CodeLanguage Language => Texts.Get<IT3CodeLanguage>();
 
     /// <summary>
-    /// The threads and, per project, a new thread
+    /// The threads of this and the paired computers. One which doesn't answer doesn't keep the others from being listed.
     /// </summary>
-    public async Task<IReadOnlyList<T3Target>> GetTargetsAsync(CancellationToken cancellationToken)
+    /// <exception cref="InvalidOperationException">there is nothing to list, the message says why</exception>
+    public async Task<T3TargetList> GetTargetsAsync(CancellationToken cancellationToken)
+    {
+        var computers = _computers?.All ?? Array.Empty<T3Computer>();
+        var answers = await Task.WhenAll(new[] { TryAsync(GetLocalTargetsAsync(cancellationToken)) }
+            .Concat(computers.Select(computer => TryAsync(GetTargetsAsync(computer, cancellationToken))))).ConfigureAwait(false);
+        // The own computer can be paired by accident, or the configuration was copied to it: its threads only once
+        string local = answers[0].Targets.FirstOrDefault()?.EnvironmentId;
+        var targets = answers.Where((_, index) => index == 0 || computers[index - 1].EnvironmentId != local).SelectMany(answer => answer.Targets);
+        string problem = string.Join(Environment.NewLine, answers.Select(answer => answer.Problem).Where(text => text != null));
+        var list = new T3TargetList(targets, problem);
+        return list.Targets.Count > 0 || list.Problem == null ? list : throw new InvalidOperationException(list.Problem);
+    }
+
+    private static async Task<(IReadOnlyList<T3Target> Targets, string Problem)> TryAsync(Task<IReadOnlyList<T3Target>> work)
+    {
+        try
+        {
+            return (await work.ConfigureAwait(false), null);
+        }
+        catch (InvalidOperationException exception)
+        {
+            return (Array.Empty<T3Target>(), exception.Message);
+        }
+    }
+
+    private async Task<IReadOnlyList<T3Target>> GetTargetsAsync(T3Computer computer, CancellationToken cancellationToken)
+    {
+        string threads = await _computers.GetThreadsAsync(computer, cancellationToken).ConfigureAwait(false);
+        try
+        {
+            return T3Target.Parse(threads, computer.EnvironmentId, computer.Name);
+        }
+        catch (Exception exception) when (exception is JsonException or KeyNotFoundException)
+        {
+            throw new InvalidOperationException(string.Format(Language.Failed, exception.Message), exception);
+        }
+    }
+
+    private async Task<IReadOnlyList<T3Target>> GetLocalTargetsAsync(CancellationToken cancellationToken)
     {
         var server = GetServer();
         try
         {
             string environment = await GetAsync(server, "/.well-known/t3/environment", cancellationToken).ConfigureAwait(false);
-            string threads = await GetAsync(server, "/api/orchestration/shell?omitIdleSubagents=1&compactShell=1", cancellationToken).ConfigureAwait(false);
+            string threads = await GetAsync(server, ThreadsPath, cancellationToken).ConfigureAwait(false);
             using var document = JsonDocument.Parse(environment);
             return T3Target.Parse(threads, document.RootElement.GetProperty("environmentId").GetString());
         }
-        catch (Exception exception) when (exception is JsonException or KeyNotFoundException or InvalidOperationException or HttpRequestException)
+        catch (Exception exception) when (exception is JsonException or KeyNotFoundException or InvalidOperationException or HttpRequestException or UnauthorizedAccessException)
         {
             throw new InvalidOperationException(string.Format(Language.Failed, exception.Message), exception);
         }

@@ -14,6 +14,7 @@ Based on Greenshot 1.4.577.
 **Send to T3 Code, as image or as text**
 - Two new destinations add a capture, or the text the OCR finds in it, to the message box of a T3 Code thread. The text is shown first, to correct, send or discard it
 - Pick the thread in a list with search, or start a new thread in a project. The message waits in T3 Code until you send it (see [t3-code.md](../vNext/t3-code.md))
+- *Other computers...* also lists the threads of T3 Code on your other computers. Each is paired once with a link, TypicalShot can only read its threads
 
 **Recognized text is what the picture shows**
 - Greenshot also reads the text of a capture from the applications (UI Automation). TypicalShot has that switched off: it can give more than is visible, and in another order. *Read the text of the programs in a capture through UI Automation* on the Expert tab switches it on

@@ -44,9 +44,11 @@ public sealed class T3CodeDestination : DestinationBase
     private readonly T3CodeClient _client;
     private readonly IT3CodeConfiguration _configuration;
     private readonly T3TextReader _reader;
+    private readonly T3Computers _computers;
 
-    internal T3CodeDestination(bool asText, T3CodeClient client, IT3CodeConfiguration configuration)
+    internal T3CodeDestination(bool asText, T3CodeClient client, IT3CodeConfiguration configuration, T3Computers computers)
     {
+        _computers = computers;
         _asText = asText;
         _client = client;
         _configuration = configuration;
@@ -73,7 +75,7 @@ public sealed class T3CodeDestination : DestinationBase
                 }
             }
 
-            var choice = await request.Ui.ShowDialogAsync(new T3SendViewModel(text, _client.GetTargetsAsync, _configuration, hint), cancellationToken).ConfigureAwait(false);
+            var choice = await request.Ui.ShowDialogAsync(new T3SendViewModel(text, _client.GetTargetsAsync, _configuration, hint, _computers), cancellationToken).ConfigureAwait(false);
             if (choice == null)
             {
                 // The image: like every cancelled export, another destination can be picked

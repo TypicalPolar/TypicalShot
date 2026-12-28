@@ -72,7 +72,14 @@
                 <TextBlock Grid.Row="2" Text="{Binding Message}" TextWrapping="Wrap" Margin="12" IsHitTestVisible="False"
                            HorizontalAlignment="Center" VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite"/>
 
-                <CheckBox Grid.Row="3" Content="{wpf:Text T3Code.ShowSettled}" IsChecked="{Binding ShowSettled}" Margin="0,8,0,0"/>
+                <StackPanel Grid.Row="3" Margin="0,8,0,0">
+                    <TextBlock Text="{Binding Problem}" TextWrapping="Wrap" Margin="0,0,0,8" AutomationProperties.LiveSetting="Polite"
+                               Visibility="{Binding HasProblem, Converter={StaticResource BoolToVisibility}}"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Content="{wpf:Text T3Code.OtherComputers}" Style="{StaticResource SecondaryButtonStyle}" Click="Computers_Click"/>
+                        <CheckBox Content="{wpf:Text T3Code.ShowSettled}" IsChecked="{Binding ShowSettled}" VerticalAlignment="Center"/>
+                    </DockPanel>
+                </StackPanel>
                 <TextBlock Grid.Row="4" Text="{wpf:Text T3Code.DraftHint}" TextWrapping="Wrap" Opacity="0.8" Margin="0,8,0,0"/>
 
                 <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">

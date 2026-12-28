@@ -52,9 +52,10 @@ public sealed class T3CodePlugin : IGreenshotPlugin
         var configuration = new T3CodeConfigurationImpl();
         services.AddConfiguration(configuration);
         services.AddService<IIconProvider>(Icons);
-        var client = new T3CodeClient();
-        services.AddService<IDestination>(new T3CodeDestination(false, client, configuration));
-        services.AddService<IDestination>(new T3CodeDestination(true, client, configuration));
+        var computers = new T3Computers(configuration);
+        var client = new T3CodeClient(null, computers);
+        services.AddService<IDestination>(new T3CodeDestination(false, client, configuration, computers));
+        services.AddService<IDestination>(new T3CodeDestination(true, client, configuration, computers));
     }
 
     public Task StartAsync(IServiceProvider services, CancellationToken cancellationToken)

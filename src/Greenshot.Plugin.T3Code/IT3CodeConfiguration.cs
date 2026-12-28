@@ -22,6 +22,8 @@
 using System.ComponentModel;
 using Dapplo.Ini.Attributes;
 using Dapplo.Ini.Interfaces;
+using Dapplo.Ini.WindowsPolicies;
+using Greenshot.Base.Core;
 
 namespace Greenshot.Plugin.T3Code;
 
@@ -39,4 +41,10 @@ public interface IT3CodeConfiguration : IIniSection
     [Description("What reads the text for a message: the id of an OCR engine (RapidOcr or Windows). Empty: the one chosen for text recognition in the settings.")]
     [DefaultValue("RapidOcr")]
     string OcrEngine { get; set; }
+
+    /// <summary>JSON, encrypted: use Decrypt() and Encrypt()</summary>
+    [Description("The other computers whose threads are listed, with the keys to read them (stored encrypted)")]
+    [NotAdministrable]
+    [NotChangeableByLink]
+    string Computers { get; set; }
 }

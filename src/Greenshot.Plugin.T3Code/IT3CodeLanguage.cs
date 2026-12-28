@@ -31,6 +31,76 @@ namespace Greenshot.Plugin.T3Code
     public interface IT3CodeLanguage : INotifyPropertyChanged
     {
         /// <summary>
+        /// Add
+        /// </summary>
+        string AddComputer { get; }
+
+        /// <summary>
+        /// Close
+        /// </summary>
+        string CloseComputers { get; }
+
+        /// <summary>
+        /// List the threads of T3 Code on another computer. Paste a pairing link of that computer: create one in its T3 Code under Settings, Sharing &amp; access, or run "t3 pair" there. TypicalShot only asks to read the threads. To open them, the T3 Code on this computer must be connected to that computer too.
+        /// </summary>
+        string ComputersHint { get; }
+
+        /// <summary>
+        /// Other computers with T3 Code
+        /// </summary>
+        string ComputersTitle { get; }
+
+        /// <summary>
+        /// {0} doesn't answer, its threads aren't listed.
+        /// </summary>
+        string NoAnswer { get; }
+
+        /// <summary>
+        /// This isn't a pairing link of T3 Code. It looks like http://192.168.1.20:3773/pair#token=... and needs https outside of your own network.
+        /// </summary>
+        string NoPairingLink { get; }
+
+        /// <summary>
+        /// Other computers...
+        /// </summary>
+        string OtherComputers { get; }
+
+        /// <summary>
+        /// {0} doesn't accept TypicalShot anymore. Add it again under Other computers.
+        /// </summary>
+        string PairAgain { get; }
+
+        /// <summary>
+        /// Added. Its threads are in the list.
+        /// </summary>
+        string Paired { get; }
+
+        /// <summary>
+        /// Connecting...
+        /// </summary>
+        string Pairing { get; }
+
+        /// <summary>
+        /// Pairing link:
+        /// </summary>
+        string PairingLink { get; }
+
+        /// <summary>
+        /// {0} didn't accept the link. A link works only once and only for a few minutes: create a new one.
+        /// </summary>
+        string PairingRefused { get; }
+
+        /// <summary>
+        /// Remove
+        /// </summary>
+        string RemoveComputer { get; }
+
+        /// <summary>
+        /// {0} is removed. Its T3 Code still lists TypicalShot under Sharing &amp; access, revoke it there.
+        /// </summary>
+        string Removed { get; }
+
+        /// <summary>
         /// Discard
         /// </summary>
         string Discard { get; }
