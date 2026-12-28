@@ -37,7 +37,7 @@
   <!--
     A .resx may only contain strings: images, icons and other binary data in a .resx need System.Resources.Extensions (and its
     dependencies) in the output. Embed such a file as a plain EmbeddedResource and load it with EmbeddedResources, see
-    "Adding images" in README.md. The WinForms designer writes an Image set in its property grid into the .resx, assign
+    "Adding images" in docs/building.md. The WinForms designer writes an Image set in its property grid into the .resx, assign
     images in the code of the form instead (e.g. ApplyImages in ImageEditorForm.cs).
   -->
   <UsingTask TaskName="CheckResxHasOnlyStrings" TaskFactory="RoslynCodeTaskFactory" AssemblyName="Microsoft.Build.Tasks.Core">
@@ -55,7 +55,7 @@
             {
                 if (data.Attribute("type") != null || data.Attribute("mimetype") != null)
                 {
-                    Log.LogError(path + " contains binary data (" + (string)data.Attribute("name") + "): embed it as a file and load it with EmbeddedResources, see \"Adding images\" in README.md");
+                    Log.LogError(path + " contains binary data (" + (string)data.Attribute("name") + "): embed it as a file and load it with EmbeddedResources, see \"Adding images\" in docs/building.md");
                 }
             }
         }

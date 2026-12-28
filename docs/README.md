@@ -9,6 +9,7 @@ The documentation is split by version, so nobody reads about a feature their Gre
 | Document | What it is about |
 |---|---|
 | [capture-user-guide.md](capture-user-guide.md) | Taking a screenshot with Greenshot 1.3: the capture modes, the keys and the settings |
+| [building.md](building.md) | Building TypicalShot, running the tests, adding images, known vulnerability warnings |
 | [release-management.md](release-management.md) | How releases are versioned, built and published |
 | [changelogs](changelogs/README.md) | What changed in each release, 1.3 and the 1.4 development builds |
 
