@@ -118,7 +118,7 @@ Each plugin follows a consistent structure:
 ## Continuous Integration
 
 ### GitHub Actions Workflow (`.github/workflows/release.yml`)
-**Triggers**: Push to `main` or `release/1.*` branches (excluding docs/config changes)
+**Triggers**: Only by hand (`workflow_dispatch`). On `main` it publishes a public pre-release and a version tag
 
 **Build Process**:
 1. **Setup**: Windows runner, MSBuild, .NET 10 SDK, and a full-history checkout
