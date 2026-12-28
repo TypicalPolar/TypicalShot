@@ -128,7 +128,7 @@ public class ConfluenceDestination : DestinationBase, IRequiresRecipeAuthorizati
     {
         get
         {
-            return new DestinationDescriptor(Texts.Get<IConfluenceLanguage>().UploadMenuItem, iconKey: IconKey);
+            return new DestinationDescriptor(Texts.Get<IConfluenceLanguage>().UploadMenuItem, iconKey: DestinationIcons.Symbol("BookUpload"));
         }
     }
 

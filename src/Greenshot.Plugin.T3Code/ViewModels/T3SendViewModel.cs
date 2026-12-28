@@ -236,6 +236,12 @@ public sealed class T3SendViewModel : IDialogViewModel<T3SendChoice>, INotifyPro
     public T3SendChoice Accept()
     {
         _configuration.LastTarget = Selected.Target.Key;
+        if (!IsText)
+        {
+            // Not known for a new thread, T3 Code creates it when its first message is sent
+            _configuration.LastImageThread = Selected.Target.ThreadId;
+        }
+
         return new T3SendChoice(Selected.Target, Text);
     }
 

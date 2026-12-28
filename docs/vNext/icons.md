@@ -44,7 +44,11 @@ WinForms needs bitmaps. `EditorIcons.Bind(item, "Save")` shows an icon on a menu
 changes. `SymbolBitmap` draws the outline in exactly the size `IconBinder` asks for, so nothing is scaled. `Number:7` is the box with the
 number of the next counter.
 
-A destination with an icon of TypicalShot (clipboard, save, printer, email) gets the symbol in the editor, see `EditorIcons.SymbolOfKey`.
-Programs and services keep their own pictures.
+## Of the destinations
+
+`DestinationIcons.Symbol("SaveFilled")` is the icon key of a destination with one of these icons. The editor, the menus, the settings and the
+destination window draw it in the color of their text, notifications of Windows show it in teal. The programs of *External command* and
+the single services of the *Custom uploader* keep their own pictures: there the picture tells which one it is.
+Use the filled icon where the set has one. `FilledWithAi(...)` makes one from the lines of a Tabler icon with the letters AI.
 
 To look at a change, set `GREENSHOT_EDITOR_ICONS_PREVIEW` to a folder and run `EditorIconsTests`.

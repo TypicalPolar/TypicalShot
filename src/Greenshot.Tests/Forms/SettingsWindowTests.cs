@@ -22,6 +22,7 @@
 using System;
 using System.Linq;
 using System.Threading;
+using Greenshot.Base.Interfaces;
 using Greenshot.Ai.Views;
 using Greenshot.Base.Core;
 using Greenshot.Base.Core.Enums;
@@ -327,6 +328,22 @@ namespace Greenshot.Tests.Forms
                 viewModel.AddPluginName(pluginName, pluginName != "Box" && pluginName != "Dropbox" && pluginName != "Atlassian");
             }
 
+            // The tests have no destinations of the program
+            foreach (string destination in new[] { "Editor", "Clipboard", "Save as", "Save directly", "Printer", "E-Mail" })
+            {
+                viewModel.AddDestinationName("Test " + destination, destination != "Printer");
+            }
+
+            // With their icons: the ones of TypicalShot, and the picture of a program
+            string[] icons = { DestinationIcons.Greenshot, DestinationIcons.Symbol("ClipboardFilled"), DestinationIcons.Symbol("SaveFilled"), DestinationIcons.Symbol("PhotoAiFilled"), DestinationIcons.Symbol("PrintFilled"),
+                DestinationIcons.Symbol("DraftsFilled") };
+            var named = viewModel.Destinations.Where(item => item.Designation?.StartsWith("Test ") == true).ToList();
+            foreach (var item in named)
+            {
+                item.Destination = new IconDestination(item.Designation, icons[named.IndexOf(item) % icons.Length]);
+                item.IconSource = item.IconSymbol == null ? AppIcon.Small : null;
+            }
+
             window.Show();
             foreach (System.Windows.Controls.TabItem page in window.SettingsTabControl.Items)
             {
@@ -337,6 +354,11 @@ namespace Greenshot.Tests.Forms
                 if (page == window.PluginsTabItem)
                 {
                     Assert.Equal(viewModel.Plugins.Count, viewModel.EnabledPlugins.Count + viewModel.DisabledPlugins.Count);
+                }
+
+                if (page == window.DestinationsTabItem)
+                {
+                    MoveWithTheButton(window, viewModel);
                 }
 
                 if (folder != null)
@@ -407,6 +429,32 @@ namespace Greenshot.Tests.Forms
             }
         }
 
+        private sealed class IconDestination : DestinationBase
+        {
+            public IconDestination(string name, string iconKey)
+            {
+                Designation = name;
+                Descriptor = new DestinationDescriptor(name, iconKey: iconKey);
+            }
+
+            public override string Designation { get; }
+            public override DestinationDescriptor Descriptor { get; }
+            public override System.Threading.Tasks.Task<ExportResult> ExportAsync(ExportRequest request, System.Threading.CancellationToken cancellationToken) => throw new NotSupportedException();
+        }
+
+        private static void MoveWithTheButton(SettingsWindow window, SettingsViewModel viewModel)
+        {
+            var row = viewModel.Destinations.First(item => item.Designation == "Test Clipboard");
+            int index = viewModel.Destinations.IndexOf(row);
+            var button = FindAll<System.Windows.Controls.Button>(window).Single(item => item.Name == "MoveUp" && item.DataContext == row);
+            button.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            Assert.Equal(index - 1, viewModel.Destinations.IndexOf(row));
+            window.UpdateLayout();
+            // Visible as if the mouse was there
+            var buttons = (System.Windows.Controls.StackPanel)System.Windows.Media.VisualTreeHelper.GetParent(FindAll<System.Windows.Controls.Button>(window).Single(item => item.Name == "MoveUp" && item.DataContext == row));
+            buttons.Opacity = 1;
+        }
+
         /// <summary>
         /// Other windows with groups, only for the pictures
         /// </summary>
@@ -414,7 +462,7 @@ namespace Greenshot.Tests.Forms
         {
             var windows = new System.Windows.Window[]
             {
-                new Greenshot.Views.PrintOptionsWindow(), new Greenshot.Editor.Views.TextObfuscationWindow(),
+                new Greenshot.Plugin.Print.PrintOptionsWindow(), new Greenshot.Editor.Views.TextObfuscationWindow(),
                 new System.Windows.Window { Title = "HotkeyEditor", SizeToContent = System.Windows.SizeToContent.WidthAndHeight, Content = new Greenshot.Base.Wpf.Views.HotkeyEditorView { DataContext = new Greenshot.Base.Wpf.ViewModels.HotkeyEditorViewModel(), Visibility = System.Windows.Visibility.Visible } }
             };
             for (int index = 0; index < windows.Length; index++)

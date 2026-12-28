@@ -48,7 +48,7 @@ internal sealed class CollageDestination : DestinationBase
 
     public override string Designation => DesignationName;
 
-    public override DestinationDescriptor Descriptor => new DestinationDescriptor(Texts.Get<ICollageLanguage>().Destination, 20, CollageIconProvider.IconKey);
+    public override DestinationDescriptor Descriptor => new DestinationDescriptor(Texts.Get<ICollageLanguage>().Destination, 20, DestinationIcons.Symbol("LayoutCollageFilled"));
 
     /// <summary>
     /// Only for beta testers, checked each time: the destination picker and the export menu of the editor follow the setting without a restart

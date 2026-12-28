@@ -37,6 +37,11 @@ namespace Greenshot.Recipes.ViewModels
         public string Subtitle { get; set; }
         private ImageSource _iconSource;
 
+        /// <summary>
+        /// The icon when it is one of TypicalShot, null when it has a picture (IconSource)
+        /// </summary>
+        public string IconSymbol => DestinationIcons.SymbolOf(Destination?.Descriptor?.IconKey);
+
         public ImageSource IconSource
         {
             get => _iconSource;
@@ -48,13 +53,18 @@ namespace Greenshot.Recipes.ViewModels
             }
         }
 
-        public Visibility IconVisibility => IconSource != null ? Visibility.Visible : Visibility.Collapsed;
+        public Visibility IconVisibility => IconSymbol != null || IconSource != null ? Visibility.Visible : Visibility.Collapsed;
 
         /// <summary>
         /// Load the icon of the destination, must be started on the UI thread
         /// </summary>
         public async System.Threading.Tasks.Task LoadIconAsync()
         {
+            if (IconSymbol != null)
+            {
+                return;
+            }
+
             IconSource = await DestinationIcons.GetImageSourceAsync(Destination?.Descriptor?.IconKey).ConfigureAwait(true);
         }
         public string BadgeText { get; set; }

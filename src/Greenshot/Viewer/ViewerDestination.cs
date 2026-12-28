@@ -42,7 +42,7 @@ namespace Greenshot.Viewer
         public override string Designation => nameof(WellKnownDestinations.Viewer);
 
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(
-            Texts.Settings.DestinationViewer, 3, DestinationIcons.Stock(StockIconId.ImageFiles));
+            Texts.Settings.DestinationViewer, 3, DestinationIcons.Symbol("PhotoSquareFilled"));
 
         public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
         {

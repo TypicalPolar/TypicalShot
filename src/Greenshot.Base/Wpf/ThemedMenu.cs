@@ -364,6 +364,12 @@ namespace Greenshot.Base.Wpf
                 return;
             }
 
+            if (DestinationIcons.SymbolOf(iconKey) is { } symbol)
+            {
+                item.Icon = new SymbolIcon { Symbol = symbol, Width = IconSize, Height = IconSize };
+                return;
+            }
+
             // The space of the icon from the start: the menu doesn't grow when the icon arrives (the first time that takes a while)
             item.Icon ??= new Border
             {

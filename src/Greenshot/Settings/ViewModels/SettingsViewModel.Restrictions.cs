@@ -107,6 +107,51 @@ namespace Greenshot.Settings.ViewModels
             return item;
         }
 
+        private bool _isDestinationOrderChanged;
+
+        /// <summary>
+        /// Put the destination at another place in the list, the menus and the editor use this order
+        /// </summary>
+        /// <returns>false when it is there already, or there is no such place</returns>
+        public bool MoveDestination(DestinationViewModel item, int index)
+        {
+            int current = Destinations.IndexOf(item);
+            if (current < 0 || index < 0 || index >= Destinations.Count || index == current)
+            {
+                return false;
+            }
+
+            Destinations.Move(current, index);
+            _isDestinationOrderChanged = true;
+            return true;
+        }
+
+        /// <summary>
+        /// Write the order, only when the user changed it: without one a new destination gets the place TypicalShot has for it.
+        /// Destinations which aren't listed (e.g. of a plugin which is switched off) stay behind the one they were behind.
+        /// </summary>
+        public void SaveDestinationOrder()
+        {
+            if (!_isDestinationOrderChanged)
+            {
+                return;
+            }
+
+            var order = Destinations.Select(item => item.Designation).ToList();
+            string previous = null;
+            foreach (string designation in ConfigurationRestrictions.Names(CoreConfiguration.DestinationOrder).ToList())
+            {
+                if (!order.Contains(designation, StringComparer.OrdinalIgnoreCase))
+                {
+                    order.Insert(order.FindIndex(name => string.Equals(name, previous, StringComparison.OrdinalIgnoreCase)) + 1, designation);
+                }
+
+                previous = designation;
+            }
+
+            CoreConfiguration.DestinationOrder = order;
+        }
+
         /// <summary>
         /// Write the check boxes the user can change to the exclude lists, entries which aren't listed (e.g. of a plugin which isn't installed) stay
         /// </summary>

@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Greenshot.Base.Core;
@@ -35,38 +36,58 @@ using log4net;
 namespace Greenshot.Plugin.T3Code;
 
 /// <summary>
-/// Asks for a thread and adds the capture to its message box, as image or as the text the OCR finds. The message isn't sent.
+/// What is sent, and whether the user is asked for the thread
+/// </summary>
+public enum T3SendMode
+{
+    Image,
+    ImageToLastThread,
+    Text
+}
+
+/// <summary>
+/// Asks for a thread, or takes the one of the last image, and adds the capture to its message box, as image or as the text the OCR finds. The message isn't sent.
 /// </summary>
 public sealed class T3CodeDestination : DestinationBase
 {
     private static readonly ILog Log = LogManager.GetLogger(typeof(T3CodeDestination));
-    private readonly bool _asText;
+    private readonly T3SendMode _mode;
     private readonly T3CodeClient _client;
     private readonly IT3CodeConfiguration _configuration;
     private readonly T3TextReader _reader;
     private readonly T3Computers _computers;
 
-    internal T3CodeDestination(bool asText, T3CodeClient client, IT3CodeConfiguration configuration, T3Computers computers)
+    internal T3CodeDestination(T3SendMode mode, T3CodeClient client, IT3CodeConfiguration configuration, T3Computers computers)
     {
         _computers = computers;
-        _asText = asText;
+        _mode = mode;
         _client = client;
         _configuration = configuration;
         _reader = new T3TextReader(configuration);
     }
 
-    public override string Designation => _asText ? "T3CodeText" : "T3CodeImage";
+    public override string Designation => _mode switch
+    {
+        T3SendMode.Text => "T3CodeText",
+        T3SendMode.ImageToLastThread => "T3CodeLastThread",
+        _ => "T3CodeImage"
+    };
 
-    public override DestinationDescriptor Descriptor => new DestinationDescriptor(
-        _asText ? Texts.Get<IT3CodeLanguage>().TextMenuItem : Texts.Get<IT3CodeLanguage>().ImageMenuItem, iconKey: T3CodePlugin.Icons.KeyFor("T3Code"));
+    public override DestinationDescriptor Descriptor => _mode switch
+    {
+        T3SendMode.Text => new DestinationDescriptor(Texts.Get<IT3CodeLanguage>().TextMenuItem, iconKey: DestinationIcons.Symbol("NotesAiFilled")),
+        T3SendMode.ImageToLastThread => new DestinationDescriptor(Texts.Get<IT3CodeLanguage>().LastThreadMenuItem, iconKey: DestinationIcons.Symbol("BookmarkAiFilled")),
+        _ => new DestinationDescriptor(Texts.Get<IT3CodeLanguage>().ImageMenuItem, iconKey: DestinationIcons.Symbol("PhotoAiFilled"))
+    };
 
     public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
     {
         var texts = Texts.Get<IT3CodeLanguage>();
         try
         {
+            bool asText = _mode is T3SendMode.Text;
             string text = null, hint = null;
-            if (_asText)
+            if (asText)
             {
                 (text, hint) = await _reader.ReadAsync(request.Source, request.Ui, cancellationToken).ConfigureAwait(false);
                 if (string.IsNullOrWhiteSpace(text))
@@ -75,14 +96,14 @@ public sealed class T3CodeDestination : DestinationBase
                 }
             }
 
-            var choice = await request.Ui.ShowDialogAsync(new T3SendViewModel(text, _client.GetTargetsAsync, _configuration, hint, _computers), cancellationToken).ConfigureAwait(false);
+            var choice = await ChooseAsync(request.Ui, text, hint, cancellationToken).ConfigureAwait(false);
             if (choice == null)
             {
                 // The image: like every cancelled export, another destination can be picked
-                return _asText ? ExportResult.Discarded : ExportResult.Declined;
+                return asText ? ExportResult.Discarded : ExportResult.Declined;
             }
 
-            if (_asText)
+            if (asText)
             {
                 await ClipboardService.Current.SetTextAsync(choice.Text, cancellationToken).ConfigureAwait(false);
             }
@@ -107,4 +128,28 @@ public sealed class T3CodeDestination : DestinationBase
             return ExportResult.Failed(exception.Message, exception);
         }
     }
+
+    private async Task<T3SendChoice> ChooseAsync(IUserInteraction ui, string text, string hint, CancellationToken cancellationToken)
+    {
+        T3TargetList known = null;
+        if (_mode is T3SendMode.ImageToLastThread && !string.IsNullOrEmpty(_configuration.LastImageThread))
+        {
+            known = await _client.GetTargetsAsync(cancellationToken).ConfigureAwait(false);
+            var last = FindLastThread(known, _configuration.LastImageThread);
+            if (last != null)
+            {
+                return new T3SendChoice(last, null);
+            }
+        }
+
+        // The window reads the list again when a computer is added, the first time it is already here
+        Task<T3TargetList> LoadAsync(CancellationToken token) => Interlocked.Exchange(ref known, null) is { } list ? Task.FromResult(list) : _client.GetTargetsAsync(token);
+        return await ui.ShowDialogAsync(new T3SendViewModel(text, LoadAsync, _configuration, hint, _computers), cancellationToken).ConfigureAwait(false);
+    }
+
+    /// <summary>
+    /// The thread of the last image, null when it is archived or deleted, or its computer doesn't answer: the user is asked then
+    /// </summary>
+    internal static T3Target FindLastThread(T3TargetList list, string threadId) =>
+        string.IsNullOrEmpty(threadId) ? null : list.Targets.FirstOrDefault(target => target.ThreadId == threadId);
 }

@@ -26,11 +26,12 @@ using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Ocr;
 using Greenshot.Base.Interfaces.Plugin;
+using Greenshot.Base.Languages;
 
 namespace Greenshot.Destinations
 {
     /// <summary>
-    /// This uses the Windows OcrEngine to perform OCR on the captured image, the text is placed on the clipboard.
+    /// Recognizes the text on the captured image with the engine of the settings, the text is placed on the clipboard.
     /// </summary>
     public class Win10OcrDestination : DestinationBase
     {
@@ -39,11 +40,11 @@ namespace Greenshot.Destinations
         /// <summary>
         /// Icon for the OCR function, the icon was found via: https://help4windows.com/windows_8_imageres_dll.shtml
         /// </summary>
-        public override DestinationDescriptor Descriptor { get; } =
-            new DestinationDescriptor("Windows OCR", 3, DestinationIcons.Exe(System.IO.Path.Combine(System.Environment.SystemDirectory, "imageres.dll"), 97));
+        public override DestinationDescriptor Descriptor =>
+            new DestinationDescriptor(Texts.Settings.DestinationOcr, 3, DestinationIcons.Symbol("TextScan2"));
 
         /// <summary>
-        /// Run the Windows OCR engine to process the text on the captured image
+        /// Recognize the text with the engine of the settings (Windows OCR, or one of a plugin like RapidOCR)
         /// </summary>
         public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
         {

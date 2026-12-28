@@ -42,6 +42,11 @@ namespace Greenshot.Base.Wpf
         /// </summary>
         public const string NumberPrefix = "Number:";
 
+        /// <summary>
+        /// A box with two lines of text at a place in it: "Place:" with the column (0 to 2) and the row (0 to 2), "Place:02" is at the bottom left
+        /// </summary>
+        public const string PlacePrefix = "Place:";
+
         // Most icons keep free space around them, up to this much is cut off: on a tool strip the button has free space already
         private const double FreeSpace = 2.5;
 
@@ -60,7 +65,9 @@ namespace Greenshot.Base.Wpf
                 return null;
             }
 
-            using var path = symbol.StartsWith(NumberPrefix, StringComparison.Ordinal) ? CreateNumber(symbol.Substring(NumberPrefix.Length)) : CreatePath(UiIcons.Get(symbol));
+            using var path = symbol.StartsWith(NumberPrefix, StringComparison.Ordinal) ? CreateNumber(symbol.Substring(NumberPrefix.Length))
+                : symbol.StartsWith(PlacePrefix, StringComparison.Ordinal) ? CreatePlace(symbol.Substring(PlacePrefix.Length))
+                : CreatePath(UiIcons.Get(symbol));
             if (path == null)
             {
                 return null;
@@ -117,6 +124,44 @@ namespace Greenshot.Base.Wpf
         }
 
         /// <summary>
+        /// A square with rounded corners in the middle of the grid
+        /// </summary>
+        private static void AddBox(GraphicsPath path, float left, float corner)
+        {
+            float end = (float)UiIcons.GridSize - left - corner;
+            path.AddArc(left, left, corner, corner, 180, 90);
+            path.AddArc(end, left, corner, corner, 270, 90);
+            path.AddArc(end, end, corner, corner, 0, 90);
+            path.AddArc(left, end, corner, corner, 90, 90);
+            path.CloseFigure();
+        }
+
+        /// <summary>
+        /// The frame of a box and two lines of text in it
+        /// </summary>
+        private static GraphicsPath CreatePlace(string text)
+        {
+            if (text.Length != 2 || text[0] is < '0' or > '2' || text[1] is < '0' or > '2')
+            {
+                return null;
+            }
+
+            const float line = 1.7f, free = 6.2f, height = 5.4f;
+            float size = (float)UiIcons.GridSize;
+            float column = (text[0] - '0') / 2f, row = (text[1] - '0') / 2f;
+            float top = free + (size - 2 * free - height) * row;
+            var path = new GraphicsPath(FillMode.Alternate);
+            AddBox(path, 2.5f, 5);
+            AddBox(path, 2.5f + line, 3);
+            foreach (var (width, offset) in new[] { (9f, 0f), (5.5f, height - line) })
+            {
+                path.AddRectangle(new RectangleF(free + (size - 2 * free - width) * column, top + offset, width, line));
+            }
+
+            return path;
+        }
+
+        /// <summary>
         /// A box with rounded corners, the number is cut out of it
         /// </summary>
         private static GraphicsPath CreateNumber(string text)
@@ -126,13 +171,8 @@ namespace Greenshot.Base.Wpf
                 return null;
             }
 
-            const float left = 2.5f, size = 19, corner = 5;
             var path = new GraphicsPath(FillMode.Alternate);
-            path.AddArc(left, left, corner, corner, 180, 90);
-            path.AddArc(left + size - corner, left, corner, corner, 270, 90);
-            path.AddArc(left + size - corner, left + size - corner, corner, corner, 0, 90);
-            path.AddArc(left, left + size - corner, corner, corner, 90, 90);
-            path.CloseFigure();
+            AddBox(path, 2.5f, 5);
 
             using var digits = new GraphicsPath(FillMode.Winding);
             using (var family = new System.Drawing.FontFamily("Segoe UI"))

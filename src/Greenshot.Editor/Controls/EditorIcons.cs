@@ -42,23 +42,6 @@ namespace Greenshot.Editor.Controls
         private static readonly ConditionalWeakTable<ToolStripItem, ItemState> States = new();
 
         /// <summary>
-        /// The icons TypicalShot has for its own destinations
-        /// </summary>
-        private static readonly Dictionary<string, string> SymbolsOfKeys = new()
-        {
-            [DestinationIcons.Resource("Clipboard.Image")] = "ClipboardCopy",
-            [DestinationIcons.Resource("Save.Image")] = "Save",
-            [DestinationIcons.Resource("Printer.Image")] = "Print",
-            [DestinationIcons.Resource("Email.Image")] = "Mail",
-            [DestinationIcons.Resource("Close.Image")] = "Close"
-        };
-
-        /// <summary>
-        /// The symbol for the icon key of a destination, null when it has a picture of its own (e.g. of a program)
-        /// </summary>
-        public static string SymbolOfKey(string iconKey) => iconKey != null && SymbolsOfKeys.TryGetValue(iconKey, out string symbol) ? symbol : null;
-
-        /// <summary>
         /// Show the symbol on a menu item or a button
         /// </summary>
         /// <param name="item">ToolStripItem</param>

@@ -93,7 +93,8 @@ namespace Greenshot.Editor.Forms
         }
 
         /// <summary>
-        /// A menu item for every panel which has a menu text, with its keys: it shows the panel with the keyboard
+        /// A menu item for every panel which has a menu text, with its keys: it shows the panel with the keyboard.
+        /// A separator divides what comes from different plugins.
         /// </summary>
         private void AddPanelMenuItems(ToolStripMenuItem menu)
         {
@@ -102,6 +103,7 @@ namespace Greenshot.Editor.Forms
                 return;
             }
 
+            System.Reflection.Assembly previousPlugin = null;
             foreach (var panel in _panelHost.Panels)
             {
                 if (string.IsNullOrEmpty(panel.MenuText))
@@ -109,6 +111,13 @@ namespace Greenshot.Editor.Forms
                     continue;
                 }
 
+                var plugin = panel.GetType().Assembly;
+                if (previousPlugin != null && plugin != previousPlugin)
+                {
+                    menu.DropDownItems.Add(new ToolStripSeparator());
+                }
+
+                previousPlugin = plugin;
                 var item = new ToolStripMenuItem(panel.MenuText);
                 var keys = ParseShortcut(panel.Shortcut);
                 if (keys != Keys.None)
@@ -310,6 +319,7 @@ namespace Greenshot.Editor.Forms
         private void SurfaceElementsChanged(object sender, EventArgs e)
         {
             UpdateUndoRedoSurfaceDependencies();
+            UpdateElementButtons();
             UpdatePropertiesBarVisibility();
             _panelContext?.OnElementsChanged();
         }

@@ -130,7 +130,7 @@ namespace Greenshot.Tests.Editor
                         Save(editor, "dark-" + tool);
                     }
 
-                    foreach (string menu in new[] { "editToolStripMenuItem", "objectToolStripMenuItem", "fileStripMenuItem" })
+                    foreach (string menu in new[] { "editToolStripMenuItem", "fileStripMenuItem" })
                     {
                         SaveMenu(editor, menu);
                     }

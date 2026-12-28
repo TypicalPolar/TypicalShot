@@ -23,6 +23,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Plugin;
 using Greenshot.Plugin.Office.OfficeExport;
@@ -54,7 +55,7 @@ namespace Greenshot.Plugin.Office.Destinations
         public override string Designation => DESIGNATION;
 
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(page == null ? "Microsoft OneNote" : page.DisplayName, 4,
-            IconKeyFor(exePath, ICON_APPLICATION), hasDynamicDestinations: page == null);
+            DestinationIcons.Symbol("Notebook"), hasDynamicDestinations: page == null);
 
         public override bool IsAvailableFor(ICaptureDetails metadata) => base.IsAvailableFor(metadata) && exePath != null;
 

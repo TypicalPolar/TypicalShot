@@ -101,10 +101,9 @@ namespace Greenshot.Tests.Forms
         [Fact]
         public async Task ConfluenceDestination_Icon_ReturnsValidImage()
         {
-            var destination = new ConfluenceDestination();
             var iconProvider = new ConfluenceIconProvider();
-            Assert.True(iconProvider.CanProvide(destination.Descriptor.IconKey));
-            using var icon = await iconProvider.GetIconAsync(destination.Descriptor.IconKey, CancellationToken.None);
+            Assert.True(iconProvider.CanProvide(ConfluenceDestination.IconKey));
+            using var icon = await iconProvider.GetIconAsync(ConfluenceDestination.IconKey, CancellationToken.None);
             Assert.NotNull(icon);
             Assert.True(icon.Width > 0);
             Assert.True(icon.Height > 0);
@@ -270,7 +269,7 @@ namespace Greenshot.Tests.Forms
                 try
                 {
                     // Greenshot WPF windows
-                    var printOptionsWindow = new Greenshot.Views.PrintOptionsWindow();
+                    var printOptionsWindow = new Greenshot.Plugin.Print.PrintOptionsWindow();
                     Assert.NotNull(printOptionsWindow);
 
                     // Greenshot.Editor WPF windows

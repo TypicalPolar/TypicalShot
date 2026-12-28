@@ -60,6 +60,11 @@ namespace Greenshot.Editor.Controls
 
         protected override void WndProc(ref Message m)
         {
+            if (ToolStripMouse.TryPassThrough(this, ref m))
+            {
+                return;
+            }
+
             base.WndProc(ref m);
             var windowsMessage = (WindowsMessages) m.Msg;
             if (_clickThrough && windowsMessage == WindowsMessages.WM_MOUSEACTIVATE && m.Result == (IntPtr) NativeConstants.MA_ACTIVATEANDEAT)

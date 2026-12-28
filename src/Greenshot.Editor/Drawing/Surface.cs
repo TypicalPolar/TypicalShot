@@ -4800,6 +4800,7 @@ namespace Greenshot.Editor.Drawing
         {
             _elements.PullElementsUp(selectedElements);
             _elements.Invalidate();
+            OnElementsChanged();
         }
 
         /// <summary>
@@ -4809,6 +4810,7 @@ namespace Greenshot.Editor.Drawing
         {
             _elements.PullElementsToTop(selectedElements);
             _elements.Invalidate();
+            OnElementsChanged();
         }
 
         /// <summary>
@@ -4818,6 +4820,7 @@ namespace Greenshot.Editor.Drawing
         {
             _elements.PushElementsDown(selectedElements);
             _elements.Invalidate();
+            OnElementsChanged();
         }
 
         /// <summary>
@@ -4827,6 +4830,7 @@ namespace Greenshot.Editor.Drawing
         {
             _elements.PushElementsToBottom(selectedElements);
             _elements.Invalidate();
+            OnElementsChanged();
         }
 
         /// <summary>

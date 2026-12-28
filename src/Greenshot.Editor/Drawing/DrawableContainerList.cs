@@ -734,6 +734,7 @@ namespace Greenshot.Editor.Drawing
                 item.Click += delegate
                 {
                     surface.Elements.PullElementsToTop(this);
+                    (surface as Surface)?.OnElementsChanged();
                     surface.Elements.Invalidate();
                 };
                 menu.Items.Add(item);
@@ -741,6 +742,7 @@ namespace Greenshot.Editor.Drawing
                 item.Click += delegate
                 {
                     surface.Elements.PullElementsUp(this);
+                    (surface as Surface)?.OnElementsChanged();
                     surface.Elements.Invalidate();
                 };
                 menu.Items.Add(item);
@@ -753,6 +755,7 @@ namespace Greenshot.Editor.Drawing
                 item.Click += delegate
                 {
                     surface.Elements.PushElementsToBottom(this);
+                    (surface as Surface)?.OnElementsChanged();
                     surface.Elements.Invalidate();
                 };
                 menu.Items.Add(item);
@@ -760,6 +763,7 @@ namespace Greenshot.Editor.Drawing
                 item.Click += delegate
                 {
                     surface.Elements.PushElementsDown(this);
+                    (surface as Surface)?.OnElementsChanged();
                     surface.Elements.Invalidate();
                 };
                 menu.Items.Add(item);

@@ -45,6 +45,7 @@ namespace Greenshot.Plugins
             ["GreenBoard"] = new("Chalkboard", () => "GreenBoard", () => Texts.Settings.PluginDescriptionGreenboard),
             ["Office"] = new("Office", () => "Office", () => Texts.Settings.PluginDescriptionOffice),
             ["Pdf"] = new("FileTypePdf", () => "PDF", () => Texts.Settings.PluginDescriptionPdf),
+            ["Print"] = new("Print", () => Texts.Settings.PluginNamePrint, () => Texts.Settings.PluginDescriptionPrint),
             ["RapidOcr"] = new("TextScan", () => "RapidOCR", () => Texts.Settings.PluginDescriptionRapidocr),
             ["RecipeEditor"] = new("ChefHat", () => Texts.Settings.PluginNameRecipeeditor, () => Texts.Settings.PluginDescriptionRecipeeditor),
             ["Stamps"] = new("RubberStamp", () => Texts.Settings.PluginNameStamps, () => Texts.Settings.PluginDescriptionStamps),

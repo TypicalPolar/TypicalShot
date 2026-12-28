@@ -70,7 +70,9 @@ namespace Greenshot.Editor.Controls
         private static EditorTheme Create()
         {
             var palette = ThemeManager.Instance.GetPalette(EditorConfiguration.EditorTheme);
-            return palette.IsHighContrast ? System : FromPalette(palette);
+            var theme = palette.IsHighContrast ? System : FromPalette(palette);
+            theme.Palette = palette;
+            return theme;
         }
 
         private static void StartListening()
@@ -115,6 +117,11 @@ namespace Greenshot.Editor.Controls
             _current = updated;
             Changed?.Invoke(null, EventArgs.Empty);
         }
+
+        /// <summary>
+        /// The palette for the WPF parts of the editor
+        /// </summary>
+        public ThemePalette Palette { get; private set; }
 
         /// <summary>
         /// True when the editor uses the dark colors
@@ -174,6 +181,12 @@ namespace Greenshot.Editor.Controls
         /// <summary>Highlights, e.g. the drop place of a tab</summary>
         public Color Highlight { get; private set; }
 
+        /// <summary>The filled main button under the mouse</summary>
+        public Color HighlightHover { get; private set; }
+
+        /// <summary>Text on the highlight color</summary>
+        public Color HighlightText { get; private set; }
+
         /// <summary>An error message in the status bar</summary>
         public Color Error { get; private set; }
 
@@ -208,6 +221,8 @@ namespace Greenshot.Editor.Controls
             Window = SystemColors.Window,
             WindowText = SystemColors.WindowText,
             Highlight = SystemColors.Highlight,
+            HighlightHover = SystemColors.HotTrack,
+            HighlightText = SystemColors.HighlightText,
             Error = Color.DarkRed,
             HotTab = SystemColors.ControlLightLight,
             HotClose = SystemColors.ControlDark,
@@ -233,6 +248,8 @@ namespace Greenshot.Editor.Controls
             Window = ToColor(palette.ControlBackgroundBrush),
             WindowText = ToColor(palette.ForegroundBrush),
             Highlight = ToColor(palette.AccentBrush),
+            HighlightHover = Blend(ToColor(palette.AccentBrush), palette.IsDark ? Color.White : Color.Black, 0.12),
+            HighlightText = ToColor(palette.AccentForegroundBrush),
             Error = ToColor(palette.ErrorBrush),
             HotTab = ToColor(palette.ButtonHoverBrush),
             HotClose = ToColor(palette.ButtonPressedBrush),
@@ -257,6 +274,9 @@ namespace Greenshot.Editor.Controls
                 toolStrip.RenderMode = ToolStripRenderMode.ManagerRenderMode;
             }
         }
+
+        private static Color Blend(Color color, Color other, double part) => Color.FromArgb(
+            (int)Math.Round(color.R + (other.R - color.R) * part), (int)Math.Round(color.G + (other.G - color.G) * part), (int)Math.Round(color.B + (other.B - color.B) * part));
 
         private static Color ToColor(WpfBrush brush)
             => Color.FromArgb(brush.Color.A, brush.Color.R, brush.Color.G, brush.Color.B);

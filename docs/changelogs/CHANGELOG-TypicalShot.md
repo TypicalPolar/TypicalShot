@@ -17,11 +17,28 @@ Based on Greenshot 1.4.577.
 - The settings have their pages in a list with icons on the left, the options in groups with a switch for everything which is on or off
 - The Plugins page shows a card for each plugin with what it does, enabled and disabled ones apart. *Options* opens the settings of a plugin
 - The editor has new icons, sharp at every size and scaling. The tools are filled, the selected tool and options which are on are green
+- The editor has one row with the menu, undo, redo, copy and save instead of a title bar, a menu and a row of buttons. The tools have the whole height on the left
+- Every destination which is switched on has its icon next to *Save*: T3 Code, email, Office, uploads and the others. The zoom is only at the bottom right, its menu is gone
+- The options of a tool are in one bar, always in the same order: color, fill, line thickness, what only this tool has, shadow. The line thickness has a menu with the usual ones next to the number
+- Rest the mouse on a color for a moment, or click it, for the pinned, the standard and the last used colors. A right click pins, unpins, copies or removes one. The arrow opens the full picker, a change shows on the capture right away
+- The select tool has its own buttons in the bar: move an element to the top, up, down or to the bottom, save elements to a file and load them. The bar stays when the tool changes, so the capture doesn't move. The *Object* menu is gone, *Select all* and *Delete* are in the Edit menu, the draw tools on the left
+- The destinations have icons in the same style as the tools, in the editor, the menus and the settings
+- The list of fonts shows the names in a readable font, with a sample of each one next to it
+- The recipes are in the *Plugins* menu instead of a menu of their own, with a line between the entries of each plugin
+- The place of a text in its box is picked in a grid, both directions with one click
+- The row with the captures only shows from the second one on. *New image* is in the File menu too
 - The editor uses TypicalShot's colors in light too, not only in dark. High contrast keeps the colors of Windows
+- *Settings, Editor* can hide the name of the capture in the top row
+
+**Destinations and printing**
+- *Settings, Destination* sets the order of the destinations, by dragging or with the arrows. The menus, the destination window and the editor use it
+- Printing is a plugin now and can be switched off. TypicalShot then never talks to printers or the print spooler. Switched on, it lists the printers only when their menu is opened, before it did that each time a menu with destinations was shown
+- The OCR destination is called *Copy text to clipboard (OCR)* instead of *Windows OCR*: it uses the engine chosen in the settings
 
 **Send to T3 Code, as image or as text**
-- Two new destinations add a capture, or the text the OCR finds in it, to the message box of a T3 Code thread. The text is shown first, to correct, send or discard it
+- New destinations add a capture, or the text the OCR finds in it, to the message box of a T3 Code thread. The text is shown first, to correct, send or discard it
 - Pick the thread in a list with search, or start a new thread in a project. The message waits in T3 Code until you send it (see [t3-code.md](../vNext/t3-code.md))
+- *Send to T3 Code as image, last thread* adds the picture to the thread you picked the last time for an image, without asking
 - *Other computers...* also lists the threads of T3 Code on your other computers. Each is paired once with a link, TypicalShot can only read its threads
 
 **Recognized text is what the picture shows**
@@ -42,5 +59,3 @@ Based on Greenshot 1.4.577.
 **A click on an entry with a sub menu uses it**
 - *Open in image editor*, *Send to printer* and the Office destinations work with one click on the icon or the text, pointing at them still opens the sub menu
 
-**No empty row above the tabs of the editor**
-- The bar with the properties of the tools is hidden while there is nothing to show in it, e.g. for a new capture. It stays once something with properties is drawn, so the image doesn't move while you select

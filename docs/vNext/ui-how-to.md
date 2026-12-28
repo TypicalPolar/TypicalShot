@@ -87,6 +87,22 @@ The Jira upload window (`Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.
   process draws with the graphics card while at least one such window is open, then goes back to the setting.
 - **Message boxes:** use `ThemedMessageBox.Show` (or `ShowChoice` with own button texts) instead of `MessageBox.Show`, so the message box has the theme too.
 
+### The layout of the editor window
+
+`ImageEditorForm.Layout.cs` puts the tool strips of the designer in their places:
+
+- `EditorTitleBar` is the first row: the icon, the menu, the actions and the window buttons. The window keeps the frame of Windows,
+  only its title bar is taken away (`WM_NCCALCSIZE`). `WM_NCHITTEST` tells Windows what is in the row, so moving, a double click, the
+  system menu and the snap layouts are those of Windows. The controls in the row let the mouse through where they have nothing
+  (`ToolStripMouse.TryPassThrough`).
+- The tools are docked on the left, from the row to the bottom. The options, the tabs, the canvas and the status bar are next to them.
+- A new option of a tool goes into `propertiesToolStrip` behind the buttons of the select tool: color, fill, thickness, then what
+  only some tools have, the shadow last. `UpdateOptionSeparators` hides the separators which have nothing between them. A drop down
+  shows the selected item with its text (`BindableToolStripDropDownButton.Label`), a field gets its frame from the bar.
+- A new destination needs nothing here: `UpdateDestinationButtons` makes a button for each one the user has switched on, in the order of
+  the settings, and the File menu is filled when it opens. A destination without an icon gets a general one, so give it its own.
+- `ToolStripColorButton` opens `ColorPopup`. `ColorChoices` has the pinned, standard and recent colors, for all colors of the editor.
+
 ## Reuse the shared styles
 
 Don't write local styles for buttons, check boxes or lists: take the ones in `Greenshot.Base/Wpf/Styles`, so every window

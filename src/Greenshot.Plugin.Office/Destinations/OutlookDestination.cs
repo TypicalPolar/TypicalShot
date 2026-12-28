@@ -44,7 +44,7 @@ namespace Greenshot.Plugin.Office.Destinations
         private const int IconApplication = 0;
         private const int IconMeeting = 2;
 
-        private static readonly string MailIconKey = DestinationIcons.Resource("Email.Image");
+        private static readonly string MailIconKey = DestinationIcons.Symbol("MailFilled");
         private static readonly IOfficeConfiguration OfficeConfig = IniConfigRegistry.GetSection<IOfficeConfiguration>();
         private static readonly string ExePath = GetComServerPath("Outlook.Application");
         private const string MapiClient = "Microsoft Outlook";
@@ -82,10 +82,10 @@ namespace Greenshot.Plugin.Office.Destinations
             {
                 if (_outlookInspectorCaption == null)
                 {
-                    return IconKeyFor(ExePath, IconApplication);
+                    return MailIconKey;
                 }
 
-                return OlObjectClass.olAppointment.Equals(_outlookInspectorType) ? IconKeyFor(ExePath, IconMeeting) : MailIconKey;
+                return OlObjectClass.olAppointment.Equals(_outlookInspectorType) ? DestinationIcons.Symbol("CalendarEventFilled") : MailIconKey;
             }
         }
 

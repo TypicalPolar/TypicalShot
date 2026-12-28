@@ -1,0 +1,236 @@
+<Window x:Class="Greenshot.Editor.Views.ColorPopup"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wpf="clr-namespace:Greenshot.Base.Wpf;assembly=Greenshot.Base"
+        Title="{wpf:Text Core.ColorpickerTitle}"
+        WindowStyle="None"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ShowInTaskbar="False"
+        SizeToContent="WidthAndHeight"
+        WindowStartupLocation="Manual"
+        FontSize="{wpf:FontSize 12}">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <DrawingBrush x:Key="CheckerboardBrush" TileMode="Tile" Viewport="0,0,8,8" ViewportUnits="Absolute">
+                <DrawingBrush.Drawing>
+                    <DrawingGroup>
+                        <GeometryDrawing Brush="#FFFFFF" Geometry="M0,0 H8 V8 H0 Z"/>
+                        <GeometryDrawing Brush="#CCCCCC" Geometry="M0,0 H4 V4 H0 Z M4,4 H8 V8 H4 Z"/>
+                    </DrawingGroup>
+                </DrawingBrush.Drawing>
+            </DrawingBrush>
+
+            <!-- A round color, the one in use has a ring -->
+            <Style x:Key="ColorDotStyle" TargetType="RadioButton">
+                <Setter Property="Width" Value="26"/>
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="Margin" Value="0,0,13,8"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource GreenshotFocusVisual}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="RadioButton">
+                            <Grid Background="Transparent">
+                                <Ellipse x:Name="Ring" Margin="-3" StrokeThickness="2" Visibility="Hidden"
+                                         Stroke="{Binding Path=(wpf:ThemeScope.Theme).ForegroundBrush, RelativeSource={RelativeSource Self}}"/>
+                                <Grid x:Name="Dot" RenderTransformOrigin="0.5,0.5">
+                                    <Ellipse Fill="{StaticResource CheckerboardBrush}"/>
+                                    <Ellipse Fill="{TemplateBinding Background}" StrokeThickness="1"
+                                             Stroke="{Binding Path=(wpf:ThemeScope.Theme).ControlBorderBrush, RelativeSource={RelativeSource Self}}"/>
+                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                </Grid>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Dot" Property="RenderTransform">
+                                        <Setter.Value>
+                                            <ScaleTransform ScaleX="1.12" ScaleY="1.12"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Ring" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="CaptionStyle" TargetType="TextBlock">
+                <Setter Property="Foreground" Value="{Binding Path=(wpf:ThemeScope.Theme).MutedBrush, RelativeSource={RelativeSource Self}}"/>
+                <Setter Property="FontSize" Value="{wpf:FontSize 11}"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+            </Style>
+
+            <Style x:Key="FieldStyle" TargetType="TextBox" BasedOn="{StaticResource GreenshotTextBoxStyle}">
+                <Setter Property="Padding" Value="1,2"/>
+                <Setter Property="HorizontalContentAlignment" Value="Center"/>
+                <Setter Property="FontSize" Value="{wpf:FontSize 11}"/>
+            </Style>
+
+            <!-- A button with an icon and a text in the accent color, without a frame -->
+            <Style x:Key="ActionStyle" TargetType="Button">
+                <Setter Property="Foreground" Value="{Binding Path=(wpf:ThemeScope.Theme).AccentBrush, RelativeSource={RelativeSource Self}}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FocusVisualStyle" Value="{StaticResource GreenshotFocusVisual}"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Back" Background="Transparent" CornerRadius="4" Padding="5,3">
+                                <ContentPresenter/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Back" Property="Background" Value="{Binding Path=(wpf:ThemeScope.Theme).ButtonHoverBrush, RelativeSource={RelativeSource Self}}"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Border x:Name="Card" Margin="10" CornerRadius="9" BorderThickness="1" Padding="13,11,13,11"
+            Background="{Binding Path=(wpf:ThemeScope.Theme).CardBackground, RelativeSource={RelativeSource Self}}"
+            BorderBrush="{Binding Path=(wpf:ThemeScope.Theme).BorderBrush, RelativeSource={RelativeSource Self}}"
+            TextElement.Foreground="{Binding Path=(wpf:ThemeScope.Theme).ForegroundBrush, RelativeSource={RelativeSource Self}}">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="12" ShadowDepth="3" Direction="270" Opacity="0.3"/>
+        </Border.Effect>
+        <StackPanel Width="230">
+            <StackPanel x:Name="FullPart">
+                <DockPanel Margin="0,0,-5,8">
+                    <Button x:Name="PinButton" DockPanel.Dock="Right" Style="{StaticResource ActionStyle}" Click="PinButtonClick"
+                            AutomationProperties.Name="{wpf:Text Editor.PinThisColor}">
+                        <StackPanel Orientation="Horizontal">
+                            <wpf:SymbolIcon Symbol="Pin" Width="14" Height="14" Margin="0,0,4,0"/>
+                            <TextBlock Text="{wpf:Text Editor.PinThisColor}"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock x:Name="TitleText" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </DockPanel>
+
+                <!-- Saturation from left to right, brightness from bottom to top. The number fields do the same with the keyboard. -->
+                <Border x:Name="Shade" Height="128" CornerRadius="6" Cursor="Cross" ClipToBounds="False"
+                        MouseLeftButtonDown="ShadeMouseDown" MouseMove="ShadeMouseMove" MouseLeftButtonUp="DragMouseUp">
+                    <Border CornerRadius="6">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#FFFFFFFF" Offset="0"/>
+                                <GradientStop Color="#00FFFFFF" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                        <Border CornerRadius="6">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#00000000" Offset="0"/>
+                                    <GradientStop Color="#FF000000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Canvas>
+                                <Ellipse x:Name="ShadeThumb" Width="14" Height="14" Margin="-7" Stroke="White" StrokeThickness="2" IsHitTestVisible="False"/>
+                            </Canvas>
+                        </Border>
+                    </Border>
+                </Border>
+
+                <DockPanel Margin="0,10,0,0">
+                    <Border x:Name="PipetteButton" DockPanel.Dock="Left" Width="30" Height="30" Margin="0,0,9,0" CornerRadius="6" BorderThickness="1" Cursor="Hand"
+                            Background="{Binding Path=(wpf:ThemeScope.Theme).ButtonBackgroundBrush, RelativeSource={RelativeSource Self}}"
+                            BorderBrush="{Binding Path=(wpf:ThemeScope.Theme).BorderBrush, RelativeSource={RelativeSource Self}}"
+                            ToolTip="{wpf:Text Core.ColorpickerPipette}" AutomationProperties.Name="{wpf:Text Core.ColorpickerPipette}"
+                            PreviewMouseLeftButtonDown="PipetteMouseDown">
+                        <wpf:SymbolIcon Symbol="Colorize" Width="16" Height="16"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <Border x:Name="Hue" Height="11" CornerRadius="5.5" Cursor="Hand"
+                                MouseLeftButtonDown="HueMouseDown" MouseMove="HueMouseMove" MouseLeftButtonUp="DragMouseUp">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="#FF0000" Offset="0"/>
+                                    <GradientStop Color="#FFFF00" Offset="0.1667"/>
+                                    <GradientStop Color="#00FF00" Offset="0.3333"/>
+                                    <GradientStop Color="#00FFFF" Offset="0.5"/>
+                                    <GradientStop Color="#0000FF" Offset="0.6667"/>
+                                    <GradientStop Color="#FF00FF" Offset="0.8333"/>
+                                    <GradientStop Color="#FF0000" Offset="1"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <Canvas>
+                                <Ellipse x:Name="HueThumb" Canvas.Top="-1.5" Width="14" Height="14" Margin="-7,0" Stroke="White" StrokeThickness="2" IsHitTestVisible="False"/>
+                            </Canvas>
+                        </Border>
+                        <Border x:Name="Opacities" Height="11" Margin="0,8,0,0" CornerRadius="5.5" Cursor="Hand" Background="{StaticResource CheckerboardBrush}"
+                                MouseLeftButtonDown="OpacityMouseDown" MouseMove="OpacityMouseMove" MouseLeftButtonUp="DragMouseUp">
+                            <Border x:Name="OpacityFill" CornerRadius="5.5">
+                                <Canvas>
+                                    <Ellipse x:Name="OpacityThumb" Canvas.Top="-1.5" Width="14" Height="14" Margin="-7,0" Stroke="White" StrokeThickness="2" IsHitTestVisible="False"/>
+                                </Canvas>
+                            </Border>
+                        </Border>
+                    </StackPanel>
+                </DockPanel>
+
+                <Grid Margin="0,10,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="62"/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition/>
+                        <ColumnDefinition Width="40"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+                    <TextBox x:Name="HtmlBox" Style="{StaticResource FieldStyle}" TextChanged="HtmlTextChanged" AutomationProperties.Name="{wpf:Text Core.ColorpickerHtmlcolor}"/>
+                    <TextBox x:Name="RedBox" Grid.Column="1" Margin="4,0,0,0" MaxLength="3" Style="{StaticResource FieldStyle}" TextChanged="NumberTextChanged" AutomationProperties.Name="{wpf:Text Core.ColorpickerRed}"/>
+                    <TextBox x:Name="GreenBox" Grid.Column="2" Margin="4,0,0,0" MaxLength="3" Style="{StaticResource FieldStyle}" TextChanged="NumberTextChanged" AutomationProperties.Name="{wpf:Text Core.ColorpickerGreen}"/>
+                    <TextBox x:Name="BlueBox" Grid.Column="3" Margin="4,0,0,0" MaxLength="3" Style="{StaticResource FieldStyle}" TextChanged="NumberTextChanged" AutomationProperties.Name="{wpf:Text Core.ColorpickerBlue}"/>
+                    <TextBox x:Name="OpacityBox" Grid.Column="4" Margin="4,0,0,0" MaxLength="3" Style="{StaticResource FieldStyle}" TextChanged="NumberTextChanged" AutomationProperties.Name="{wpf:Text Editor.ColorOpacity}"/>
+                    <TextBlock x:Name="HtmlLabel" Grid.Row="1" HorizontalAlignment="Center" Style="{StaticResource CaptionStyle}"/>
+                    <TextBlock x:Name="RedLabel" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Center" Style="{StaticResource CaptionStyle}"/>
+                    <TextBlock x:Name="GreenLabel" Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" Style="{StaticResource CaptionStyle}"/>
+                    <TextBlock x:Name="BlueLabel" Grid.Row="1" Grid.Column="3" HorizontalAlignment="Center" Style="{StaticResource CaptionStyle}"/>
+                    <TextBlock x:Name="OpacityLabel" Grid.Row="1" Grid.Column="4" HorizontalAlignment="Center" Style="{StaticResource CaptionStyle}"/>
+                </Grid>
+                <Border Height="1" Margin="0,10" Background="{Binding Path=(wpf:ThemeScope.Theme).DividerBrush, RelativeSource={RelativeSource Self}}"/>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,7">
+                <wpf:SymbolIcon Symbol="PinFilled" Width="12" Height="12" Margin="0,0,4,0" Foreground="{Binding Path=(wpf:ThemeScope.Theme).MutedBrush, RelativeSource={RelativeSource Self}}"/>
+                <TextBlock x:Name="PinnedLabel" Style="{StaticResource CaptionStyle}" Text="{wpf:Text Editor.PinnedColors}"/>
+            </StackPanel>
+            <TextBlock x:Name="PinnedHint" Style="{StaticResource CaptionStyle}" TextWrapping="Wrap" Margin="0,0,0,8" Text="{wpf:Text Editor.PinnedColorsHint}"/>
+            <WrapPanel x:Name="PinnedPanel" Margin="0,0,-13,0" KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Contained"/>
+            <TextBlock x:Name="StandardLabel" Style="{StaticResource CaptionStyle}" Margin="0,3,0,7" Text="{wpf:Text Editor.StandardColors}"/>
+            <WrapPanel x:Name="StandardPanel" Margin="0,0,-13,0" KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Contained"/>
+            <TextBlock x:Name="RecentLabel" Style="{StaticResource CaptionStyle}" Margin="0,3,0,7" Text="{wpf:Text Editor.RecentColors}"/>
+            <TextBlock x:Name="RecentHint" Style="{StaticResource CaptionStyle}" Margin="0,0,0,8" Text="{wpf:Text Editor.RecentColorsHint}"/>
+            <WrapPanel x:Name="RecentPanel" Margin="0,0,-13,0" KeyboardNavigation.TabNavigation="Once" KeyboardNavigation.DirectionalNavigation="Contained"/>
+
+            <StackPanel x:Name="QuickPart">
+                <Border Height="1" Margin="-13,3,-13,7" Background="{Binding Path=(wpf:ThemeScope.Theme).DividerBrush, RelativeSource={RelativeSource Self}}"/>
+                <DockPanel Margin="0,0,-5,-4">
+                    <Button DockPanel.Dock="Right" Style="{StaticResource ActionStyle}" Click="MoreColorsClick" AutomationProperties.Name="{wpf:Text Editor.MoreColors}">
+                        <StackPanel Orientation="Horizontal">
+                            <wpf:SymbolIcon Symbol="Palette" Width="14" Height="14" Margin="0,0,4,0"/>
+                            <TextBlock Text="{wpf:Text Editor.MoreColors}"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock x:Name="NameText" VerticalAlignment="Center"/>
+                </DockPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</Window>

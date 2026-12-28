@@ -515,7 +515,7 @@ namespace Greenshot.Settings.ViewModels
             {
                 try
                 {
-                    if (destItem.Destination != null)
+                    if (destItem.Destination != null && destItem.IconSymbol == null)
                     {
                         destItem.IconSource = await DestinationIcons.GetImageSourceAsync(destItem.Destination.Descriptor?.IconKey).ConfigureAwait(true);
                     }

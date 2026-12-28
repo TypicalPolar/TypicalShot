@@ -53,7 +53,7 @@ internal class DropboxDestination : DestinationBase, IRequiresRecipeAuthorizatio
         yield return new RecipeGatedAction(RecipeGateType.NetworkAccess, "Dropbox (dropbox.com)");
     }
 
-    public override DestinationDescriptor Descriptor => new DestinationDescriptor(Texts.Get<IDropboxLanguage>().UploadMenuItem, iconKey: Icons.KeyFor("Dropbox"));
+    public override DestinationDescriptor Descriptor => new DestinationDescriptor(Texts.Get<IDropboxLanguage>().UploadMenuItem, iconKey: DestinationIcons.Symbol("Dropbox"));
 
     public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
     {

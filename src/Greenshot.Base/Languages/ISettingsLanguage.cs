@@ -262,6 +262,11 @@ namespace Greenshot.Base.Languages
         string DestinationFileas { get; }
 
         /// <summary>
+        /// Copy text to clipboard (OCR)
+        /// </summary>
+        string DestinationOcr { get; }
+
+        /// <summary>
         /// Ask for destination every time
         /// </summary>
         string DestinationPicker { get; }
@@ -342,9 +347,24 @@ namespace Greenshot.Base.Languages
         string DestinationOffered { get; }
 
         /// <summary>
-        /// A destination which is switched off isn't in the menus, the destination window or recipes.
+        /// A destination which is switched off isn't in the menus, the destination window or recipes. The menus and the editor use this order.
         /// </summary>
         string DestinationOfferedHint { get; }
+
+        /// <summary>
+        /// Move up
+        /// </summary>
+        string DestinationMoveUp { get; }
+
+        /// <summary>
+        /// Move down
+        /// </summary>
+        string DestinationMoveDown { get; }
+
+        /// <summary>
+        /// Drag to change the order
+        /// </summary>
+        string DestinationMoveHint { get; }
 
         /// <summary>
         /// Not loaded (shown on a destination of a plugin which isn't loaded)
@@ -402,6 +422,11 @@ namespace Greenshot.Base.Languages
         string PluginNameExternalcommand { get; }
 
         /// <summary>
+        /// Printing
+        /// </summary>
+        string PluginNamePrint { get; }
+
+        /// <summary>
         /// Recipe editor
         /// </summary>
         string PluginNameRecipeeditor { get; }
@@ -455,6 +480,11 @@ namespace Greenshot.Base.Languages
         /// Save captures as a PDF file.
         /// </summary>
         string PluginDescriptionPdf { get; }
+
+        /// <summary>
+        /// Print captures. Switched off, TypicalShot never talks to printers or the print spooler.
+        /// </summary>
+        string PluginDescriptionPrint { get; }
 
         /// <summary>
         /// Read the text in a capture.
@@ -695,6 +725,11 @@ namespace Greenshot.Base.Languages
         /// Open new captures as a tab in the editor window used last
         /// </summary>
         string OpenCaptureAsTab { get; }
+
+        /// <summary>
+        /// Show the name of the capture in the top row
+        /// </summary>
+        string EditorTitle { get; }
 
         /// <summary>
         /// Show the captures of an editor window as tabs

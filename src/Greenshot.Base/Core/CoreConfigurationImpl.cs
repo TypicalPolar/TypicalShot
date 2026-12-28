@@ -396,6 +396,7 @@ namespace Greenshot.Base.Core
             BlockedPluginNames ??= new List<string>();
             AllowedDestinations ??= new List<string>();
             BlockedDestinations ??= new List<string>();
+            DestinationOrder ??= new List<string>();
             PluginApprovedHashes ??= new List<string>();
             PluginRejectedHashes ??= new List<string>();
             PluginVerifiedHashes ??= new List<string>();

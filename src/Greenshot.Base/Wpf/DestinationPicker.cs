@@ -189,7 +189,24 @@ namespace Greenshot.Base.Wpf
                 {
                     ThemedMenu.MakeHeaderClickable(item);
                 }
-                AddDynamicDestinationsAsync(item, target, captureDetails, onClick).FireAndLog($"Dynamic destinations of {destination.Designation}", Log);
+                void LoadDynamics() => AddDynamicDestinationsAsync(item, target, captureDetails, onClick).FireAndLog($"Dynamic destinations of {destination.Designation}", Log);
+                if (descriptor.LoadDynamicsWhenOpened)
+                {
+                    void OnOpened(object sender, RoutedEventArgs args)
+                    {
+                        if (ReferenceEquals(args.OriginalSource, item))
+                        {
+                            item.SubmenuOpened -= OnOpened;
+                            LoadDynamics();
+                        }
+                    }
+
+                    item.SubmenuOpened += OnOpened;
+                }
+                else
+                {
+                    LoadDynamics();
+                }
             }
 
             return item;

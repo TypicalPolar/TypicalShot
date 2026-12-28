@@ -27,7 +27,7 @@ using Greenshot.Base.Core;
 using Greenshot.Base.Wpf;
 using log4net;
 
-namespace Greenshot.Views
+namespace Greenshot.Plugin.Print
 {
     public partial class PrintOptionsWindow : Window
     {

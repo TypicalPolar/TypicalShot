@@ -19,6 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+using System.Linq;
 using System.Threading.Tasks;
 using Dapplo.Windows.Shell32.Enums;
 using Greenshot.Base.Core;
@@ -31,6 +32,46 @@ namespace Greenshot.Tests.Core
     /// </summary>
     public class DestinationIconsImageSourceTests
     {
+        [Theory]
+        [InlineData("symbol:Save", "Save")]
+        [InlineData("resource:Printer.Image", "PrintFilled")]
+        [InlineData("resource:Other.Image", null)]
+        [InlineData("exe:0:C:\\cmd.exe", null)]
+        [InlineData(null, null)]
+        public void SymbolOf_IsTheIconOfTypicalShot(string key, string symbol) => Assert.Equal(symbol, DestinationIcons.SymbolOf(key));
+
+        [Fact]
+        public async Task Symbol_IsAPictureWhereItCantFollowTheTheme()
+        {
+            TestEnvironment.EnsureInitialized();
+            using var picture = await DestinationIcons.GetIconAsync(DestinationIcons.Symbol("TextScan2"), 32);
+            Assert.Equal(32, picture.Width);
+            Assert.Null(await DestinationIcons.GetIconAsync(DestinationIcons.Symbol("NoSuchIcon"), 32));
+        }
+
+        /// <summary>
+        /// A wrong name would leave the place empty, without an error
+        /// </summary>
+        [Fact]
+        public void Destinations_UseIconsWhichExist()
+        {
+            TestEnvironment.EnsureInitialized();
+            var source = new System.IO.DirectoryInfo(System.AppDomain.CurrentDomain.BaseDirectory);
+            while (source != null && !System.IO.File.Exists(System.IO.Path.Combine(source.FullName, "Greenshot.sln")))
+            {
+                source = source.Parent;
+            }
+
+            Assert.NotNull(source);
+            var names = source.EnumerateFiles("*.cs", System.IO.SearchOption.AllDirectories)
+                .Where(file => file.Name.EndsWith("Destination.cs"))
+                .SelectMany(file => System.Text.RegularExpressions.Regex.Matches(System.IO.File.ReadAllText(file.FullName), "DestinationIcons\\.Symbol\\(([^)]*)\\)").Cast<System.Text.RegularExpressions.Match>())
+                .SelectMany(match => System.Text.RegularExpressions.Regex.Matches(match.Groups[1].Value, "\"(\\w+)\"").Cast<System.Text.RegularExpressions.Match>())
+                .Select(match => match.Groups[1].Value).ToList();
+            Assert.True(names.Count >= 20);
+            Assert.All(names, name => Assert.Contains(name, Greenshot.Base.Wpf.UiIcons.Names));
+        }
+
         public DestinationIconsImageSourceTests()
         {
             TestEnvironment.EnsureInitialized();

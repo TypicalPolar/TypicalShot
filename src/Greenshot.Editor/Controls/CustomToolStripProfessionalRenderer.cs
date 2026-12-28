@@ -146,7 +146,7 @@ namespace Greenshot.Editor.Controls
         }
 
         /// <summary>
-        /// By overriding the OnRenderToolStripBorder we can make the ToolStrip without border, opened menus keep theirs
+        /// The strips have no frame, only a line where they meet the canvas. Opened menus keep theirs.
         /// </summary>
         /// <param name="e"></param>
         protected override void OnRenderToolStripBorder(ToolStripRenderEventArgs e)
@@ -154,6 +154,22 @@ namespace Greenshot.Editor.Controls
             if (e.ToolStrip is ToolStripDropDown)
             {
                 base.OnRenderToolStripBorder(e);
+                return;
+            }
+
+            var strip = e.ToolStrip;
+            using var pen = new Pen(EditorTheme.Current.Border);
+            if (strip is StatusStrip)
+            {
+                e.Graphics.DrawLine(pen, 0, 0, strip.Width, 0);
+            }
+            else if (strip.Dock == DockStyle.Left)
+            {
+                e.Graphics.DrawLine(pen, strip.Width - 1, 0, strip.Width - 1, strip.Height);
+            }
+            else if (strip.Parent is ToolStripPanel)
+            {
+                e.Graphics.DrawLine(pen, 0, strip.Height - 1, strip.Width, strip.Height - 1);
             }
         }
 
@@ -167,6 +183,10 @@ namespace Greenshot.Editor.Controls
                 {
                     e.TextColor = theme.Muted;
                 }
+                else if (e.Item is ToolStripAccentButton)
+                {
+                    e.TextColor = theme.HighlightText;
+                }
                 else if (e.TextColor == SystemColors.ControlText || e.TextColor == SystemColors.MenuText || e.TextColor == SystemColors.WindowText)
                 {
                     e.TextColor = theme.Foreground;
@@ -179,12 +199,38 @@ namespace Greenshot.Editor.Controls
         protected override void OnRenderArrow(ToolStripArrowRenderEventArgs e)
         {
             var theme = EditorTheme.Current;
-            if (!theme.IsHighContrast)
+            if (theme.IsHighContrast)
             {
-                e.ArrowColor = e.Item?.Enabled == false ? theme.Muted : theme.Foreground;
+                base.OnRenderArrow(e);
+                return;
             }
 
-            base.OnRenderArrow(e);
+            float unit = (float)(e.Item?.Owner?.DeviceDpi ?? IconSizing.DefaultDpi) / IconSizing.DefaultDpi;
+            var bounds = e.ArrowRectangle;
+            DrawChevron(e.Graphics, new PointF(bounds.Left + bounds.Width / 2f, bounds.Top + bounds.Height / 2f), 3 * unit,
+                e.Item?.Enabled == false ? theme.Muted : theme.Foreground, e.Direction);
+        }
+
+        /// <summary>
+        /// The arrow of a drop down or a sub menu: two thin lines
+        /// </summary>
+        /// <param name="graphics">Graphics</param>
+        /// <param name="center">PointF</param>
+        /// <param name="size">Half of its width</param>
+        /// <param name="color">Color</param>
+        /// <param name="direction">ArrowDirection</param>
+        internal static void DrawChevron(Graphics graphics, PointF center, float size, Color color, ArrowDirection direction)
+        {
+            float tip = direction is ArrowDirection.Up or ArrowDirection.Left ? -size / 2 : size / 2;
+            var points = direction is ArrowDirection.Up or ArrowDirection.Down
+                ? new[] { new PointF(center.X - size, center.Y - tip), new PointF(center.X, center.Y + tip), new PointF(center.X + size, center.Y - tip) }
+                : new[] { new PointF(center.X - tip, center.Y - size), new PointF(center.X + tip, center.Y), new PointF(center.X - tip, center.Y + size) };
+            var state = graphics.Save();
+            graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            graphics.PixelOffsetMode = PixelOffsetMode.Half;
+            using var pen = new Pen(color, size * 0.43f) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
+            graphics.DrawLines(pen, points);
+            graphics.Restore(state);
         }
 
         /// <summary>
@@ -213,6 +259,37 @@ namespace Greenshot.Editor.Controls
         }
 
         /// <summary>
+        /// A checked menu item: its icon on a green square, a check mark when it has no icon
+        /// </summary>
+        protected override void OnRenderItemCheck(ToolStripItemImageRenderEventArgs e)
+        {
+            var theme = EditorTheme.Current;
+            if (theme.IsHighContrast)
+            {
+                base.OnRenderItemCheck(e);
+                return;
+            }
+
+            var bounds = e.ImageRectangle;
+            using (var brush = new SolidBrush(theme.Checked))
+            {
+                e.Graphics.FillRectangle(brush, Rectangle.Inflate(bounds, 2, 2));
+            }
+
+            if (e.Item.Image != null)
+            {
+                return;
+            }
+
+            var state = e.Graphics.Save();
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            float unit = bounds.Height / 16f, x = bounds.Left + bounds.Width / 2f, y = bounds.Top + bounds.Height / 2f;
+            using var pen = new Pen(theme.CheckedIconBottom, 1.7f * unit) { StartCap = LineCap.Round, EndCap = LineCap.Round, LineJoin = LineJoin.Round };
+            e.Graphics.DrawLines(pen, new[] { new PointF(x - 4 * unit, y), new PointF(x - 1.2f * unit, y + 3 * unit), new PointF(x + 4.2f * unit, y - 3 * unit) });
+            e.Graphics.Restore(state);
+        }
+
+        /// <summary>
         /// The button for the items which don't fit: a small arrow in the color of the texts, the one of Windows is always black
         /// </summary>
         protected override void OnRenderOverflowButtonBackground(ToolStripItemRenderEventArgs e)
@@ -227,23 +304,15 @@ namespace Greenshot.Editor.Controls
             FillButton(e, false);
             float unit = (float)(e.Item.Owner?.DeviceDpi ?? IconSizing.DefaultDpi) / IconSizing.DefaultDpi;
             bool isHorizontal = e.ToolStrip.Orientation == Orientation.Horizontal;
-            float x = isHorizontal ? e.Item.Width / 2f : e.Item.Width - 7 * unit;
-            float y = isHorizontal ? e.Item.Height - 7 * unit : e.Item.Height / 2f;
-            var points = isHorizontal
-                ? new[] { new PointF(x - 3 * unit, y - 1.5f * unit), new PointF(x + 3 * unit, y - 1.5f * unit), new PointF(x, y + 2 * unit) }
-                : new[] { new PointF(x - 1.5f * unit, y - 3 * unit), new PointF(x - 1.5f * unit, y + 3 * unit), new PointF(x + 2 * unit, y) };
-            var state = e.Graphics.Save();
-            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-            using var brush = new SolidBrush(theme.Foreground);
-            e.Graphics.FillPolygon(brush, points);
-            e.Graphics.Restore(state);
+            DrawChevron(e.Graphics, new PointF(e.Item.Width / 2f, e.Item.Height / 2f), 3 * unit, theme.Foreground, isHorizontal ? ArrowDirection.Down : ArrowDirection.Right);
         }
 
         private static void FillButton(ToolStripItemRenderEventArgs e, bool isChecked)
         {
             var theme = EditorTheme.Current;
             bool isEnabled = e.Item.Enabled;
-            Color? color = isEnabled && e.Item.Pressed ? theme.Pressed
+            Color? color = e.Item is ToolStripAccentButton ? (!isEnabled ? theme.Hover : e.Item.Pressed || e.Item.Selected ? theme.HighlightHover : theme.Highlight)
+                : isEnabled && e.Item.Pressed ? theme.Pressed
                 : isChecked ? theme.Checked
                 : isEnabled && e.Item.Selected ? theme.Hover
                 : null;
@@ -299,9 +368,16 @@ namespace Greenshot.Editor.Controls
         /// </summary>
         protected override void OnRenderItemImage(ToolStripItemImageRenderEventArgs e)
         {
-            if (e.Item.Enabled || e.Image == null || EditorTheme.Current.IsHighContrast)
+            if (e.Image == null || EditorTheme.Current.IsHighContrast)
             {
                 base.OnRenderItemImage(e);
+                return;
+            }
+
+            if (e.Item.Enabled)
+            {
+                // The base draws the frame of Windows around a checked menu item, OnRenderItemCheck has filled it already
+                e.Graphics.DrawImage(e.Image, e.ImageRectangle);
                 return;
             }
 
@@ -309,5 +385,12 @@ namespace Greenshot.Editor.Controls
             attributes.SetColorMatrix(new ColorMatrix { Matrix33 = 0.35f });
             e.Graphics.DrawImage(e.Image, e.ImageRectangle, 0, 0, e.Image.Width, e.Image.Height, GraphicsUnit.Pixel, attributes);
         }
+    }
+
+    /// <summary>
+    /// The main button of a tool strip, filled with the accent color
+    /// </summary>
+    internal sealed class ToolStripAccentButton : ToolStripButton
+    {
     }
 }

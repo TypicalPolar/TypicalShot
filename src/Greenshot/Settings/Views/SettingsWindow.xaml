@@ -577,7 +577,7 @@
                                                           AutomationProperties.Name="{Binding Description, TargetNullValue=''}"
                                                           ToolTip="{Binding Description}">
                                                     <StackPanel Orientation="Horizontal">
-                                                        <Image Source="{Binding IconSource}" Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                        <wpf:SymbolIcon Symbol="{Binding IconSymbol}" Source="{Binding IconSource}" Width="16" Height="16" Margin="0,0,6,0" VerticalAlignment="Center"/>
                                                         <TextBlock Text="{Binding Description}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="200"/>
                                                     </StackPanel>
                                                 </CheckBox>
@@ -606,48 +606,89 @@
                             <wpf:RowsPanel>
                                 <TextBlock Text="{wpf:Text Settings.DestinationOfferedHint}" Margin="0,10" Style="{StaticResource MutedTextStyle}"/>
                                 <!-- One switch per destination: on it is offered; a lock when the administrator decides, "Not loaded" for a plugin which isn't loaded -->
-                                <ItemsControl ItemsSource="{Binding Destinations}" ItemsPanel="{StaticResource RowsItemsPanel}" Focusable="False"
+                                <ItemsControl x:Name="DestinationOrderList" ItemsSource="{Binding Destinations}" ItemsPanel="{StaticResource RowsItemsPanel}" Focusable="False" Background="Transparent"
+                                              MouseMove="DestinationOrderList_MouseMove" MouseLeftButtonUp="DestinationOrderList_MouseLeftButtonUp" LostMouseCapture="DestinationOrderList_LostMouseCapture"
                                               AutomationProperties.Name="{wpf:Text Settings.DestinationOffered}">
                                     <ItemsControl.ItemTemplate>
                                         <DataTemplate>
-                                            <CheckBox MinHeight="36" IsChecked="{Binding IsAllowed, Mode=TwoWay}" IsEnabled="{Binding CanChangeAllowed}"
-                                                      ToolTip="{Binding Description}" ToolTipService.ShowOnDisabled="True"
-                                                      AutomationProperties.Name="{Binding Description, TargetNullValue=''}"
-                                                      AutomationProperties.HelpText="{wpf:Text Settings.DestinationOffered}">
-                                                <DockPanel>
-                                                    <Image Source="{Binding IconSource}" Width="16" Height="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
-                                                    <!-- The administrator decides, see greenshot-fixed.ini -->
-                                                    <TextBlock DockPanel.Dock="Right" Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center" Margin="6,0,0,0"
-                                                               ToolTip="{wpf:Text Settings.SetByAdministrator}"
-                                                               AutomationProperties.Name="{wpf:Text Settings.SetByAdministrator}"
-                                                               Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
-                                                        <TextBlock.Style>
-                                                            <Style TargetType="TextBlock">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding CanChangeAllowed}" Value="False">
-                                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </TextBlock.Style>
-                                                    </TextBlock>
-                                                    <TextBlock DockPanel.Dock="Right" Text="{wpf:Text Settings.DestinationNotLoaded}" VerticalAlignment="Center"
-                                                               Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
-                                                        <TextBlock.Style>
-                                                            <Style TargetType="TextBlock">
-                                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                                                <Style.Triggers>
-                                                                    <DataTrigger Binding="{Binding Destination}" Value="{x:Null}">
-                                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                                    </DataTrigger>
-                                                                </Style.Triggers>
-                                                            </Style>
-                                                        </TextBlock.Style>
-                                                    </TextBlock>
-                                                    <TextBlock Text="{Binding Description}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
-                                                </DockPanel>
-                                            </CheckBox>
+                                            <Grid x:Name="Row" Background="Transparent">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto"/>
+                                                    <ColumnDefinition/>
+                                                </Grid.ColumnDefinitions>
+                                                <!-- Drag it to change the order, with the keyboard the buttons do that -->
+                                                <Border x:Name="Grip" Background="Transparent" Padding="2,8,10,8" Cursor="SizeNS" Opacity="0.55" VerticalAlignment="Center"
+                                                        ToolTip="{wpf:Text Settings.DestinationMoveHint}" MouseLeftButtonDown="DestinationGrip_MouseLeftButtonDown"
+                                                        IsEnabled="{Binding IsEnabled, ElementName=MoveButtons}">
+                                                    <Path Data="M0,0h2v2h-2z M5,0h2v2h-2z M0,5h2v2h-2z M5,5h2v2h-2z M0,10h2v2h-2z M5,10h2v2h-2z"
+                                                          Fill="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+                                                </Border>
+                                                <CheckBox Grid.Column="1" MinHeight="36" IsChecked="{Binding IsAllowed, Mode=TwoWay}" IsEnabled="{Binding CanChangeAllowed}"
+                                                          ToolTip="{Binding Description}" ToolTipService.ShowOnDisabled="True"
+                                                          AutomationProperties.Name="{Binding Description, TargetNullValue=''}"
+                                                          AutomationProperties.HelpText="{wpf:Text Settings.DestinationOffered}">
+                                                    <DockPanel Margin="0,0,52,0">
+                                                        <wpf:SymbolIcon Symbol="{Binding IconSymbol}" Source="{Binding IconSource}" Width="16" Height="16" Margin="0,0,10,0" VerticalAlignment="Center"/>
+                                                        <!-- The administrator decides, see greenshot-fixed.ini -->
+                                                        <TextBlock DockPanel.Dock="Right" Text="&#xE72E;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" VerticalAlignment="Center" Margin="6,0,0,0"
+                                                                   ToolTip="{wpf:Text Settings.SetByAdministrator}"
+                                                                   AutomationProperties.Name="{wpf:Text Settings.SetByAdministrator}"
+                                                                   Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding CanChangeAllowed}" Value="False">
+                                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                        <TextBlock DockPanel.Dock="Right" Text="{wpf:Text Settings.DestinationNotLoaded}" VerticalAlignment="Center"
+                                                                   Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
+                                                            <TextBlock.Style>
+                                                                <Style TargetType="TextBlock">
+                                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                                    <Style.Triggers>
+                                                                        <DataTrigger Binding="{Binding Destination}" Value="{x:Null}">
+                                                                            <Setter Property="Visibility" Value="Visible"/>
+                                                                        </DataTrigger>
+                                                                    </Style.Triggers>
+                                                                </Style>
+                                                            </TextBlock.Style>
+                                                        </TextBlock>
+                                                        <TextBlock Text="{Binding Description}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                    </DockPanel>
+                                                </CheckBox>
+                                                <StackPanel x:Name="MoveButtons" Grid.Column="1" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,44,0" Opacity="0"
+                                                            IsEnabled="{Binding DataContext.CoreConfiguration, RelativeSource={RelativeSource AncestorType=ItemsControl}, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=DestinationOrder}">
+                                                    <Button x:Name="MoveUp" Style="{StaticResource SecondaryTextButtonStyle}" Padding="4" Click="MoveDestinationUp_Click"
+                                                            ToolTip="{wpf:Text Settings.DestinationMoveUp}" AutomationProperties.Name="{wpf:Text Settings.DestinationMoveUp}"
+                                                            AutomationProperties.HelpText="{Binding Description, TargetNullValue=''}">
+                                                        <wpf:SymbolIcon Symbol="ArrowUp" Width="14" Height="14"/>
+                                                    </Button>
+                                                    <Button x:Name="MoveDown" Style="{StaticResource SecondaryTextButtonStyle}" Padding="4" Click="MoveDestinationDown_Click"
+                                                            ToolTip="{wpf:Text Settings.DestinationMoveDown}" AutomationProperties.Name="{wpf:Text Settings.DestinationMoveDown}"
+                                                            AutomationProperties.HelpText="{Binding Description, TargetNullValue=''}">
+                                                        <wpf:SymbolIcon Symbol="ArrowDown" Width="14" Height="14"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </Grid>
+                                            <DataTemplate.Triggers>
+                                                <Trigger SourceName="Row" Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="MoveButtons" Property="Opacity" Value="1"/>
+                                                    <Setter TargetName="Grip" Property="Opacity" Value="1"/>
+                                                </Trigger>
+                                                <Trigger SourceName="MoveButtons" Property="IsKeyboardFocusWithin" Value="True">
+                                                    <Setter TargetName="MoveButtons" Property="Opacity" Value="1"/>
+                                                </Trigger>
+                                                <!-- The administrator decides -->
+                                                <Trigger SourceName="MoveButtons" Property="IsEnabled" Value="False">
+                                                    <Setter TargetName="MoveButtons" Property="Visibility" Value="Collapsed"/>
+                                                    <Setter TargetName="Grip" Property="Visibility" Value="Collapsed"/>
+                                                </Trigger>
+                                            </DataTemplate.Triggers>
                                         </DataTemplate>
                                     </ItemsControl.ItemTemplate>
                                 </ItemsControl>
@@ -680,6 +721,9 @@
                                 <CheckBox Content="{wpf:Text Editor.MatchCaptureSize}"
                                           IsChecked="{Binding EditorConfiguration.MatchSizeToCapture, Mode=TwoWay}"
                                           IsEnabled="{Binding EditorConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=MatchSizeToCapture}"/>
+                                <CheckBox Content="{wpf:Text Settings.EditorTitle}"
+                                          IsChecked="{Binding EditorConfiguration.ShowCaptureTitle, Mode=TwoWay}"
+                                          IsEnabled="{Binding EditorConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=ShowCaptureTitle}"/>
                                 <CheckBox Content="{wpf:Text Settings.EditorTabs}"
                                           IsChecked="{Binding EditorConfiguration.EditorTabs, Mode=TwoWay}"
                                           IsEnabled="{Binding EditorConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=EditorTabs}"/>
@@ -729,7 +773,7 @@
             </TabItem>
 
             <!-- Printer -->
-            <TabItem Header="{wpf:Text Settings.Printer}" wpf:PageList.Symbol="Print">
+            <TabItem x:Name="PrinterTabItem" Header="{wpf:Text Settings.Printer}" wpf:PageList.Symbol="Print">
                 <ScrollViewer Style="{DynamicResource ThemedScrollViewer}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Style="{StaticResource SettingsPageStyle}">
                         <GroupBox Header="{wpf:Text Settings.Printoptions}">

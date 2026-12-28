@@ -35,7 +35,7 @@ namespace Greenshot.Base.Core
 {
     /// <summary>
     /// Icon keys of destination descriptors and their resolution through the registered <see cref="IIconProvider"/>s.
-    /// Built in keys: "resource:Name" (Greenshot resources), "exe:index:path" (icon of an executable), "stock:Id" (an icon of Windows, e.g.
+    /// Built in keys: "symbol:Name" (an icon of <see cref="UiIcons"/>, a filled one where there is one, drawn in the color of the window), "resource:Name" (Greenshot resources), "exe:index:path" (icon of an executable), "stock:Id" (an icon of Windows, e.g.
     /// the one for an error, see <see cref="StockIconId"/>), "greenshot" (the application icon).
     /// </summary>
     public static class DestinationIcons
@@ -50,6 +50,8 @@ namespace Greenshot.Base.Core
         /// </summary>
         public const string ResourcePrefix = "resource:";
 
+        private const string SymbolPrefix = "symbol:";
+
         private const string ExePrefix = "exe:";
 
         private const string StockPrefix = "stock:";
@@ -58,6 +60,43 @@ namespace Greenshot.Base.Core
         /// The size of the icons of Windows ("stock:"), large enough for the big image of a toast
         /// </summary>
         public const int StockIconSize = 96;
+
+        // Where an icon can't follow the theme, e.g. in a notification of Windows. It is readable on light and dark.
+        private static readonly Color SymbolColor = Color.FromArgb(0x14, 0xA0, 0x83);
+        private const int DefaultSymbolSize = 48;
+
+        // These pictures of Greenshot have an icon of TypicalShot
+        private static readonly System.Collections.Generic.Dictionary<string, string> SymbolsOfResources = new(StringComparer.Ordinal)
+        {
+            ["Clipboard.Image"] = "ClipboardFilled",
+            ["Save.Image"] = "SaveFilled",
+            ["Printer.Image"] = "PrintFilled",
+            ["Email.Image"] = "MailFilled",
+            ["Close.Image"] = "Close"
+        };
+
+        /// <summary>
+        /// The key of an icon of <see cref="UiIcons"/>. The editor, the menus and the settings draw it in the color of their text.
+        /// </summary>
+        public static string Symbol(string name) => name == null ? null : SymbolPrefix + name;
+
+        /// <summary>
+        /// The name in <see cref="UiIcons"/> for the key, null when it is a picture (e.g. of a program)
+        /// </summary>
+        public static string SymbolOf(string iconKey)
+        {
+            if (iconKey == null)
+            {
+                return null;
+            }
+
+            if (iconKey.StartsWith(SymbolPrefix, StringComparison.Ordinal))
+            {
+                return iconKey.Substring(SymbolPrefix.Length);
+            }
+
+            return iconKey.StartsWith(ResourcePrefix, StringComparison.Ordinal) && SymbolsOfResources.TryGetValue(iconKey.Substring(ResourcePrefix.Length), out string symbol) ? symbol : null;
+        }
 
         public static string Resource(string name) => name == null ? null : ResourcePrefix + name;
 
@@ -156,7 +195,7 @@ namespace Greenshot.Base.Core
                 return IsLargeIcon(pixelSize) ? "large" : "small";
             }
 
-            if (iconKey == Greenshot)
+            if (iconKey == Greenshot || iconKey.StartsWith(SymbolPrefix, StringComparison.Ordinal))
             {
                 return pixelSize.ToString(CultureInfo.InvariantCulture);
             }
@@ -222,7 +261,7 @@ namespace Greenshot.Base.Core
         {
             public bool CanProvide(string iconKey) =>
                 iconKey == Greenshot || iconKey.StartsWith(ResourcePrefix, StringComparison.Ordinal) || iconKey.StartsWith(ExePrefix, StringComparison.Ordinal)
-                || iconKey.StartsWith(StockPrefix, StringComparison.Ordinal);
+                || iconKey.StartsWith(StockPrefix, StringComparison.Ordinal) || iconKey.StartsWith(SymbolPrefix, StringComparison.Ordinal);
 
             public Task<Image> GetIconAsync(string iconKey, CancellationToken cancellationToken) => GetIconAsync(iconKey, 0, cancellationToken);
 
@@ -233,6 +272,10 @@ namespace Greenshot.Base.Core
                 {
                     using var icon = pixelSize > 0 ? GreenshotResources.GetGreenshotIcon(pixelSize) : GreenshotResources.GetGreenshotIcon();
                     image = icon?.ToBitmap();
+                }
+                else if (iconKey.StartsWith(SymbolPrefix, StringComparison.Ordinal))
+                {
+                    image = SymbolBitmap.Create(SymbolOf(iconKey), SymbolColor, SymbolColor, pixelSize > 0 ? pixelSize : DefaultSymbolSize);
                 }
                 else if (iconKey.StartsWith(StockPrefix, StringComparison.Ordinal))
                 {

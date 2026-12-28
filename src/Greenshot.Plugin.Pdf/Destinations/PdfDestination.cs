@@ -56,7 +56,7 @@ public sealed class PdfDestination : DestinationBase
     public override string Designation => "Pdf";
 
     public override DestinationDescriptor Descriptor => new DestinationDescriptor(
-        Texts.Get<IPdfLanguage>().Destination, 0, DestinationIcons.Resource("Save.Image"));
+        Texts.Get<IPdfLanguage>().Destination, 0, DestinationIcons.Symbol("FileTypePdf"));
 
     public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
     {

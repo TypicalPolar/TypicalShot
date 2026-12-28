@@ -157,8 +157,8 @@
                                                 </Grid.ColumnDefinitions>
 
                                                 <!-- Icon -->
-                                                <Image Grid.Column="0" Source="{Binding IconSource}" Width="18" Height="18"
-                                                       Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"
+                                                <wpf:SymbolIcon Grid.Column="0" Symbol="{Binding IconSymbol}" Source="{Binding IconSource}" Width="18" Height="18"
+                                                       Margin="0,0,8,0" Foreground="{Binding TextPrimaryBrush}"
                                                        VerticalAlignment="Center" Visibility="{Binding IconVisibility}"/>
 
                                                 <!-- Title -->
@@ -248,8 +248,8 @@
                                                 </Grid.ColumnDefinitions>
 
                                                 <!-- Icon -->
-                                                <Image Grid.Column="0" Source="{Binding IconSource}" Width="18" Height="18"
-                                                       Margin="0,0,8,0" RenderOptions.BitmapScalingMode="HighQuality"
+                                                <wpf:SymbolIcon Grid.Column="0" Symbol="{Binding IconSymbol}" Source="{Binding IconSource}" Width="18" Height="18"
+                                                       Margin="0,0,8,0" Foreground="{Binding TextPrimaryBrush}"
                                                        VerticalAlignment="Center" Visibility="{Binding IconVisibility}"/>
 
                                                 <!-- Title -->

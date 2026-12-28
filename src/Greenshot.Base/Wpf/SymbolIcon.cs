@@ -37,6 +37,11 @@ namespace Greenshot.Base.Wpf
         public static readonly DependencyProperty SymbolProperty = DependencyProperty.Register(nameof(Symbol), typeof(string), typeof(SymbolIcon),
             new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
 
+        public static readonly DependencyProperty SourceProperty = DependencyProperty.Register(nameof(Source), typeof(ImageSource), typeof(SymbolIcon),
+            new FrameworkPropertyMetadata(null, FrameworkPropertyMetadataOptions.AffectsRender));
+
+        public SymbolIcon() => RenderOptions.SetBitmapScalingMode(this, BitmapScalingMode.HighQuality);
+
         public static readonly DependencyProperty ForegroundProperty = TextElement.ForegroundProperty.AddOwner(typeof(SymbolIcon),
             new FrameworkPropertyMetadata(SystemColors.ControlTextBrush, FrameworkPropertyMetadataOptions.Inherits | FrameworkPropertyMetadataOptions.AffectsRender));
 
@@ -50,6 +55,15 @@ namespace Greenshot.Base.Wpf
         }
 
         /// <summary>
+        /// A picture, shown when there is no <see cref="Symbol"/>, e.g. the icon of a program
+        /// </summary>
+        public ImageSource Source
+        {
+            get => (ImageSource)GetValue(SourceProperty);
+            set => SetValue(SourceProperty, value);
+        }
+
+        /// <summary>
         /// The color, the text color around the icon when not set
         /// </summary>
         public Brush Foreground
@@ -58,12 +72,21 @@ namespace Greenshot.Base.Wpf
             set => SetValue(ForegroundProperty, value);
         }
 
-        protected override Size MeasureOverride(Size availableSize) => new(DefaultSize, DefaultSize);
+        // Not more than there is: a smaller icon would be cut off
+        protected override Size MeasureOverride(Size availableSize) =>
+            new(System.Math.Min(DefaultSize, availableSize.Width), System.Math.Min(DefaultSize, availableSize.Height));
 
         protected override void OnRender(DrawingContext drawingContext)
         {
             var icon = UiIcons.Get(Symbol);
             double size = System.Math.Min(ActualWidth, ActualHeight);
+            if (icon == null && Source is { Width: > 0, Height: > 0 } source && size > 0)
+            {
+                double fit = System.Math.Min(size / source.Width, size / source.Height);
+                double width = source.Width * fit, height = source.Height * fit;
+                drawingContext.DrawImage(source, new Rect((ActualWidth - width) / 2, (ActualHeight - height) / 2, width, height));
+            }
+
             if (icon == null || size <= 0)
             {
                 return;

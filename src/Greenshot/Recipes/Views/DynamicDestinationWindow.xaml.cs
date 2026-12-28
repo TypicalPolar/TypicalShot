@@ -364,6 +364,12 @@ namespace Greenshot.Recipes.Views
 
         private void SortCoreDestinations()
         {
+            // The user has an own order, they are in it already
+            if (IniConfigRegistry.GetSection<ICoreConfiguration>()?.DestinationOrder is { Count: > 0 })
+            {
+                return;
+            }
+
             var ordered = CoreDestinationTiles.OrderBy(t =>
             {
                 string des = t.Destination?.Designation ?? "";

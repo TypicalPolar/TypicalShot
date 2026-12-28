@@ -28,7 +28,7 @@ using Greenshot.Base.Core.Export;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Plugin;
 using Greenshot.Helpers;
-using Microsoft.Win32;
+using Microsoft.Win32;
 using Greenshot.Base.Languages;
 
 namespace Greenshot.Destinations
@@ -52,8 +52,10 @@ namespace Greenshot.Destinations
 
         public override string Designation => nameof(WellKnownDestinations.EMail);
 
+        private static bool IsThunderbird => MapiClient?.IndexOf("thunderbird", StringComparison.OrdinalIgnoreCase) >= 0;
+
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(
-            MapiClient ?? Texts.Editor.Email, 3, DestinationIcons.Resource("Email.Image"), "Ctrl+E");
+            MapiClient ?? Texts.Editor.Email, 3, DestinationIcons.Symbol(IsThunderbird ? "DraftsFilled" : "MailFilled"), "Ctrl+E");
 
         /// <summary>
         /// Only with a MAPI client, and not when the Outlook destination of the Office plugin handles Outlook
