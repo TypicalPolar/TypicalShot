@@ -5,17 +5,8 @@ env:
 name: Build and Deploy
 
 on:
+  # Only started by hand: it publishes a public pre-release and a version tag
   workflow_dispatch:
-  push:
-    branches:
-      - 'main'
-      - 'release/1.*'
-    paths-ignore:
-      - '.github/**'
-      - '.gitignore'
-      - '*.md'
-      - 'LICENSE'
-      - 'build-and-deploy.ps1'
 
 jobs:
   # Build Greenshot with MSBuild
