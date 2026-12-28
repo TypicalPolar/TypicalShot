@@ -1,6 +1,6 @@
 # Icons of the windows
 
-`Greenshot.Base/Wpf/UiIcons.cs` has the icons of the settings window as vector outlines. `SymbolIcon` shows one by its name in the
+`Greenshot.Base/Wpf/UiIcons.cs` has the icons of the settings window and the editor as vector outlines. `SymbolIcon` shows one by its name in the
 `Foreground` of its parent, so it is sharp at every scaling and follows the theme:
 
 ```xaml
@@ -11,7 +11,7 @@ They come from two icon sets:
 
 | Set | License | In `UiIcons.cs` |
 |---|---|---|
-| [Tabler Icons](https://tabler.io/icons) | MIT, Copyright (c) 2020-2026 Paweł Kuna | `Tabler(...)`, drawn with a line of 1.5 units |
+| [Tabler Icons](https://tabler.io/icons) | MIT, Copyright (c) 2020-2026 Paweł Kuna | `Tabler(...)`, drawn with a line of 1.5 units; `TablerFilled(...)` for the ones named "-filled" |
 | [Material Symbols Rounded](https://fonts.google.com/icons) | [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0), Google | `Material(...)`, a filled outline |
 
 Both use a grid of 24 units. To add an icon, copy the `d` of the paths from its SVG, all paths of a Tabler icon in one text.
@@ -34,3 +34,17 @@ Both use a grid of 24 units. To add an icon, copy the `d` of the paths from its 
 > MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 > CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 > SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+`Rotated("Name", 90)` turns another icon clockwise.
+
+## In the editor
+
+WinForms needs bitmaps. `EditorIcons.Bind(item, "Save")` shows an icon on a menu item or button in the color of the `EditorTheme`,
+`EditorIcons.BindTool` with the gradient of the tools. A checked button gets the green one, and everything is drawn again when the theme
+changes. `SymbolBitmap` draws the outline in exactly the size `IconBinder` asks for, so nothing is scaled. `Number:7` is the box with the
+number of the next counter.
+
+A destination with an icon of TypicalShot (clipboard, save, printer, email) gets the symbol in the editor, see `EditorIcons.SymbolOfKey`.
+Programs and services keep their own pictures.
+
+To look at a change, set `GREENSHOT_EDITOR_ICONS_PREVIEW` to a folder and run `EditorIconsTests`.

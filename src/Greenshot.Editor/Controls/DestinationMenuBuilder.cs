@@ -75,6 +75,13 @@ namespace Greenshot.Editor.Controls
                 return;
             }
 
+            // TypicalShot's own icons look like the others of the editor, those of programs and services keep their colors
+            if (EditorIcons.SymbolOfKey(iconKey) is { } symbol)
+            {
+                EditorIcons.Bind(item, symbol);
+                return;
+            }
+
             IconBinder.Bind(item, IconSource.FromKey(iconKey));
         }
 

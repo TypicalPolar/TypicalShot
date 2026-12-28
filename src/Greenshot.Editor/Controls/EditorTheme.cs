@@ -32,7 +32,7 @@ namespace Greenshot.Editor.Controls
 {
     /// <summary>
     /// The colors of the editor window (toolbars, menus, tab strip, the area around the canvas), from the editor's own theme setting.
-    /// Light and high contrast use the Windows system colors, as the editor always did; dark uses the dark palette of the WPF windows.
+    /// Light and dark use the palettes of the WPF windows, high contrast the system colors of Windows.
     /// The image and the elements on it are never themed.
     /// </summary>
     public sealed class EditorTheme
@@ -70,7 +70,7 @@ namespace Greenshot.Editor.Controls
         private static EditorTheme Create()
         {
             var palette = ThemeManager.Instance.GetPalette(EditorConfiguration.EditorTheme);
-            return palette.IsDark && !palette.IsHighContrast ? FromPalette(palette) : System;
+            return palette.IsHighContrast ? System : FromPalette(palette);
         }
 
         private static void StartListening()
@@ -107,7 +107,7 @@ namespace Greenshot.Editor.Controls
         public static void Refresh()
         {
             var updated = Create();
-            if (_current != null && _current.IsDark == updated.IsDark && _current.Background == updated.Background && _current.Highlight == updated.Highlight)
+            if (_current != null && _current.IsDark == updated.IsDark && _current.IsHighContrast == updated.IsHighContrast && _current.Background == updated.Background && _current.Highlight == updated.Highlight)
             {
                 return;
             }
@@ -120,6 +120,11 @@ namespace Greenshot.Editor.Controls
         /// True when the editor uses the dark colors
         /// </summary>
         public bool IsDark { get; private set; }
+
+        /// <summary>
+        /// True when the editor uses the system colors of a high contrast theme
+        /// </summary>
+        public bool IsHighContrast { get; private set; }
 
         /// <summary>Toolbars, menu bar, status bar, tab strip</summary>
         public Color Background { get; private set; }
@@ -139,8 +144,26 @@ namespace Greenshot.Editor.Controls
         /// <summary>An item under the mouse</summary>
         public Color Hover { get; private set; }
 
-        /// <summary>A pressed or checked item</summary>
+        /// <summary>A pressed item</summary>
         public Color Pressed { get; private set; }
+
+        /// <summary>The selected tool, an option which is switched on</summary>
+        public Color Checked { get; private set; }
+
+        /// <summary>The icons of menus and buttons</summary>
+        public Color Icon { get; private set; }
+
+        /// <summary>The icons of the tools have a subtle gradient, this is the color at the top</summary>
+        public Color ToolIconTop { get; private set; }
+
+        /// <summary>The color of a tool icon at the bottom</summary>
+        public Color ToolIconBottom { get; private set; }
+
+        /// <summary>The icon of a selected tool or an option which is switched on, at the top</summary>
+        public Color CheckedIconTop { get; private set; }
+
+        /// <summary>The icon of a selected tool or an option which is switched on, at the bottom</summary>
+        public Color CheckedIconBottom { get; private set; }
 
         /// <summary>The selected tab and text boxes</summary>
         public Color Window { get; private set; }
@@ -168,6 +191,7 @@ namespace Greenshot.Editor.Controls
         private static readonly EditorTheme System = new()
         {
             IsDark = false,
+            IsHighContrast = true,
             Background = SystemColors.Control,
             Foreground = SystemColors.ControlText,
             Muted = SystemColors.GrayText,
@@ -175,6 +199,12 @@ namespace Greenshot.Editor.Controls
             Border = SystemColors.ControlDark,
             Hover = SystemColors.GradientInactiveCaption,
             Pressed = SystemColors.GradientActiveCaption,
+            Checked = SystemColors.GradientActiveCaption,
+            Icon = SystemColors.ControlText,
+            ToolIconTop = SystemColors.ControlText,
+            ToolIconBottom = SystemColors.ControlText,
+            CheckedIconTop = SystemColors.ControlText,
+            CheckedIconBottom = SystemColors.ControlText,
             Window = SystemColors.Window,
             WindowText = SystemColors.WindowText,
             Highlight = SystemColors.Highlight,
@@ -186,7 +216,7 @@ namespace Greenshot.Editor.Controls
 
         private static EditorTheme FromPalette(ThemePalette palette) => new()
         {
-            IsDark = true,
+            IsDark = palette.IsDark,
             Background = ToColor(palette.TitleBarBrush),
             Foreground = ToColor(palette.ForegroundBrush),
             Muted = ToColor(palette.MutedBrush),
@@ -194,6 +224,12 @@ namespace Greenshot.Editor.Controls
             Border = ToColor(palette.BorderBrush),
             Hover = ToColor(palette.ButtonHoverBrush),
             Pressed = ToColor(palette.ButtonPressedBrush),
+            Checked = ToColor(palette.TintBrush),
+            Icon = palette.IsDark ? Color.FromArgb(214, 223, 230) : Color.FromArgb(44, 58, 69),
+            ToolIconTop = palette.IsDark ? Color.FromArgb(244, 248, 250) : Color.FromArgb(61, 76, 88),
+            ToolIconBottom = palette.IsDark ? Color.FromArgb(191, 204, 214) : Color.FromArgb(24, 33, 42),
+            CheckedIconTop = palette.IsDark ? Color.FromArgb(116, 226, 184) : Color.FromArgb(20, 160, 131),
+            CheckedIconBottom = palette.IsDark ? Color.FromArgb(63, 195, 164) : Color.FromArgb(10, 102, 97),
             Window = ToColor(palette.ControlBackgroundBrush),
             WindowText = ToColor(palette.ForegroundBrush),
             Highlight = ToColor(palette.AccentBrush),
@@ -204,13 +240,12 @@ namespace Greenshot.Editor.Controls
         };
 
         /// <summary>
-        /// The menu bar, the status bar and context menus use the system renderer in light and high contrast (as before),
-        /// the themed renderer in dark
+        /// The menu bar, the status bar and context menus use the themed renderer, in high contrast the system renderer
         /// </summary>
         /// <param name="toolStrip">ToolStrip</param>
         public static void ApplyRenderer(ToolStrip toolStrip)
         {
-            if (Current.IsDark)
+            if (!Current.IsHighContrast)
             {
                 if (toolStrip.Renderer is not CustomToolStripProfessionalRenderer)
                 {

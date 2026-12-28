@@ -27,6 +27,7 @@ using System.Linq;
 using System.Windows.Forms;
 using Dapplo.Windows.Common.Extensions;
 using Dapplo.Windows.Common.Structs;
+using Greenshot.Base.Controls;
 using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Drawing;
@@ -778,18 +779,14 @@ namespace Greenshot.Editor.Drawing
             menu.Items.Add(item);
 
             // Copy
-            item = new ToolStripMenuItem(Texts.Editor.Copytoclipboard)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "copyToolStripMenuItem.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.Copytoclipboard);
+            EditorIcons.Bind(item, "Copy");
             item.Click += delegate { DrawableContainerClipboard.Copy(this); };
             menu.Items.Add(item);
 
             // Cut
-            item = new ToolStripMenuItem(Texts.Editor.Cuttoclipboard)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "btnCut.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.Cuttoclipboard);
+            EditorIcons.Bind(item, "Cut");
             item.Click += delegate
             {
                 DrawableContainerClipboard.Copy(this);
@@ -808,10 +805,8 @@ namespace Greenshot.Editor.Drawing
             #endregion Push Out, Fit, Snap
 
             // Delete
-            item = new ToolStripMenuItem(Texts.Editor.Deleteelement)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "removeObjectToolStripMenuItem.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.Deleteelement);
+            EditorIcons.Bind(item, "Delete");
             item.Click += delegate { surface.RemoveElements(this); };
             menu.Items.Add(item);
 
@@ -920,6 +915,7 @@ namespace Greenshot.Editor.Drawing
                 return;
             }
             EditorTheme.ApplyRenderer(menu);
+            IconBinder.ApplyForDpi(menu, surface.DeviceDpi, "the menu of an element");
             menu.Show(surface, surface.ToSurfaceCoordinates(mouseEventArgs.Location));
         }
 
@@ -1054,10 +1050,8 @@ namespace Greenshot.Editor.Drawing
             var pushOutSubmenu = new ToolStripMenuItem(Texts.Editor.Pushout);
 
             // Top
-            var item = new ToolStripMenuItem(Texts.Editor.AlignTop)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "PushOut-Top.Image")
-            };
+            var item = new ToolStripMenuItem(Texts.Editor.AlignTop);
+            EditorIcons.Bind(item, "ArrowUp");
             item.Click += delegate
             {
                 if (this.Count > 0)
@@ -1068,10 +1062,8 @@ namespace Greenshot.Editor.Drawing
             pushOutSubmenu.DropDownItems.Add(item);
 
             // Right
-            item = new ToolStripMenuItem(Texts.Editor.AlignRight)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "PushOut-Right.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.AlignRight);
+            EditorIcons.Bind(item, "ArrowRight");
             item.Click += delegate
             {
                 if (this.Count > 0)
@@ -1082,10 +1074,8 @@ namespace Greenshot.Editor.Drawing
             pushOutSubmenu.DropDownItems.Add(item);
 
             // Bottom
-            item = new ToolStripMenuItem(Texts.Editor.AlignBottom)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "PushOut-Bottom.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.AlignBottom);
+            EditorIcons.Bind(item, "ArrowDown");
             item.Click += delegate
             {
                 if (this.Count > 0)
@@ -1096,10 +1086,8 @@ namespace Greenshot.Editor.Drawing
             pushOutSubmenu.DropDownItems.Add(item);
 
             // Left
-            item = new ToolStripMenuItem(Texts.Editor.AlignLeft)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "PushOut-Left.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.AlignLeft);
+            EditorIcons.Bind(item, "ArrowLeft");
             item.Click += delegate
             {
                 if (this.Count > 0)
@@ -1117,10 +1105,8 @@ namespace Greenshot.Editor.Drawing
             var fitSubmenu = new ToolStripMenuItem(Texts.Editor.Fit);
 
             // Fit width
-            var item = new ToolStripMenuItem(Texts.Editor.ResizeWidth)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "Fit-width.Image")
-            };
+            var item = new ToolStripMenuItem(Texts.Editor.ResizeWidth);
+            EditorIcons.Bind(item, "ArrowsHorizontal");
             item.Click += delegate
             {
                 FitAllToSurface(true, surface);
@@ -1128,10 +1114,8 @@ namespace Greenshot.Editor.Drawing
             fitSubmenu.DropDownItems.Add(item);
 
             // Fit height
-            item = new ToolStripMenuItem(Texts.Editor.ResizeHeight)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "Fit-height.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.ResizeHeight);
+            EditorIcons.Bind(item, "ArrowsVertical");
             item.Click += delegate
             {
                 FitAllToSurface(false, surface);
@@ -1175,10 +1159,8 @@ namespace Greenshot.Editor.Drawing
             var snapSubmenu = new ToolStripMenuItem(Texts.Editor.Snap);
 
             // Snap to top
-            var item = new ToolStripMenuItem(Texts.Editor.AlignTop)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "Snap-top.Image")
-            };
+            var item = new ToolStripMenuItem(Texts.Editor.AlignTop);
+            EditorIcons.Bind(item, "SnapTop");
             item.Click += delegate
             {
                 SnapAllToEdge(Direction.TOP, surface);
@@ -1186,10 +1168,8 @@ namespace Greenshot.Editor.Drawing
             snapSubmenu.DropDownItems.Add(item);
 
             // Snap right
-            item = new ToolStripMenuItem(Texts.Editor.AlignRight)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "Snap-right.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.AlignRight);
+            EditorIcons.Bind(item, "SnapRight");
             item.Click += delegate
             {
                 SnapAllToEdge(Direction.RIGHT, surface);
@@ -1197,10 +1177,8 @@ namespace Greenshot.Editor.Drawing
             snapSubmenu.DropDownItems.Add(item);
 
             // Snap to bottom
-            item = new ToolStripMenuItem(Texts.Editor.AlignBottom)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "Snap-bottom.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.AlignBottom);
+            EditorIcons.Bind(item, "SnapBottom");
             item.Click += delegate
             {
                 SnapAllToEdge(Direction.BOTTOM, surface);
@@ -1208,10 +1186,8 @@ namespace Greenshot.Editor.Drawing
             snapSubmenu.DropDownItems.Add(item);
 
             // Snap left
-            item = new ToolStripMenuItem(Texts.Editor.AlignLeft)
-            {
-                Image = EmbeddedResources.GetImage(typeof(ImageEditorForm), "Snap-left.Image")
-            };
+            item = new ToolStripMenuItem(Texts.Editor.AlignLeft);
+            EditorIcons.Bind(item, "SnapLeft");
             item.Click += delegate
             {
                 SnapAllToEdge(Direction.LEFT, surface);

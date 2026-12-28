@@ -75,8 +75,8 @@ The Jira upload window (`Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.
 - **`WindowFrameTheme`** colors the frame of Windows to match the theme. WPF windows get it on their own, a WinForms form calls
   `WindowFrameTheme.Attach(handle)` when its handle is created.
 - **The editor (WinForms)** has its own setting on the Editor tab of the settings, `Editor.EditorTheme` (Light by default, Dark,
-  Same as Windows), so it can stay light in a dark Greenshot. `EditorTheme.Current` has its colors (system colors in light and high
-  contrast, the dark palette in dark) and `EditorTheme.Changed` is raised when they change. Editor controls take their colors from there,
+  Same as Windows), so it can stay light in a dark Greenshot. `EditorTheme.Current` has its colors (the light or dark palette,
+  in high contrast the system colors) and `EditorTheme.Changed` is raised when they change. Editor controls take their colors from there,
   never from `SystemColors` directly. The capture and its elements are never themed. The title bar follows the editor setting too: a `GreenshotForm` with its own
   theme overrides `IsDarkTitleBar` and calls `WindowFrameTheme.Update(handle)` when it changes.
 - **Resources:** with an explicit `<ResourceDictionary>` (to merge `GreenshotStyles.xaml`) every own style or template goes inside it,
@@ -292,6 +292,7 @@ Images come first: an extension an image format can load is never given to a plu
 ## Images
 
 - WPF images are `Resource` items, referenced with pack URIs.
+- The icons of the editor are vector outlines: `EditorIcons.Bind(item, "Save")`, see [icons.md](icons.md)
 - WinForms images, icons and sounds are embedded files loaded with `EmbeddedResources`, never put into a .resx with the designer
   (see "Adding images" in the README).
 - Icons are drawn by the Greenshot team, don't replace or redraw them in a UI change.

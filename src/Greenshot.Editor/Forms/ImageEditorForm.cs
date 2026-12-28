@@ -326,11 +326,6 @@ namespace Greenshot.Editor.Forms
 
             propertiesToolStrip.MinimumSize = new Size(150, pixelSize + 10);
             ApplyPanelDockSize();
-            if (pixelSize != _emojiButtonSize)
-            {
-                AssignEmojiButtonImageAsync(pixelSize).FireAndLog("Render the emoji button image", Log);
-            }
-
             foreach (var tab in Tabs)
             {
                 tab.Surface.AdjustToDpi(dpi);
@@ -383,8 +378,8 @@ namespace Greenshot.Editor.Forms
         }
 
         /// <summary>
-        /// The colors of the window from the editor theme setting (see <see cref="EditorTheme"/>): light and high contrast keep the
-        /// system colors, dark uses the dark palette. The capture and the elements are not changed.
+        /// The colors of the window from the editor theme setting (see <see cref="EditorTheme"/>): light and dark use the
+        /// palettes of the other windows, high contrast keeps the system colors. The capture and the elements are not changed.
         /// </summary>
         private void ApplyTheme()
         {
@@ -426,6 +421,14 @@ namespace Greenshot.Editor.Forms
                 }
             }
 
+            WithLayoutSuspended(() =>
+            {
+                foreach (var toolStrip in EditorToolStrips)
+                {
+                    EditorIcons.Recolor(toolStrip);
+                }
+            });
+
             statusLabel.ForeColor = theme.Foreground;
             ApplyPanelDockTheme();
             if (IsHandleCreated)
@@ -442,9 +445,9 @@ namespace Greenshot.Editor.Forms
         protected override Func<bool> IsDarkTitleBar => () => EditorTheme.Current.IsDark;
 
         /// <summary>
-        /// The images of the controls, embedded as plain files (see EmbeddedResources). They are assigned here and not in the
-        /// designer: the designer would put them into the .resx as binary data, which needs System.Resources.Extensions.
-        /// Never set an Image in the designer, add the file to Resources and a line here.
+        /// The icons of the controls, by their name in UiIcons (see EditorIcons). They are assigned here and not in the designer:
+        /// the designer would put them into the .resx as binary data, which needs System.Resources.Extensions.
+        /// Never set an Image in the designer, add a line here.
         /// </summary>
         private void ApplyImages() => WithLayoutSuspended(BindImages);
 
@@ -505,95 +508,94 @@ namespace Greenshot.Editor.Forms
 
         private void BindImages()
         {
-            IconBinder.Bind(btnCursor, IconSource.FromResource(typeof(ImageEditorForm), "btnCursor.Image"));
-            IconBinder.Bind(btnRect, IconSource.FromResource(typeof(ImageEditorForm), "btnRect.Image"));
-            IconBinder.Bind(btnEllipse, IconSource.FromResource(typeof(ImageEditorForm), "btnEllipse.Image"));
-            IconBinder.Bind(btnLine, IconSource.FromResource(typeof(ImageEditorForm), "btnLine.Image"));
-            IconBinder.Bind(btnArrow, IconSource.FromResource(typeof(ImageEditorForm), "btnArrow.Image"));
-            IconBinder.Bind(btnFreehand, IconSource.FromResource(typeof(ImageEditorForm), "btnFreehand.Image"));
-            IconBinder.Bind(btnText, IconSource.FromResource(typeof(ImageEditorForm), "btnText.Image"));
-            IconBinder.Bind(btnSpeechBubble, IconSource.FromResource(typeof(ImageEditorForm), "btnSpeechBubble.Image"));
-            IconBinder.Bind(btnStepLabel, IconSource.FromResource(typeof(ImageEditorForm), "btnStepLabel01.Image"));
-            IconBinder.Bind(btnHighlight, IconSource.FromResource(typeof(ImageEditorForm), "btnHighlight.Image"));
-            IconBinder.Bind(btnObfuscate, IconSource.FromResource(typeof(ImageEditorForm), "btnObfuscate.Image"));
-            IconBinder.Bind(toolStripSplitButton1, IconSource.FromResource(typeof(ImageEditorForm), "toolStripSplitButton1.Image"));
-            IconBinder.Bind(btnResize, IconSource.FromResource(typeof(ImageEditorForm), "btnResize.Image"));
-            IconBinder.Bind(btnCrop, IconSource.FromResource(typeof(ImageEditorForm), "btnCrop.Image"));
-            IconBinder.Bind(rotateCwToolstripButton, IconSource.FromResource(typeof(ImageEditorForm), "rotateCwToolstripButton.Image"));
-            IconBinder.Bind(rotateCcwToolstripButton, IconSource.FromResource(typeof(ImageEditorForm), "rotateCcwToolstripButton.Image"));
-            IconBinder.Bind(undoToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "undoToolStripMenuItem.Image"));
-            IconBinder.Bind(redoToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "redoToolStripMenuItem.Image"));
-            IconBinder.Bind(cutToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "cutToolStripMenuItem.Image"));
-            IconBinder.Bind(copyToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "copyToolStripMenuItem.Image"));
-            IconBinder.Bind(pasteToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "pasteToolStripMenuItem.Image"));
-            IconBinder.Bind(preferencesToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "preferencesToolStripMenuItem.Image"));
-            IconBinder.Bind(addRectangleToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "addRectangleToolStripMenuItem.Image"));
-            IconBinder.Bind(addEllipseToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "addEllipseToolStripMenuItem.Image"));
-            IconBinder.Bind(drawLineToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "drawLineToolStripMenuItem.Image"));
-            IconBinder.Bind(drawArrowToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "drawArrowToolStripMenuItem.Image"));
-            IconBinder.Bind(drawFreehandToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "drawFreehandToolStripMenuItem.Image"));
-            IconBinder.Bind(addTextBoxToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "addTextBoxToolStripMenuItem.Image"));
-            IconBinder.Bind(addSpeechBubbleToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnSpeechBubble.Image"));
-            IconBinder.Bind(addCounterToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnStepLabel01.Image"));
-            IconBinder.Bind(removeObjectToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "removeObjectToolStripMenuItem.Image"));
-            IconBinder.Bind(helpToolStripMenuItem1, IconSource.FromResource(typeof(ImageEditorForm), "helpToolStripMenuItem1.Image"));
-            IconBinder.Bind(btnSave, IconSource.FromResource(typeof(ImageEditorForm), "btnSave.Image"));
-            IconBinder.Bind(btnClipboard, IconSource.FromResource(typeof(ImageEditorForm), "btnClipboard.Image"));
-            IconBinder.Bind(btnPrint, IconSource.FromResource(typeof(ImageEditorForm), "btnPrint.Image"));
-            IconBinder.Bind(btnDelete, IconSource.FromResource(typeof(ImageEditorForm), "btnDelete.Image"));
-            IconBinder.Bind(btnCut, IconSource.FromResource(typeof(ImageEditorForm), "btnCut.Image"));
-            IconBinder.Bind(btnCopy, IconSource.FromResource(typeof(ImageEditorForm), "btnCopy.Image"));
-            IconBinder.Bind(btnPaste, IconSource.FromResource(typeof(ImageEditorForm), "btnPaste.Image"));
-            IconBinder.Bind(btnUndo, IconSource.FromResource(typeof(ImageEditorForm), "btnUndo.Image"));
-            IconBinder.Bind(btnRedo, IconSource.FromResource(typeof(ImageEditorForm), "btnRedo.Image"));
-            IconBinder.Bind(btnSettings, IconSource.FromResource(typeof(ImageEditorForm), "btnSettings.Image"));
-            IconBinder.Bind(btnHelp, IconSource.FromResource(typeof(ImageEditorForm), "btnHelp.Image"));
-            IconBinder.Bind(obfuscateModeButton, IconSource.FromResource(typeof(ImageEditorForm), "obfuscateModeButton.Image"));
-            IconBinder.Bind(pixelizeToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "pixelizeToolStripMenuItem.Image"));
-            IconBinder.Bind(blurToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "blurToolStripMenuItem.Image"));
-            IconBinder.Bind(btnCropDefault, IconSource.FromResource(typeof(ImageEditorForm), "btnCrop.Image"));
-            IconBinder.Bind(btnCropVertical, IconSource.FromResource(typeof(ImageEditorForm), "CropVertical.Image"));
-            IconBinder.Bind(btnCropHorizontal, IconSource.FromResource(typeof(ImageEditorForm), "CropHorizontal.Image"));
-            IconBinder.Bind(btnCropAuto, IconSource.FromResource(typeof(ImageEditorForm), "AutoCrop.Image"));
+            EditorIcons.BindTool(btnCursor, "SelectFilled");
+            EditorIcons.BindTool(btnRect, "RectangleFilled");
+            EditorIcons.BindTool(btnEllipse, "EllipseFilled");
+            EditorIcons.BindTool(btnLine, "Line");
+            EditorIcons.BindTool(btnArrow, "Arrow");
+            EditorIcons.BindTool(btnFreehand, "FreehandFilled");
+            EditorIcons.BindTool(btnText, "Text");
+            EditorIcons.BindTool(btnSpeechBubble, "BubbleFilled");
+            EditorIcons.BindTool(btnEmoji, "EmojiFilled");
+            EditorIcons.BindTool(btnHighlight, "HighlightFilled");
+            EditorIcons.BindTool(btnObfuscate, "ObfuscateFilled");
+            EditorIcons.BindTool(toolStripSplitButton1, "EffectsFilled");
+            EditorIcons.BindTool(btnResize, "Resize");
+            EditorIcons.BindTool(btnCrop, "Crop");
+            EditorIcons.BindTool(rotateCwToolstripButton, "RotateRightFilled");
+            EditorIcons.BindTool(rotateCcwToolstripButton, "RotateLeftFilled");
+            EditorIcons.Bind(undoToolStripMenuItem, "Undo");
+            EditorIcons.Bind(redoToolStripMenuItem, "Redo");
+            EditorIcons.Bind(cutToolStripMenuItem, "Cut");
+            EditorIcons.Bind(copyToolStripMenuItem, "Copy");
+            EditorIcons.Bind(pasteToolStripMenuItem, "Paste");
+            EditorIcons.Bind(preferencesToolStripMenuItem, "Settings");
+            EditorIcons.Bind(addRectangleToolStripMenuItem, "Rectangle");
+            EditorIcons.Bind(addEllipseToolStripMenuItem, "Ellipse");
+            EditorIcons.Bind(drawLineToolStripMenuItem, "Line");
+            EditorIcons.Bind(drawArrowToolStripMenuItem, "Arrow");
+            EditorIcons.Bind(drawFreehandToolStripMenuItem, "Freehand");
+            EditorIcons.Bind(addTextBoxToolStripMenuItem, "Text");
+            EditorIcons.Bind(addSpeechBubbleToolStripMenuItem, "Bubble");
+            EditorIcons.Bind(removeObjectToolStripMenuItem, "Delete");
+            EditorIcons.Bind(helpToolStripMenuItem1, "Help");
+            EditorIcons.Bind(btnSave, "Save");
+            EditorIcons.Bind(btnClipboard, "ClipboardCopy");
+            EditorIcons.Bind(btnPrint, "Print");
+            EditorIcons.Bind(btnDelete, "Delete");
+            EditorIcons.Bind(btnCut, "Cut");
+            EditorIcons.Bind(btnCopy, "Copy");
+            EditorIcons.Bind(btnPaste, "Paste");
+            EditorIcons.Bind(btnUndo, "Undo");
+            EditorIcons.Bind(btnRedo, "Redo");
+            EditorIcons.Bind(btnSettings, "Settings");
+            EditorIcons.Bind(btnHelp, "Help");
+            EditorIcons.Bind(obfuscateModeButton, "Pixelize");
+            EditorIcons.Bind(pixelizeToolStripMenuItem, "Pixelize");
+            EditorIcons.Bind(blurToolStripMenuItem, "Blur");
+            EditorIcons.Bind(btnCropDefault, "Crop");
+            EditorIcons.Bind(btnCropVertical, "CropVertical");
+            EditorIcons.Bind(btnCropHorizontal, "CropHorizontal");
+            EditorIcons.Bind(btnCropAuto, "CropAuto");
             foreach (ToolStripItem cutMarkItem in cutMarkStyleButton.DropDownItems)
             {
                 cutMarkItem.Image = CreateCutMarkPreview((CutMarkStyle)cutMarkItem.Tag);
                 // The pictures fill the whole item, this keeps them apart
                 cutMarkItem.Padding = new Padding(0, 3, 0, 3);
             }
-            IconBinder.Bind(highlightModeButton, IconSource.FromResource(typeof(ImageEditorForm), "highlightModeButton.Image"));
-            IconBinder.Bind(textHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "textHighlightMenuItem.Image"));
-            IconBinder.Bind(areaHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "areaHighlightMenuItem.Image"));
-            IconBinder.Bind(grayscaleHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "grayscaleHighlightMenuItem.Image"));
-            IconBinder.Bind(magnifyMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "magnifyMenuItem.Image"));
-            IconBinder.Bind(btnFillColor, IconSource.FromResource(typeof(ImageEditorForm), "btnFillColor.Image"));
-            IconBinder.Bind(btnLineColor, IconSource.FromResource(typeof(ImageEditorForm), "btnLineColor.Image"));
-            IconBinder.Bind(fontBoldButton, IconSource.FromResource(typeof(ImageEditorForm), "fontBoldButton.Image"));
-            IconBinder.Bind(fontItalicButton, IconSource.FromResource(typeof(ImageEditorForm), "fontItalicButton.Image"));
-            IconBinder.Bind(textVerticalAlignmentButton, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignMiddle.Image"));
-            IconBinder.Bind(alignTopToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignTop.Image"));
-            IconBinder.Bind(alignMiddleToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignMiddle.Image"));
-            IconBinder.Bind(alignBottomToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignBottom.Image"));
-            IconBinder.Bind(arrowHeadsDropDownButton, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadsDropDownButton.Image"));
-            IconBinder.Bind(arrowHeadStartMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadStartMenuItem.Image"));
-            IconBinder.Bind(arrowHeadEndMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadEndMenuItem.Image"));
-            IconBinder.Bind(arrowHeadBothMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadBothMenuItem.Image"));
-            IconBinder.Bind(arrowHeadNoneMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadNoneMenuItem.Image"));
-            IconBinder.Bind(shadowButton, IconSource.FromResource(typeof(ImageEditorForm), "shadowButton.Image"));
-            IconBinder.Bind(btnConfirm, IconSource.FromResource(typeof(ImageEditorForm), "btnConfirm.Image"));
-            IconBinder.Bind(btnApplyToImage, IconSource.FromResource(typeof(ImageEditorForm), "btnConfirm.Image"));
-            IconBinder.Bind(btnCancel, IconSource.FromResource(typeof(ImageEditorForm), "btnCancel.Image"));
-            IconBinder.Bind(closeAllToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "closeToolStripMenuItem.Image"));
-            IconBinder.Bind(closeToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "closeToolStripMenuItem.Image"));
-            IconBinder.Bind(textHorizontalAlignmentButton, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignCenter.Image"));
-            IconBinder.Bind(alignLeftToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignLeft.Image"));
-            IconBinder.Bind(alignCenterToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignCenter.Image"));
-            IconBinder.Bind(alignRightToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignRight.Image"));
-            IconBinder.Bind(zoomInMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomInMenuItem.Image"));
-            IconBinder.Bind(zoomOutMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomOutMenuItem.Image"));
-            IconBinder.Bind(zoomBestFitMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomBestFitMenuItem.Image"));
-            IconBinder.Bind(zoomActualSizeMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomActualSizeMenuItem.Image"));
-            IconBinder.Bind(zoomStatusDropDownBtn, IconSource.FromResource(typeof(ImageEditorForm), "zoomStatusDropDownBtn.Image"));
+            EditorIcons.Bind(highlightModeButton, "HighlightText");
+            EditorIcons.Bind(textHighlightMenuItem, "HighlightText");
+            EditorIcons.Bind(areaHighlightMenuItem, "HighlightArea");
+            EditorIcons.Bind(grayscaleHighlightMenuItem, "HighlightGrayscale");
+            EditorIcons.Bind(magnifyMenuItem, "Search");
+            EditorIcons.Bind(btnFillColor, "FillColor");
+            EditorIcons.Bind(btnLineColor, "LineColor");
+            EditorIcons.Bind(fontBoldButton, "Bold");
+            EditorIcons.Bind(fontItalicButton, "Italic");
+            EditorIcons.Bind(textVerticalAlignmentButton, "AlignMiddle");
+            EditorIcons.Bind(alignTopToolStripMenuItem, "AlignTop");
+            EditorIcons.Bind(alignMiddleToolStripMenuItem, "AlignMiddle");
+            EditorIcons.Bind(alignBottomToolStripMenuItem, "AlignBottom");
+            EditorIcons.Bind(arrowHeadsDropDownButton, "ArrowHeads");
+            EditorIcons.Bind(arrowHeadStartMenuItem, "ArrowLeft");
+            EditorIcons.Bind(arrowHeadEndMenuItem, "ArrowRight");
+            EditorIcons.Bind(arrowHeadBothMenuItem, "ArrowsHorizontal");
+            EditorIcons.Bind(arrowHeadNoneMenuItem, "Minus");
+            EditorIcons.Bind(shadowButton, "Shadow");
+            EditorIcons.Bind(btnConfirm, "Confirm");
+            EditorIcons.Bind(btnApplyToImage, "Confirm");
+            EditorIcons.Bind(btnCancel, "Cancel");
+            EditorIcons.Bind(closeAllToolStripMenuItem, "Close");
+            EditorIcons.Bind(closeToolStripMenuItem, "Close");
+            EditorIcons.Bind(textHorizontalAlignmentButton, "AlignCenter");
+            EditorIcons.Bind(alignLeftToolStripMenuItem, "AlignLeft");
+            EditorIcons.Bind(alignCenterToolStripMenuItem, "AlignCenter");
+            EditorIcons.Bind(alignRightToolStripMenuItem, "AlignRight");
+            EditorIcons.Bind(zoomInMenuItem, "ZoomIn");
+            EditorIcons.Bind(zoomOutMenuItem, "ZoomOut");
+            EditorIcons.Bind(zoomBestFitMenuItem, "ZoomFit");
+            EditorIcons.Bind(zoomActualSizeMenuItem, "ZoomActual");
+            EditorIcons.Bind(zoomStatusDropDownBtn, "Search");
         }
 
         private void Initialize(bool useStoredPlacement)
@@ -753,28 +755,6 @@ namespace Greenshot.Editor.Forms
                 WindowState = FormWindowState.Maximized;
             }
         }
-
-        /// <summary>
-        /// The emoji button image is rendered with ImageSharp, which takes long the first time (loading and JIT-compiling
-        /// ImageSharp, parsing the Twemoji font). It's rendered in the background once and shared by all editors,
-        /// the button gets it when it's available.
-        /// </summary>
-        private async Task AssignEmojiButtonImageAsync(int pixelSize)
-        {
-            _emojiButtonSize = pixelSize;
-            var image = await EmojiRenderer.GetSharedBitmapAsync(EmojiRenderer.EmojiButtonEmoji, pixelSize).ConfigureAwait(true);
-            // Another size can be wanted in the meantime (the editor moved to another display)
-            if (image == null || IsDisposed || Disposing || _emojiButtonSize != pixelSize)
-            {
-                return;
-            }
-
-            // Rendered in the size of the icons, the tool strip mustn't scale it
-            btnEmoji.ImageScaling = ToolStripItemImageScaling.None;
-            btnEmoji.Image = image;
-        }
-
-        private int _emojiButtonSize;
 
         /// <summary>
         /// Measures the phases of the editor startup, for the log
@@ -1433,7 +1413,7 @@ namespace Greenshot.Editor.Forms
         /// <param name="e"></param>
         private void PropertiesToolStrip_Paint(object sender, PaintEventArgs e)
         {
-            using Pen cbBorderPen = new Pen(EditorTheme.Current.IsDark ? EditorTheme.Current.Border : SystemColors.ActiveBorder);
+            using Pen cbBorderPen = new Pen(EditorTheme.Current.IsHighContrast ? SystemColors.ActiveBorder : EditorTheme.Current.Border);
             // Loop over all items in the propertiesToolStrip
             foreach (ToolStripItem item in propertiesToolStrip.Items)
             {
@@ -2953,11 +2933,10 @@ namespace Greenshot.Editor.Forms
         {
             if (IsDisposed || Disposing) return;
             int stepLabels = _surface.CountStepLabels(null);
-            // There are icons for 1 to 20 and 20+, a counter which starts at 0 shows the icon of 1 (BUG-2173)
-            string stepLabelIcon = stepLabels <= 20 ? $"btnStepLabel{Math.Max(1, stepLabels):00}.Image" : "btnStepLabel20+.Image";
-            // Binding the same icon again does nothing, so this is cheap when the count didn't change
-            IconBinder.Bind(btnStepLabel, IconSource.FromResource(typeof(ImageEditorForm), stepLabelIcon));
-            IconBinder.Bind(addCounterToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), stepLabelIcon));
+            // The number of the next counter. Binding the same icon again does nothing, so this is cheap when the count didn't change
+            string counterIcon = SymbolBitmap.NumberPrefix + Math.Max(0, stepLabels).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            EditorIcons.BindTool(btnStepLabel, counterIcon);
+            EditorIcons.Bind(addCounterToolStripMenuItem, counterIcon);
 
             FieldAggregator props = (FieldAggregator)_surface.FieldAggregator;
             // if a confirmable element is selected, we must disable most of the controls

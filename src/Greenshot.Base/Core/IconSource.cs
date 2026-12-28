@@ -62,6 +62,11 @@ namespace Greenshot.Base.Core
         public bool IsOwnedImage { get; private set; }
 
         /// <summary>
+        /// The name of the icon for <see cref="FromSymbol"/>, null for the others: with it the icon can be bound again in other colors
+        /// </summary>
+        public string Symbol { get; private set; }
+
+        /// <summary>
         /// The key of the original which is used for the size: some sources have a small and a large original (e.g. exe icons)
         /// </summary>
         /// <param name="pixelSize">int with the size in pixels</param>
@@ -86,6 +91,27 @@ namespace Greenshot.Base.Core
             }
 
             return new IconSource("embedded:" + EmbeddedResources.ManifestName(owner, name), _ => EmbeddedResources.GetImage(owner, name), null);
+        }
+
+        /// <summary>
+        /// An icon of <see cref="Wpf.UiIcons"/> in the colors, drawn for every size it is needed in, see <see cref="Wpf.SymbolBitmap"/>
+        /// </summary>
+        /// <param name="symbol">string with the name of the icon</param>
+        /// <param name="top">Color at the top</param>
+        /// <param name="bottom">Color at the bottom, the same as at the top for an icon in one color</param>
+        /// <returns>IconSource</returns>
+        public static IconSource FromSymbol(string symbol, Color top, Color bottom)
+        {
+            if (symbol == null)
+            {
+                throw new ArgumentNullException(nameof(symbol));
+            }
+
+            return new IconSource($"symbol:{symbol}:{top.ToArgb():X8}:{bottom.ToArgb():X8}", pixelSize => Wpf.SymbolBitmap.Create(symbol, top, bottom, pixelSize), null,
+                pixelSize => pixelSize.ToString(System.Globalization.CultureInfo.InvariantCulture))
+            {
+                Symbol = symbol
+            };
         }
 
         /// <summary>

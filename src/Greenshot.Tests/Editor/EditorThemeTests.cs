@@ -31,7 +31,7 @@ using Xunit;
 namespace Greenshot.Tests.Editor
 {
     /// <summary>
-    /// The editor window takes its colors from its own theme setting: light (default) keeps the system colors, dark the dark palette
+    /// The editor window takes its colors from its own theme setting: the light (default) or the dark palette of the other windows
     /// </summary>
     [Collection(TestCollections.WpfThemeState)]
     public class EditorThemeTests
@@ -61,8 +61,9 @@ namespace Greenshot.Tests.Editor
                 EditorTheme.Refresh();
                 var light = EditorTheme.Current;
                 Assert.False(light.IsDark);
-                Assert.Equal(SystemColors.Control, light.Background);
-                Assert.Equal(SystemColors.ControlText, light.Foreground);
+                Assert.False(light.IsHighContrast);
+                Assert.True(light.Background.GetBrightness() - light.Foreground.GetBrightness() > 0.5f);
+                Assert.True(light.Background.GetBrightness() - light.Icon.GetBrightness() > 0.5f);
 
                 bool changed = false;
                 EventHandler handler = (s, e) => changed = true;
@@ -82,6 +83,7 @@ namespace Greenshot.Tests.Editor
                 Assert.True(dark.IsDark);
                 // Text must be readable on the background
                 Assert.True(dark.Foreground.GetBrightness() - dark.Background.GetBrightness() > 0.5f);
+                Assert.True(dark.Icon.GetBrightness() - dark.Background.GetBrightness() > 0.5f);
             }
             finally
             {
