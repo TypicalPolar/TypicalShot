@@ -55,9 +55,9 @@ VersionInfoProductName={#AppDisplayName}
 VersionInfoProductTextVersion={#VersionEnhanced}
 VersionInfoTextVersion={#VersionEnhanced}
 VersionInfoVersion={#Version}
-; Reference a bitmap, max size 164x314
-WizardImageFile=installer-large.bmp
-; Reference a bitmap, max size 55x58
-WizardSmallImageFile=installer-small.bmp
+; Bitmaps made by icons/applicationIcon/Make-Icons.ps1: 164x314, and twice that for high DPI
+WizardImageFile=installer-large.bmp,installer-large-200.bmp
+; 55x58, and twice that for high DPI
+WizardSmallImageFile=installer-small.bmp,installer-small-200.bmp
 WizardStyle=modern
 UninstallDisplayName={#AppDisplayName}

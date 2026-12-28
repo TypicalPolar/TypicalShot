@@ -139,7 +139,7 @@ namespace Greenshot.Plugin.Win10
         /// </summary>
         private static string WriteIcon()
         {
-            var iconPath = Path.Combine(GreenshotEnvironment.LocalDataDirectory, "greenshot.png");
+            var iconPath = Path.Combine(GreenshotEnvironment.LocalDataDirectory, "typicalshot.png");
             if (!File.Exists(iconPath))
             {
                 Directory.CreateDirectory(GreenshotEnvironment.LocalDataDirectory);

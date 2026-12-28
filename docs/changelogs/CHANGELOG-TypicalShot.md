@@ -8,6 +8,7 @@ Greenshot itself are in [CHANGELOG-1.4.md](CHANGELOG-1.4.md).
 Based on Greenshot 1.4.577.
 
 **A program of its own next to Greenshot**
+- Its own icon, a T of dots between the corners of a capture: in the tray, the windows, the installer and the browser extension
 - TypicalShot has its own name, installer, settings, start with Windows and links, so it is installed and runs next to Greenshot (see [typicalshot.md](../vNext/typicalshot.md))
 - It has its own version. The About window and the bug report also show the Greenshot version it is based on
 

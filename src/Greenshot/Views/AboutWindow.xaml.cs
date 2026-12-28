@@ -41,7 +41,7 @@ using Greenshot.Base.Languages;
 namespace Greenshot.Views
 {
     /// <summary>
-    /// Modern WPF About window with the themed title bar, dark/light mode support, runtime translation updates, and XAML animations matching g.svg specification.
+    /// Modern WPF About window with the themed title bar, dark/light mode support, runtime translation updates, and XAML animations matching Greenshot.svg specification.
     /// </summary>
     public partial class AboutWindow : Window, INotifyPropertyChanged
     {

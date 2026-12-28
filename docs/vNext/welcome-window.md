@@ -16,7 +16,7 @@ It doesn't touch the thank-you page on the website: that one opens on its own, i
 
 ## What it shows
 
-The window is a wizard. On top it always shows the animated Greenshot "G" (`Views/AnimatedLogo.xaml`, the same control the About window uses),
+The window is a wizard. On top it always shows the animated TypicalShot "T" (`Views/AnimatedLogo.xaml`, the same control the About window uses),
 the title and a thank-you line. Below that is one step at a time; "Next" and "Back" move between them, the dots show where the user is.
 On the last step "Next" reads "Let's go!" and closes the window, Esc closes it on any step.
 
@@ -82,7 +82,7 @@ Keep tips short, one or two sentences, and only about what every edition has: Gr
 |------|-------|
 | Window | `src/Greenshot/Views/WelcomeWindow.xaml(.cs)` |
 | A hotkey row | `src/Greenshot/ViewModels/WelcomeHotkeyViewModel.cs` |
-| Animated "G" | `src/Greenshot/Views/AnimatedLogo.xaml(.cs)` |
+| Animated "T" | `src/Greenshot/Views/AnimatedLogo.xaml(.cs)` |
 | Shown at the start | `GreenshotShell` (checks `WelcomeShown`) calls `ApplicationStartupHelper.ShowWelcome` |
 | Setting | `ICoreConfiguration.WelcomeShown` |
 | Texts | `[Welcome]` in the language files, `IWelcomeLanguage` |
