@@ -8,6 +8,7 @@ Greenshot itself are in [CHANGELOG-1.4.md](CHANGELOG-1.4.md).
 Based on Greenshot 1.4.577.
 
 **A program of its own next to Greenshot**
+- Its own icon, a T of dots between the corners of a capture: in the tray, the windows, the installer and the browser extension
 - TypicalShot has its own name, installer, settings, start with Windows and links, so it is installed and runs next to Greenshot (see [typicalshot.md](../vNext/typicalshot.md))
 - It has its own version. The About window and the bug report also show the Greenshot version it is based on
 
@@ -32,7 +33,7 @@ Based on Greenshot 1.4.577.
 - *Show the keys during a capture* on the Capture tab switches the Keys panel on or off, until now only `F1` during a capture did
 
 **A click on an entry with a sub menu uses it**
-- *Open in image editor*, *Send to printer* and the Office destinations work with one click, pointing at them still opens the sub menu
+- *Open in image editor*, *Send to printer* and the Office destinations work with one click on the icon or the text, pointing at them still opens the sub menu
 
 **No empty row above the tabs of the editor**
 - The bar with the properties of the tools is hidden while there is nothing to show in it, e.g. for a new capture. It stays once something with properties is drawn, so the image doesn't move while you select

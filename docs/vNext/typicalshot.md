@@ -17,6 +17,14 @@ TypicalShot is a modified version of [Greenshot](https://github.com/greenshot/gr
 
 What they do share is the keyboard: only one of two running programs gets a hotkey such as Print. The other one reports that it couldn't register it.
 
+## The icon
+
+The "Dot Matrix T": a T of dots between the corners of a capture. `src/Greenshot/icons/applicationIcon/Make-Icons.ps1` draws it into every
+file which shows it: the icons of the programs, the portable version and the browser extension, and the images of the installer. Change it
+there, run it and commit the files. The animated one of the about and the welcome window is drawn in `Views/AnimatedLogo.xaml(.cs)`.
+The files keep their Greenshot names. The small sizes are drawn on their own: show the icon with `AppIcon` (WPF) or
+`GreenshotResources.GetGreenshotIcon(pixelSize)`, so it isn't reduced from a larger one.
+
 ## Kept from Greenshot
 
 So changes of Greenshot can still be merged: the project folders, namespaces and libraries (`Greenshot.Base.dll`, `Greenshot.Plugin.*`), the names of the ini and language files, and the `.greenshot` format. Also the copyright notices, the license and the credits. The other documents here say Greenshot where TypicalShot behaves the same.
@@ -24,6 +32,5 @@ So changes of Greenshot can still be merged: the project folders, namespaces and
 ## Not there yet
 
 - **Updates**: TypicalShot has no update feed, `UpdateService` doesn't check. The feed of Greenshot would offer Greenshot as an update.
-- **Icon and logo**: still the ones of Greenshot. They are trademarks (see README.md), replace them before TypicalShot is given to others.
 - **Recipe catalog**: the Install button on getgreenshot.org opens a `greenshot:` link, so it reaches Greenshot.
 - **Browser extension**: still registered as `org.greenshot.proxy`, which the extension asks for. No installer includes it.

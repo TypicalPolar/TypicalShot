@@ -44,7 +44,10 @@ namespace Greenshot.Notifications
     {
         private static readonly ILog Log = LogManager.GetLogger(typeof(NotificationIcons));
 
-        private static string IconDirectory => Path.Combine(GreenshotEnvironment.LocalDataDirectory, "Notifications", "Icons");
+        /// <summary>
+        /// The files are kept: when our own icons change, another name makes them again
+        /// </summary>
+        private static string IconDirectory => Path.Combine(GreenshotEnvironment.LocalDataDirectory, "Notifications", "Icons2");
 
         /// <summary>
         /// The icon files of the destinations, by the icon key of the destination

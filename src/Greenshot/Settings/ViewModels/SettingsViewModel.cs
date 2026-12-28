@@ -200,38 +200,7 @@ namespace Greenshot.Settings.ViewModels
 
         public ObservableCollection<ClipboardFormatViewModel> ClipboardFormats { get; private set; }
 
-        private static ImageSource _greenshotIconSource;
-
-        public static ImageSource GetGreenshotIconSource()
-        {
-            if (_greenshotIconSource != null)
-            {
-                return _greenshotIconSource;
-            }
-
-            try
-            {
-                using (var icon = GreenshotResources.GetGreenshotIcon())
-                {
-                    if (icon != null)
-                    {
-                        _greenshotIconSource = Imaging.CreateBitmapSourceFromHIcon(
-                            icon.Handle,
-                            Int32Rect.Empty,
-                            BitmapSizeOptions.FromEmptyOptions());
-                        _greenshotIconSource.Freeze();
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Log.Warn("Failed to load TypicalShot icon source", ex);
-            }
-
-            return _greenshotIconSource;
-        }
-
-        public ImageSource WindowIcon => GetGreenshotIconSource();
+        public ImageSource WindowIcon => AppIcon.CreateWindowIcon();
 
         public bool IsExpertTabVisible => !CoreConfiguration.HideExpertSettings;
 

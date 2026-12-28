@@ -31,6 +31,7 @@ using System.Windows.Threading;
 using Dapplo.Ini;
 using Dapplo.Windows.Common.Structs;
 using Greenshot.Base.Core;
+using Greenshot.Base.Wpf;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Plugin;
 using Greenshot.Editor.Configuration;
@@ -69,7 +70,7 @@ namespace Greenshot.Editor.Views
             InitializeComponent();
             try
             {
-                Icon = ImageHelper.ToBitmapSource(GreenshotResources.GetGreenshotIcon());
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch (Exception ex)
             {

@@ -52,7 +52,7 @@ namespace Greenshot.Base.Wpf.Views
             SizeToContent = SizeToContent.Height;
             try
             {
-                Icon = ImageHelper.ToBitmapSource(GreenshotResources.GetGreenshotIcon());
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch
             {

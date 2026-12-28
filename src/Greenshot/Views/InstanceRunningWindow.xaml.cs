@@ -45,7 +45,7 @@ namespace Greenshot.Views
 
             try
             {
-                Icon = GreenshotResources.GetGreenshotIcon()?.ToBitmapSource();
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch
             {

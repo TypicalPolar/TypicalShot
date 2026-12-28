@@ -23,6 +23,7 @@ using System;
 using System.Windows;
 using System.Windows.Interop;
 using Greenshot.Base.Core;
+using Greenshot.Base.Wpf;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Threading;
 using Greenshot.Settings.ViewModels;
@@ -48,7 +49,7 @@ namespace Greenshot.Settings.Views
             DataContext = _viewModel;
             try
             {
-                Icon = ImageHelper.ToBitmapSource(GreenshotResources.GetGreenshotIcon());
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch (Exception ex)
             {

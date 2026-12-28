@@ -201,9 +201,10 @@ namespace Greenshot.Base.Wpf
 
             // The sub menu has a window of its own: from there the visual tree doesn't lead to the item
             var element = args.OriginalSource as DependencyObject;
-            while (element is Visual && !(element is MenuItem))
+            while (element != null && !(element is MenuItem))
             {
-                element = VisualTreeHelper.GetParent(element);
+                // Over a text with an access key the mouse is on a run of the text, which is only in the logical tree
+                element = element is Visual ? VisualTreeHelper.GetParent(element) : LogicalTreeHelper.GetParent(element);
             }
 
             return ReferenceEquals(element, item);
@@ -317,6 +318,11 @@ namespace Greenshot.Base.Wpf
                 Height = IconSize,
                 Stretch = Stretch.Uniform
             };
+            if (AppIcon.IsAppIcon(source))
+            {
+                AppIcon.Attach(image);
+                source = image.Source;
+            }
             // Our icons are pixel art, mostly 16 px: enlarged they keep hard edges (sharp at 24 px too, where a smooth
             // scaling mixes every other pixel), only bigger pictures are scaled smoothly
             bool enlarged = source is BitmapSource bitmap && Math.Max(bitmap.PixelWidth, bitmap.PixelHeight) <= IconSize;

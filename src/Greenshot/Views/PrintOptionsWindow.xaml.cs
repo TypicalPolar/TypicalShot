@@ -24,6 +24,7 @@ using System.Windows;
 using System.Windows.Interop;
 using Dapplo.Ini;
 using Greenshot.Base.Core;
+using Greenshot.Base.Wpf;
 using log4net;
 
 namespace Greenshot.Views
@@ -39,7 +40,7 @@ namespace Greenshot.Views
             InitializeComponent();
             try
             {
-                Icon = ImageHelper.ToBitmapSource(GreenshotResources.GetGreenshotIcon());
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch (Exception ex)
             {

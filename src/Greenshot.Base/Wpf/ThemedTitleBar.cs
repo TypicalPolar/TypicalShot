@@ -90,7 +90,6 @@ namespace Greenshot.Base.Wpf
         private readonly Button _maximizeButton;
         private readonly Button _closeButton;
         // Without an icon of its own, Windows shows the icon of the exe in the title bar: this one does the same
-        private static readonly Lazy<ImageSource> ApplicationIcon = new Lazy<ImageSource>(LoadApplicationIcon);
         private static readonly DependencyPropertyDescriptor WindowTitleDescriptor = DependencyPropertyDescriptor.FromProperty(Window.TitleProperty, typeof(Window));
         private static readonly DependencyPropertyDescriptor WindowIconDescriptor = DependencyPropertyDescriptor.FromProperty(Window.IconProperty, typeof(Window));
         private static readonly DependencyPropertyDescriptor WindowResizeModeDescriptor = DependencyPropertyDescriptor.FromProperty(Window.ResizeModeProperty, typeof(Window));
@@ -382,9 +381,18 @@ namespace Greenshot.Base.Wpf
         private void UpdateTitle()
         {
             _titleText.Text = Title ?? _window?.Title;
-            var icon = Icon ?? _window?.Icon ?? ApplicationIcon.Value;
-            _iconImage.Source = icon;
+            var icon = Icon ?? _window?.Icon ?? AppIcon.Small;
+            _iconImage.Source = AppIcon.Fit(icon, this, _iconImage.Width);
             _iconImage.Visibility = icon == null ? Visibility.Collapsed : Visibility.Visible;
+        }
+
+        /// <summary>
+        /// The icon has its own image for each size
+        /// </summary>
+        protected override void OnDpiChanged(DpiScale oldDpi, DpiScale newDpi)
+        {
+            base.OnDpiChanged(oldDpi, newDpi);
+            UpdateTitle();
         }
 
         private void UpdateThemeToggle()
@@ -467,27 +475,6 @@ namespace Greenshot.Base.Wpf
             _maximizeButton.Content = maximized ? RestoreGlyph : MaximizeGlyph;
             BindName(_maximizeButton, maximized ? nameof(ICoreLanguage.AccessibleRestore) : nameof(ICoreLanguage.AccessibleMaximize));
             _closeButton.Visibility = ShowClose ? Visibility.Visible : Visibility.Collapsed;
-        }
-
-        private static ImageSource LoadApplicationIcon()
-        {
-            try
-            {
-                using var icon = System.Drawing.Icon.ExtractAssociatedIcon(System.Reflection.Assembly.GetEntryAssembly()?.Location ?? string.Empty);
-                if (icon == null)
-                {
-                    return null;
-                }
-
-                var source = System.Windows.Interop.Imaging.CreateBitmapSourceFromHIcon(icon.Handle, Int32Rect.Empty, System.Windows.Media.Imaging.BitmapSizeOptions.FromEmptyOptions());
-                source.Freeze();
-                return source;
-            }
-            catch
-            {
-                // No entry assembly (e.g. tests) or no icon: no icon in the title bar
-                return null;
-            }
         }
 
         /// <summary>

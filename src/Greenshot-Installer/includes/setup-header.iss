@@ -55,9 +55,8 @@ VersionInfoProductName={#AppDisplayName}
 VersionInfoProductTextVersion={#VersionEnhanced}
 VersionInfoTextVersion={#VersionEnhanced}
 VersionInfoVersion={#Version}
-; Reference a bitmap, max size 164x314
-WizardImageFile=installer-large.bmp
-; Reference a bitmap, max size 55x58
-WizardSmallImageFile=installer-small.bmp
+; Made by icons/applicationIcon/Make-Icons.ps1, one for each scaling of Windows
+WizardImageFile=wizard\pane-*.png
+WizardSmallImageFile=wizard\small-*.png
 WizardStyle=modern
 UninstallDisplayName={#AppDisplayName}

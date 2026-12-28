@@ -71,7 +71,8 @@ namespace Greenshot.Shell
                 // The constructor adds the icon without icon and tooltip, Windows 11 (26200) never shows such an icon.
                 // Removed here, it is added again with both when the shell sets Visible.
                 Visibility = Visibility.Collapsed,
-                Icon = GreenshotResources.GetGreenshotIcon(),
+                // In the size of the tray, else Windows reduces a larger one
+                Icon = GreenshotResources.GetGreenshotIcon(System.Windows.Forms.SystemInformation.SmallIconSize.Width),
                 // Our own menu on a right click, see OnPreviewTrayContextMenuOpen
                 MenuActivation = PopupActivationMode.RightClick,
                 // The left click is handled here: it waits for a double click only when a double click runs something

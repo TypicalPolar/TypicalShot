@@ -49,13 +49,7 @@ public static class CollageIcons
     /// <summary>
     /// The icon of the editor destination
     /// </summary>
-    public static ImageSource OpenInEditor { get; } = Load(() =>
-    {
-        using var icon = GreenshotResources.GetGreenshotIcon();
-        using var small = new System.Drawing.Icon(icon, 16, 16);
-        using var bitmap = small.ToBitmap();
-        return ThemedMenu.ToImageSource(bitmap);
-    });
+    public static ImageSource OpenInEditor { get; } = Load(() => AppIcon.Small);
 
     /// <summary>
     /// The icon of the file destinations

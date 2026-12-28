@@ -48,7 +48,7 @@ used, when
 * the registration fails, or
 * Windows can't show Greenshot's toasts at all (`NotificationSetting.DisabledByManifest`).
 
-Otherwise it writes the icon of the toasts (`%LocalAppData%\Greenshot\greenshot.png`) and registers Greenshot
+Otherwise it writes the icon of the toasts (`%LocalAppData%\TypicalShot\typicalshot.png`) and registers Greenshot
 (`DesktopToasts.Register` in `Greenshot.Base/Native/Toasts`), each time Greenshot starts:
 
 | Registry (HKCU) | Value |

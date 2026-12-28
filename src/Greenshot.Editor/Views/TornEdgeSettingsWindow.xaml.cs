@@ -25,6 +25,7 @@ using System.Windows.Input;
 using System.Windows.Interop;
 using Dapplo.Windows.Common.Structs;
 using Greenshot.Base.Core;
+using Greenshot.Base.Wpf;
 using Greenshot.Base.Effects;
 using log4net;
 
@@ -62,7 +63,7 @@ namespace Greenshot.Editor.Views
 
             try
             {
-                Icon = ImageHelper.ToBitmapSource(GreenshotResources.GetGreenshotIcon());
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch (Exception ex)
             {

@@ -47,7 +47,7 @@
             <!-- Main Content -->
             <Grid Grid.Row="1" Margin="24,10,24,16">
                 <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/> <!-- Header Section with Animated G Logo -->
+                    <RowDefinition Height="Auto"/> <!-- Header Section with Animated Logo -->
                     <RowDefinition Height="Auto"/> <!-- License Card -->
                     <RowDefinition Height="Auto"/> <!-- Links & Credits Card -->
                 </Grid.RowDefinitions>

@@ -140,6 +140,39 @@ namespace Greenshot.Tests.Wpf
             });
         }
 
+        /// <summary>
+        /// With an access key the text has several runs: the mouse is on a run then, which isn't in the visual tree
+        /// </summary>
+        [Fact]
+        public void LeftClick_OnTheTextWithAnAccessKey_UsesTheDestinationItself()
+        {
+            var destination = new StubDestination(false);
+            RunOnSta(() =>
+            {
+                var clicked = new List<IDestination>();
+                var item = DestinationPicker.CreateItem(destination, null, clicked.Add, true);
+                item.Header = new AccessText { Text = "S_tub" };
+                var menu = ThemedMenu.CreateContextMenu();
+                menu.StaysOpen = true;
+                menu.Items.Add(item);
+                menu.IsOpen = true;
+                Pump(() => false, 300);
+
+                var text = (AccessText)item.Header;
+                var run = Enumerable.Range(1, (int)text.ActualWidth - 1)
+                    .Select(x => text.InputHitTest(new Point(x, text.ActualHeight / 2)))
+                    .OfType<System.Windows.Documents.Run>().First();
+                run.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = Mouse.PreviewMouseDownEvent });
+                run.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, 0, MouseButton.Left) { RoutedEvent = Mouse.PreviewMouseUpEvent });
+                Pump(() => clicked.Count > 0, 2000);
+
+                bool isOpen = menu.IsOpen;
+                menu.IsOpen = false;
+                Assert.Same(destination, Assert.Single(clicked));
+                Assert.False(isOpen);
+            });
+        }
+
         [Fact]
         public void ShowAsync_LeftClickOnTheItem_PicksIt_EscapeStillDeclines()
         {

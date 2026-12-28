@@ -41,7 +41,7 @@ using Greenshot.Base.Languages;
 namespace Greenshot.Views
 {
     /// <summary>
-    /// Modern WPF About window with the themed title bar, dark/light mode support, runtime translation updates, and XAML animations matching g.svg specification.
+    /// Modern WPF About window with the themed title bar, dark/light mode support, runtime translation updates, and XAML animations matching Greenshot.svg specification.
     /// </summary>
     public partial class AboutWindow : Window, INotifyPropertyChanged
     {
@@ -102,18 +102,10 @@ namespace Greenshot.Views
         {
             InitializeComponent();
 
-            // Load window "G" icon
             try
             {
-                using var gIcon = GreenshotResources.GetGreenshotIcon();
-                if (gIcon != null)
-                {
-                    WindowIconSource = Imaging.CreateBitmapSourceFromHIcon(
-                        gIcon.Handle,
-                        Int32Rect.Empty,
-                        BitmapSizeOptions.FromEmptyOptions());
-                    Icon = WindowIconSource;
-                }
+                WindowIconSource = AppIcon.CreateWindowIcon();
+                Icon = WindowIconSource;
             }
             catch (Exception ex)
             {
