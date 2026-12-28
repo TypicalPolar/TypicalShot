@@ -6,12 +6,15 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/SettingsStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <StackPanel Margin="8">
-        <CheckBox IsChecked="{Binding ScanOnCapture}"
-                  Content="{wpf:Text Core.ZxingScanScreenCaptures}"/>
-    </StackPanel>
+    <GroupBox>
+        <wpf:RowsPanel>
+            <CheckBox IsChecked="{Binding ScanOnCapture}"
+                      Content="{wpf:Text Core.ZxingScanScreenCaptures}"/>
+        </wpf:RowsPanel>
+    </GroupBox>
 </UserControl>

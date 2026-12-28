@@ -12,6 +12,11 @@ Based on Greenshot 1.4.577.
 - TypicalShot has its own name, installer, settings, start with Windows and links, so it is installed and runs next to Greenshot (see [typicalshot.md](../vNext/typicalshot.md))
 - It has its own version. The About window and the bug report also show the Greenshot version it is based on
 
+**A look of its own, starting with the settings**
+- TypicalShot has its own colors, dark and light, in all its windows, instead of the accent color of Windows
+- The settings have their pages in a list with icons on the left, the options in groups with a switch for everything which is on or off
+- The Plugins page shows a card for each plugin with what it does, enabled and disabled ones apart. *Options* opens the settings of a plugin
+
 **Send to T3 Code, as image or as text**
 - Two new destinations add a capture, or the text the OCR finds in it, to the message box of a T3 Code thread. The text is shown first, to correct, send or discard it
 - Pick the thread in a list with search, or start a new thread in a project. The message waits in T3 Code until you send it (see [t3-code.md](../vNext/t3-code.md))

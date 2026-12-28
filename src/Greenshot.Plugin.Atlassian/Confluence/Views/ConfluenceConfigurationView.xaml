@@ -8,48 +8,31 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/SettingsStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-
-
-
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <StackPanel Margin="8">
-        <CheckBox IsChecked="{Binding IncludePersonSpaces}" Content="{wpf:Text Confluence.IncludePersonSpaces}"/>
-        <CheckBox IsChecked="{Binding OpenPageAfterUpload}" Content="{wpf:Text Confluence.OpenPageAfterUpload}"/>
-        <CheckBox IsChecked="{Binding CopyWikiMarkupForImageToClipboard}" Content="{wpf:Text Confluence.CopyWikimarkup}"/>
-
-        <Grid Margin="0,8,0,4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Label Grid.Column="0" Content="{wpf:Text Confluence.LabelUrl}" Target="{Binding ElementName=UrlTextBox}"/>
-            <TextBox x:Name="UrlTextBox" Grid.Column="1" Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"/>
-        </Grid>
-
-        <Grid Margin="0,4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Label Grid.Column="0" Content="{wpf:Text Confluence.LabelTimeout}" Target="{Binding ElementName=TimeoutTextBox}"/>
-            <TextBox x:Name="TimeoutTextBox" Grid.Column="1" Text="{Binding Timeout, UpdateSourceTrigger=PropertyChanged}"/>
-        </Grid>
-
-        <Grid Margin="0,4">
-            <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="100"/>
-                <ColumnDefinition Width="*"/>
-            </Grid.ColumnDefinitions>
-            <Label Grid.Column="0" Content="{wpf:Text Confluence.UploadFormat}" Target="{Binding ElementName=UploadFormatCombo}"/>
-            <ComboBox x:Name="UploadFormatCombo" Grid.Column="1"
-                      DisplayMemberPath="DisplayNameWithPreferredExtension"
-                      SelectedValuePath="Id"
-                      SelectedValue="{Binding UploadFormat, Mode=TwoWay}"/>
-        </Grid>
-
-        <views:ServerAccountView x:Name="AccountView" Margin="0,12,0,0"/>
+    <StackPanel>
+        <GroupBox Header="{wpf:Text Confluence.PluginSettings}">
+            <wpf:RowsPanel>
+                <wpf:SettingRow Header="{wpf:Text Confluence.LabelUrl}">
+                    <TextBox x:Name="UrlTextBox" Width="260" Text="{Binding Url, UpdateSourceTrigger=PropertyChanged}"/>
+                </wpf:SettingRow>
+                <wpf:SettingRow Header="{wpf:Text Confluence.LabelTimeout}">
+                    <TextBox x:Name="TimeoutTextBox" Width="90" Text="{Binding Timeout, UpdateSourceTrigger=PropertyChanged}"/>
+                </wpf:SettingRow>
+                <wpf:SettingRow Header="{wpf:Text Confluence.UploadFormat}">
+                    <ComboBox x:Name="UploadFormatCombo" Width="200"
+                              DisplayMemberPath="DisplayNameWithPreferredExtension"
+                              SelectedValuePath="Id"
+                              SelectedValue="{Binding UploadFormat, Mode=TwoWay}"/>
+                </wpf:SettingRow>
+                <CheckBox IsChecked="{Binding IncludePersonSpaces}" Content="{wpf:Text Confluence.IncludePersonSpaces}"/>
+                <CheckBox IsChecked="{Binding OpenPageAfterUpload}" Content="{wpf:Text Confluence.OpenPageAfterUpload}"/>
+                <CheckBox IsChecked="{Binding CopyWikiMarkupForImageToClipboard}" Content="{wpf:Text Confluence.CopyWikimarkup}"/>
+                <views:ServerAccountView x:Name="AccountView" Margin="0,10"/>
+            </wpf:RowsPanel>
+        </GroupBox>
     </StackPanel>
 </UserControl>

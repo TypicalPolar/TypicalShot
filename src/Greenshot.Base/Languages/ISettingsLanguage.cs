@@ -367,6 +367,121 @@ namespace Greenshot.Base.Languages
         string PluginOff { get; }
 
         /// <summary>
+        /// Enabled ({0})
+        /// </summary>
+        string PluginsEnabled { get; }
+
+        /// <summary>
+        /// Disabled ({0})
+        /// </summary>
+        string PluginsDisabled { get; }
+
+        /// <summary>
+        /// Options
+        /// </summary>
+        string PluginsOptions { get; }
+
+        /// <summary>
+        /// Options of {0}
+        /// </summary>
+        string PluginsOptionsOf { get; }
+
+        /// <summary>
+        /// All plugins
+        /// </summary>
+        string PluginsAll { get; }
+
+        /// <summary>
+        /// Custom uploader
+        /// </summary>
+        string PluginNameCustomuploader { get; }
+
+        /// <summary>
+        /// External command
+        /// </summary>
+        string PluginNameExternalcommand { get; }
+
+        /// <summary>
+        /// Recipe editor
+        /// </summary>
+        string PluginNameRecipeeditor { get; }
+
+        /// <summary>
+        /// Stamps
+        /// </summary>
+        string PluginNameStamps { get; }
+
+        /// <summary>
+        /// Send captures to Jira and Confluence.
+        /// </summary>
+        string PluginDescriptionAtlassian { get; }
+
+        /// <summary>
+        /// Upload captures to Box.
+        /// </summary>
+        string PluginDescriptionBox { get; }
+
+        /// <summary>
+        /// Combine several captures into one image.
+        /// </summary>
+        string PluginDescriptionCollage { get; }
+
+        /// <summary>
+        /// Upload to your own server or service.
+        /// </summary>
+        string PluginDescriptionCustomuploader { get; }
+
+        /// <summary>
+        /// Upload captures to Dropbox.
+        /// </summary>
+        string PluginDescriptionDropbox { get; }
+
+        /// <summary>
+        /// Open captures in another program.
+        /// </summary>
+        string PluginDescriptionExternalcommand { get; }
+
+        /// <summary>
+        /// Draw on the screen while presenting.
+        /// </summary>
+        string PluginDescriptionGreenboard { get; }
+
+        /// <summary>
+        /// Send captures to Word, Excel, PowerPoint and Outlook.
+        /// </summary>
+        string PluginDescriptionOffice { get; }
+
+        /// <summary>
+        /// Save captures as a PDF file.
+        /// </summary>
+        string PluginDescriptionPdf { get; }
+
+        /// <summary>
+        /// Read the text in a capture.
+        /// </summary>
+        string PluginDescriptionRapidocr { get; }
+
+        /// <summary>
+        /// Build your own capture steps.
+        /// </summary>
+        string PluginDescriptionRecipeeditor { get; }
+
+        /// <summary>
+        /// Insert small images into a capture.
+        /// </summary>
+        string PluginDescriptionStamps { get; }
+
+        /// <summary>
+        /// Send captures to a T3 Code thread.
+        /// </summary>
+        string PluginDescriptionT3code { get; }
+
+        /// <summary>
+        /// Read QR codes and barcodes.
+        /// </summary>
+        string PluginDescriptionZxing { get; }
+
+        /// <summary>
         /// Not installed
         /// </summary>
         string PluginNotInstalled { get; }

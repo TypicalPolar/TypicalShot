@@ -7,15 +7,16 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/SettingsStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         <wpf:FixedToEnabledConverter x:Key="FixedToEnabledConverter"/>
         <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
         <!-- A row of a list: a card with a border -->
         <Style x:Key="EntryRowStyle" TargetType="Border">
             <Setter Property="Background" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=TextBoxBackgroundBrush}"/>
-            <Setter Property="BorderBrush" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BorderBrush}"/>
+            <Setter Property="BorderBrush" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=CardBorder}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="CornerRadius" Value="4"/>
+            <Setter Property="CornerRadius" Value="6"/>
             <Setter Property="Padding" Value="10,6"/>
             <Setter Property="Margin" Value="0,0,0,4"/>
         </Style>
@@ -23,19 +24,18 @@
         </ResourceDictionary>
     </UserControl.Resources>
     <ScrollViewer Style="{DynamicResource ThemedScrollViewer}" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
-        <StackPanel>
+        <StackPanel Style="{StaticResource SettingsPageStyle}">
             <!-- The master switch, and whether typicalshot-mcp.exe is there -->
             <GroupBox Header="{wpf:Text Settings.AitoolsAccess}">
-                <StackPanel>
-                    <CheckBox IsChecked="{Binding AiToolsEnabled, Mode=TwoWay}"
+                <StackPanel Margin="0,0,0,10">
+                    <CheckBox IsChecked="{Binding AiToolsEnabled, Mode=TwoWay}" AutomationProperties.Name="{wpf:Text Settings.AitoolsEnabled}" AutomationProperties.HelpText="{wpf:Text Settings.AitoolsEnabledDescription}"
                               IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=AiToolsEnabled}">
-                        <TextBlock Text="{wpf:Text Settings.AitoolsEnabled}" FontWeight="SemiBold" TextWrapping="Wrap"
-                                   Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
+                        <StackPanel>
+                            <TextBlock Text="{wpf:Text Settings.AitoolsEnabled}" FontWeight="SemiBold"/>
+                            <TextBlock Text="{wpf:Text Settings.AitoolsEnabledDescription}" Style="{StaticResource MutedTextStyle}"/>
+                        </StackPanel>
                     </CheckBox>
-                    <TextBlock Text="{wpf:Text Settings.AitoolsEnabledDescription}"
-                               TextWrapping="Wrap" Margin="22,4,0,0" FontSize="{wpf:FontSize 11}"
-                               Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                    <ItemsControl ItemsSource="{Binding McpServers}" Margin="22,10,0,0">
+                    <ItemsControl ItemsSource="{Binding McpServers}" Margin="0,4,0,0">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <Grid Margin="0,0,0,4" ToolTip="{Binding Path}">
@@ -60,14 +60,14 @@
                                     </TextBlock>
                                     <StackPanel Grid.Column="1">
                                         <TextBlock Text="{Binding Text}" TextWrapping="Wrap" Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
-                                        <TextBlock Text="{Binding Path}" FontSize="{wpf:FontSize 11}" TextTrimming="CharacterEllipsis"
+                                        <TextBlock Text="{Binding Path}" FontSize="{wpf:FontSize 11.5}" TextTrimming="CharacterEllipsis"
                                                    Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                                     </StackPanel>
                                 </Grid>
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock Margin="42,0,0,0" TextWrapping="Wrap" FontSize="{wpf:FontSize 11}" Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
+                    <TextBlock Margin="20,0,0,0" TextWrapping="Wrap" FontSize="{wpf:FontSize 11.5}" Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
                         <TextBlock.Style>
                             <Style TargetType="TextBlock">
                                 <Setter Property="Visibility" Value="Collapsed"/>
@@ -80,16 +80,16 @@
                         </TextBlock.Style>
                         <Run Text="{wpf:Text Settings.AitoolsMcpDownload}"/>
                         <Hyperlink NavigateUri="https://github.com/TypicalPolar/TypicalShot/releases" RequestNavigate="McpDownload_RequestNavigate">
-                            <Run Text="github.com/greenshot/greenshot/releases"/>
+                            <Run Text="github.com/TypicalPolar/TypicalShot/releases"/>
                         </Hyperlink>
                     </TextBlock>
                 </StackPanel>
             </GroupBox>
 
             <GroupBox Header="{wpf:Text Settings.AitoolsPrograms}">
-                <StackPanel>
+                <StackPanel Margin="0,10">
                     <TextBlock Text="{wpf:Text Settings.AitoolsAllowed}"
-                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11}"
+                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11.5}"
                                Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                     <TextBlock Text="{wpf:Text Settings.AitoolsNone}"
                                Margin="0,0,0,4" FontStyle="Italic"
@@ -108,9 +108,9 @@
                                         <StackPanel>
                                             <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
-                                            <TextBlock Text="{Binding Path}" FontSize="{wpf:FontSize 11}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"
+                                            <TextBlock Text="{Binding Path}" FontSize="{wpf:FontSize 11.5}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                                            <TextBlock Text="{Binding SignerText}" FontSize="{wpf:FontSize 11}"
+                                            <TextBlock Text="{Binding SignerText}" FontSize="{wpf:FontSize 11.5}"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                                         </StackPanel>
                                         <Button Grid.Column="1" Style="{StaticResource RemoveEntryButtonStyle}" VerticalAlignment="Center" Margin="8,0,0,0"
@@ -128,9 +128,9 @@
             <!-- Programs the user didn't allow in this Greenshot run -->
             <GroupBox Header="{wpf:Text Settings.AitoolsDenied}"
                       Visibility="{Binding HasDeniedAiToolClients, Converter={StaticResource BooleanToVisibilityConverter}}">
-                <StackPanel>
+                <StackPanel Margin="0,10">
                     <TextBlock Text="{wpf:Text Settings.AitoolsDeniedDescription}"
-                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11}"
+                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11.5}"
                                Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                     <ItemsControl ItemsSource="{Binding DeniedAiToolClients}">
                         <ItemsControl.ItemTemplate>
@@ -144,15 +144,15 @@
                                         <StackPanel>
                                             <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
-                                            <TextBlock Text="{Binding Path}" FontSize="{wpf:FontSize 11}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"
+                                            <TextBlock Text="{Binding Path}" FontSize="{wpf:FontSize 11.5}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                                            <TextBlock Text="{Binding SignerText}" FontSize="{wpf:FontSize 11}"
+                                            <TextBlock Text="{Binding SignerText}" FontSize="{wpf:FontSize 11.5}"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
-                                            <Button Content="{wpf:Text Settings.AitoolsDeniedAllow}" Padding="10,2" Margin="0,0,4,0"
+                                            <Button Content="{wpf:Text Settings.AitoolsDeniedAllow}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4" Margin="0,0,4,0"
                                                     Click="AllowDeniedClient_Click"/>
-                                            <Button Content="{wpf:Text Settings.AitoolsDeniedAskagain}" Padding="10,2"
+                                            <Button Content="{wpf:Text Settings.AitoolsDeniedAskagain}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4"
                                                     Click="AskAgainDeniedClient_Click"/>
                                         </StackPanel>
                                     </Grid>
@@ -165,25 +165,23 @@
 
             <!-- The permissions and the excluded applications only act on requests of AI tools: nothing to change while they are off -->
             <GroupBox Header="{wpf:Text Settings.AitoolsPermissions}" IsEnabled="{Binding AiToolsEnabled}">
-                <StackPanel>
-                    <CheckBox IsChecked="{Binding CoreConfiguration.AiToolsAllowRecipeProposals, Mode=TwoWay}"
+                <wpf:RowsPanel>
+                    <CheckBox IsChecked="{Binding CoreConfiguration.AiToolsAllowRecipeProposals, Mode=TwoWay}" AutomationProperties.Name="{wpf:Text Settings.AitoolsProposals}" AutomationProperties.HelpText="{wpf:Text Settings.AitoolsProposalsDescription}"
                               IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=AiToolsAllowRecipeProposals}">
-                        <TextBlock Text="{wpf:Text Settings.AitoolsProposals}" TextWrapping="Wrap" Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
+                        <StackPanel>
+                            <TextBlock Text="{wpf:Text Settings.AitoolsProposals}"/>
+                            <TextBlock Text="{wpf:Text Settings.AitoolsProposalsDescription}" Style="{StaticResource MutedTextStyle}"/>
+                        </StackPanel>
                     </CheckBox>
-                    <TextBlock Text="{wpf:Text Settings.AitoolsProposalsDescription}"
-                               TextWrapping="Wrap" Margin="22,2,0,8" FontSize="{wpf:FontSize 11}"
-                               Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                     <CheckBox IsChecked="{Binding CoreConfiguration.AiToolsNotifyOnCapture, Mode=TwoWay}"
-                              IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=AiToolsNotifyOnCapture}">
-                        <TextBlock Text="{wpf:Text Settings.AitoolsNotify}" TextWrapping="Wrap" Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
-                    </CheckBox>
-                </StackPanel>
+                              IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=AiToolsNotifyOnCapture}" Content="{wpf:Text Settings.AitoolsNotify}"/>
+                </wpf:RowsPanel>
             </GroupBox>
 
             <GroupBox Header="{wpf:Text Settings.AitoolsExcluded}" IsEnabled="{Binding AiToolsEnabled}">
-                <StackPanel IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=AiToolsExcludedProcesses}">
+                <StackPanel Margin="0,10" IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=AiToolsExcludedProcesses}">
                     <TextBlock Text="{wpf:Text Settings.AitoolsExcludedDescription}"
-                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11}"
+                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11.5}"
                                Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                     <ItemsControl ItemsSource="{Binding AiToolsExcludedProcesses}">
                         <ItemsControl.ItemsPanel>
@@ -214,7 +212,7 @@
                                  AutomationProperties.Name="{wpf:Text Settings.AitoolsExcluded}"
                                  ToolTip="{wpf:Text Settings.AitoolsExcludedAddTooltip}"
                                  KeyDown="NewExcludedProcess_KeyDown"/>
-                        <Button Grid.Column="1" Content="{wpf:Text Settings.AitoolsAdd}" Margin="8,0,0,0" Padding="12,3" MinWidth="80"
+                        <Button Grid.Column="1" Content="{wpf:Text Settings.AitoolsAdd}" Margin="8,0,0,0" Style="{StaticResource SecondaryButtonStyle}" MinWidth="80"
                                 Click="AddExcludedProcess_Click"/>
                     </Grid>
                 </StackPanel>
@@ -222,9 +220,9 @@
 
             <!-- Recipes from files and their approval (also those written by AI tools) -->
             <GroupBox Header="{wpf:Text Settings.Recipeapprovals}">
-                <StackPanel>
+                <StackPanel Margin="0,10">
                     <TextBlock Text="{wpf:Text Settings.RecipeapprovalsDescription}"
-                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11}"
+                               TextWrapping="Wrap" Margin="0,0,0,8" FontSize="{wpf:FontSize 11.5}"
                                Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                     <ItemsControl ItemsSource="{Binding ApprovedRecipes}">
                         <ItemsControl.ItemTemplate>
@@ -243,15 +241,15 @@
                                         <StackPanel Grid.Column="1" VerticalAlignment="Center">
                                             <TextBlock Text="{Binding Title}" FontWeight="SemiBold"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
-                                            <TextBlock Text="{Binding Subtitle}" FontSize="{wpf:FontSize 11}" TextWrapping="Wrap"
+                                            <TextBlock Text="{Binding Subtitle}" FontSize="{wpf:FontSize 11.5}" TextWrapping="Wrap"
                                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
                                         </StackPanel>
                                         <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0,0,0">
-                                            <Button Content="{wpf:Text Settings.RecipeapprovalsDetails}" Padding="10,2" Margin="0,0,4,0"
+                                            <Button Content="{wpf:Text Settings.RecipeapprovalsDetails}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4" Margin="0,0,4,0"
                                                     Click="ShowRecipeDetails_Click"/>
-                                            <Button Content="{wpf:Text Settings.RecipeapprovalsReview}" Padding="10,2" Margin="0,0,4,0"
+                                            <Button Content="{wpf:Text Settings.RecipeapprovalsReview}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4" Margin="0,0,4,0"
                                                     Click="ReviewRecipeApproval_Click"/>
-                                            <Button Content="{wpf:Text Settings.RecipeapprovalsRevoke}" Padding="10,2"
+                                            <Button Content="{wpf:Text Settings.RecipeapprovalsRevoke}" Style="{StaticResource SecondaryButtonStyle}" Padding="10,4"
                                                     Click="RevokeRecipeApproval_Click"/>
                                         </StackPanel>
                                     </Grid>

@@ -66,6 +66,8 @@ The Jira upload window (`Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.
 - **`ThemeManager.Instance`** has the brushes of the current theme (`BackgroundBrush`, `ForegroundBrush`, `MutedBrush`, `BorderBrush`,
   `ControlBackgroundBrush`, `TextBoxBackgroundBrush`, `AccentBrush`, `WarningBrush`, `ErrorBrush`, ...) and raises `PropertyChanged` when the
   theme changes. Bind to them, never write a color into the XAML, or the window breaks in the dark theme.
+- **The colors are TypicalShot's own** (`ThemePalette`): navy with a teal accent, not the accent color of Windows. `DividerBrush` is the line
+  between rows, `TintBrush` the background of the selected entry. `ThemePaletteTests` checks that the texts stay readable.
 - **`ThemeScope.Theme`** is what the shared styles bind to: an inherited value, `ThemeManager.Instance` unless an element above sets a
   `ThemePalette` (the panel area of the editor sets the editor palette). Both have the same brush names, so
   `{Binding Path=(wpf:ThemeScope.Theme).ForegroundBrush, RelativeSource={RelativeSource Self}}` gives the right color in a window
@@ -99,6 +101,7 @@ looks the same and a change of the design is made in one place. Merge the dictio
 | `ScrollBarStyles.xaml`, `GroupBoxStyles.xaml`, `TabStyles.xaml`, `SliderStyles.xaml`, `FocusStyles.xaml` | The default look of scroll bars (also the corner of a `ScrollViewer`), group boxes, tabs and sliders; `GreenshotFocusVisual` for a focus frame. |
 | `ButtonStyles.xaml` | `PrimaryButtonStyle` (the main action, e.g. OK), `SecondaryButtonStyle` (the other actions, e.g. Cancel), `WarnButtonStyle`, `ErrorButtonStyle` (strong red, destructive), `LightErrorButtonStyle` (a lighter delete), text-only buttons `PrimaryTextButtonStyle`, `SecondaryTextButtonStyle`, `LinkTextButtonStyle`, `ToolboxButtonStyle`, `PaletteSwatchStyle`, `DefaultRadioButtonStyle`, `FilterChipRadioButtonStyle`, and the caption buttons `TitleBarButtonStyle`, `TitleCloseButtonStyle`. |
 | `ComboBoxStyles.xaml` | `DefaultComboBoxStyle`, the default style of every `ComboBox` in a window which merges it; with `IsEditable="True"` the box takes typing and the list offers values. |
+| `SettingsStyles.xaml` | The look of a settings page, merged after `GreenshotStyles.xaml` and only there: a `CheckBox` is a row with a switch, `GroupBox` a surface for rows, and `PageListTabControlStyle` a list of pages on the left. |
 | `CheckBoxStyles.xaml` | `GreenshotCheckBoxStyle`, also the default style of every `CheckBox` in a window which merges it. |
 | `ExpanderStyles.xaml` | `ExpanderStyle`: a header with an arrow which turns when the content is shown (settings groups, error details). |
 | `ListViewStyles.xaml` | `ThemeListView`, `ThemeListViewItem`, `ThemeGridViewColumnHeader`; `ThemeListBox` and `ThemeListBoxItem` for a list without columns, e.g. tiles in a `WrapPanel`. |
@@ -202,6 +205,23 @@ The settings window is `Greenshot/Settings/Views/SettingsWindow.xaml` with `Sett
 <ComboBox IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=Language}"/>
 ```
 
+A page is a `StackPanel` with `SettingsPageStyle`. Each group is a `GroupBox` with a `wpf:RowsPanel`, which draws the lines between its rows:
+
+```xaml
+<GroupBox Header="{wpf:Text Settings.Editor}">
+    <wpf:RowsPanel>
+        <wpf:SettingRow Header="{wpf:Text Settings.Language}"><ComboBox .../></wpf:SettingRow>
+        <CheckBox Content="{wpf:Text Settings.CheckForUpdates}" .../>
+        <!-- depends on the row above: indented, the line too -->
+        <wpf:SettingRow Margin="18,0,0,0" Header="{wpf:Text Settings.CheckInterval}"><TextBox .../></wpf:SettingRow>
+    </wpf:RowsPanel>
+</GroupBox>
+```
+
+`SettingRow` gives its control the header as name for a screen reader. A tab gets its icon with `wpf:PageList.Symbol` (see
+[icons.md](icons.md)). To look at a change, set `GREENSHOT_SETTINGS_PREVIEW` to a folder and run
+`SettingsWindowTests.SettingsWindow_EveryPage_IsShown`: it saves every page as a picture, dark and light.
+
 - `FixedToEnabledConverter` (in `IniValueConverter.cs`) disables a control whose value is fixed; the parameter is the property name.
 - The expert settings on the Expert tab are only enabled with `ExpertModeEnabled` (the check box above them). `ExpertVisibilityConverter` hides a single control
   outside the expert mode, `InverseBooleanConverter` inverts a boolean.
@@ -230,9 +250,9 @@ public void ConfigureServices(IPluginServices services)
 }
 ```
 
-The settings window shows the view (a `UserControl`, e.g. `JiraConfigurationView`) on the plugins page, bound to the view model
+The settings window shows the view (a `UserControl`, e.g. `JiraConfigurationView`) on the plugins page behind *Options* on the card of the plugin, bound to the view model
 `CreateSettingsViewModel` returns, here the configuration section itself. Returned sections are swapped for their drafts, so OK
-applies them and Cancel drops them. A view model of its own takes its sections through `services.SettingsSection(section)`
+applies them and Cancel drops them. The name, description and icon on the card come from `PluginCatalog`, so a plugin which is switched off has them too. A view model of its own takes its sections through `services.SettingsSection(section)`
 (e.g. `AtlassianPlugin`), else it would change the live sections.
 
 ## Files of a plugin

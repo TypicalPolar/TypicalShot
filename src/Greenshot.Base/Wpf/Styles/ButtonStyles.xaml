@@ -29,7 +29,7 @@
                             Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="4"
+                            CornerRadius="5"
                             Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
                     </Border>
@@ -346,7 +346,7 @@
                 <ControlTemplate TargetType="Button">
                     <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
                             BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
-                            CornerRadius="4" Padding="{TemplateBinding Padding}">
+                            CornerRadius="5" Padding="{TemplateBinding Padding}">
                         <ContentPresenter HorizontalAlignment="Left" VerticalAlignment="Center"/>
                     </Border>
                     <ControlTemplate.Triggers>
@@ -364,7 +364,7 @@
     <Style x:Key="DefaultRadioButtonStyle" TargetType="{x:Type RadioButton}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource GreenshotFocusVisual}"/>
         <Setter Property="Foreground" Value="{Binding Path=(wpf:ThemeScope.Theme).TextPrimary, RelativeSource={RelativeSource Self}}"/>
-        <Setter Property="FontSize" Value="{wpf:FontSize 11}"/>
+        <Setter Property="FontSize" Value="{wpf:FontSize 12.5}"/>
         <Setter Property="Cursor" Value="Hand"/>
         <Setter Property="VerticalContentAlignment" Value="Center"/>
         <Setter Property="Template">
@@ -379,7 +379,7 @@
                              Width="16" Height="16"
                              CornerRadius="8"
                              Background="{Binding Path=(wpf:ThemeScope.Theme).CardBackground, RelativeSource={RelativeSource Self}}"
-                             BorderBrush="{Binding Path=(wpf:ThemeScope.Theme).CardBorder, RelativeSource={RelativeSource Self}}"
+                             BorderBrush="{Binding Path=(wpf:ThemeScope.Theme).MutedBrush, RelativeSource={RelativeSource Self}}"
                              BorderThickness="1.5"
                              VerticalAlignment="Center"
                              HorizontalAlignment="Center"

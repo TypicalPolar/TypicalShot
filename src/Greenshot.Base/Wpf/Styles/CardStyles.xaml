@@ -6,7 +6,7 @@
         <Setter Property="Background" Value="{Binding Path=(wpf:ThemeScope.Theme).CardBackground, RelativeSource={RelativeSource Self}}"/>
         <Setter Property="BorderBrush" Value="{Binding Path=(wpf:ThemeScope.Theme).CardBorder, RelativeSource={RelativeSource Self}}"/>
         <Setter Property="BorderThickness" Value="1"/>
-        <Setter Property="CornerRadius" Value="6"/>
+        <Setter Property="CornerRadius" Value="9"/>
         <Setter Property="Padding" Value="14"/>
         <Setter Property="Margin" Value="0,0,0,12"/>
     </Style>

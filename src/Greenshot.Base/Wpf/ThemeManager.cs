@@ -34,7 +34,7 @@ using Microsoft.Win32;
 namespace Greenshot.Base.Wpf
 {
     /// <summary>
-    /// Follows the Windows theme: light or dark (or the user's choice in the Theme setting), the accent color and high contrast.
+    /// Follows the Windows theme: light or dark (or the user's choice in the Theme setting) and high contrast. The accent is TypicalShot's own.
     /// WPF windows bind to the brushes here, they change when Windows' settings change.
     /// </summary>
     public class ThemeManager : INotifyPropertyChanged
@@ -52,7 +52,7 @@ namespace Greenshot.Base.Wpf
             nameof(TabItemSelectedBrush), nameof(TitleBarBrush), nameof(AccentBrush), nameof(AccentForegroundBrush), nameof(WarningBrush),
             nameof(ErrorBrush), nameof(ErrorBackground), nameof(ErrorBorder), nameof(WarningForegroundBrush), nameof(DangerBrush),
             nameof(DangerForegroundBrush), nameof(DangerHoverBrush), nameof(DangerPressedBrush), nameof(CardBackground), nameof(CardBorder),
-            nameof(TextPrimary), nameof(TextSecondary)
+            nameof(TextPrimary), nameof(TextSecondary), nameof(DividerBrush), nameof(TintBrush)
         };
 
         // Thread-safe: WPF windows run on several threads, and a second instance would silently lose the subscribers of the first
@@ -64,7 +64,6 @@ namespace Greenshot.Base.Wpf
         private UiTheme _theme = UiTheme.System;
         private volatile UiTheme _appliedTheme = UiTheme.System;
         private ICoreConfiguration _coreConfiguration;
-        private WindowsAccent _accent;
         private WindowsTextScale _textScale;
         private double _textScaleFactor = 1;
 
@@ -73,24 +72,13 @@ namespace Greenshot.Base.Wpf
         public event PropertyChangedEventHandler PropertyChanged;
 
         /// <summary>
-        /// Raised after <see cref="CurrentPalette"/> changed (light/dark, accent color or high contrast), for code-behind which redraws by hand.
+        /// Raised after <see cref="CurrentPalette"/> changed (light/dark or high contrast), for code-behind which redraws by hand.
         /// </summary>
         public event Action PaletteChanged;
 
         private ThemeManager()
         {
             ComboBoxHelper.Initialize();
-            try
-            {
-                _accent = new WindowsAccent();
-                _accent.Changed += OnSystemThemeChanged;
-            }
-            catch (Exception ex)
-            {
-                // No WinRT (e.g. tests on an unusual system): the default accent is used
-                Log.Debug("The Windows accent color isn't available", ex);
-            }
-
             try
             {
                 _textScale = new WindowsTextScale();
@@ -262,6 +250,16 @@ namespace Greenshot.Base.Wpf
 
         public Brush CardBorder => CurrentPalette.CardBorder;
 
+        /// <summary>
+        /// The thin lines between the rows of a group and between the parts of a window
+        /// </summary>
+        public Brush DividerBrush => CurrentPalette.DividerBrush;
+
+        /// <summary>
+        /// A light touch of the accent, e.g. behind the selected page of a list
+        /// </summary>
+        public Brush TintBrush => CurrentPalette.TintBrush;
+
         public Brush TextPrimary => CurrentPalette.TextPrimary;
 
         public Brush TextSecondary => CurrentPalette.TextSecondary;
@@ -341,8 +339,8 @@ namespace Greenshot.Base.Wpf
             }
             else
             {
-                palette = CreatePalette(appsDark);
-                taskbarPalette = systemDark == appsDark ? palette : CreatePalette(systemDark);
+                palette = appsDark ? ThemePalette.Dark : ThemePalette.Light;
+                taskbarPalette = systemDark == appsDark ? palette : systemDark ? ThemePalette.Dark : ThemePalette.Light;
             }
 
             bool wasDark = false;
@@ -416,13 +414,7 @@ namespace Greenshot.Base.Wpf
                 UiTheme.Dark => true,
                 _ => !ReadPersonalizeFlag("AppsUseLightTheme")
             };
-            return current.IsDark == isDark && !current.IsHighContrast ? current : CreatePalette(isDark);
-        }
-
-        private ThemePalette CreatePalette(bool isDark)
-        {
-            var accent = _accent?.GetAccent(isDark) ?? (isDark ? ThemePalette.DefaultDarkAccent : ThemePalette.DefaultLightAccent);
-            return ThemePalette.Create(isDark, accent);
+            return current.IsDark == isDark && !current.IsHighContrast ? current : isDark ? ThemePalette.Dark : ThemePalette.Light;
         }
 
         /// <summary>

@@ -53,6 +53,10 @@ public sealed class GreenBoardSettingsView : UserControl
         {
             Source = new System.Uri("/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml", System.UriKind.Relative)
         });
+        Resources.MergedDictionaries.Add(new ResourceDictionary
+        {
+            Source = new System.Uri("/Greenshot.Base;component/Wpf/Styles/SettingsStyles.xaml", System.UriKind.Relative)
+        });
         var texts = Texts.Get<IGreenBoardLanguage>();
         var editor = new KeyMapEditor(GreenBoardKeys.Actions(texts), GreenBoardKeys.Baselines, configuration.KeyBaseline,
             configuration.KeyOverrides ?? new Dictionary<string, string>());
@@ -62,16 +66,15 @@ public sealed class GreenBoardSettingsView : UserControl
             configuration.KeyBaseline = editor.BaselineId;
             configuration.KeyOverrides = new Dictionary<string, string>(editor.Overrides);
         };
-        var zoomFollows = new CheckBox { Content = texts.SettingZoomFollowsUntilClick, Margin = new Thickness(0, 0, 0, 6) };
+        var zoomFollows = new CheckBox { Content = texts.SettingZoomFollowsUntilClick };
         zoomFollows.SetBinding(ToggleButton.IsCheckedProperty, new Binding(nameof(IGreenBoardConfiguration.ZoomFollowsUntilClick)) { Mode = BindingMode.TwoWay });
-        var zoomMouseMonitor = new CheckBox { Content = texts.SettingZoomMonitorWithMouse, Margin = new Thickness(0, 0, 0, 6) };
+        var zoomMouseMonitor = new CheckBox { Content = texts.SettingZoomMonitorWithMouse };
         zoomMouseMonitor.SetBinding(ToggleButton.IsCheckedProperty, new Binding(nameof(IGreenBoardConfiguration.ZoomMonitorWithMouse)) { Mode = BindingMode.TwoWay });
-        var breakHides = new CheckBox { Content = texts.SettingBreakHides, Margin = new Thickness(0, 0, 0, 6) };
+        var breakHides = new CheckBox { Content = texts.SettingBreakHides };
         breakHides.SetBinding(ToggleButton.IsCheckedProperty, new Binding(nameof(IGreenBoardConfiguration.BreakHidesWhenLeft)) { Mode = BindingMode.TwoWay });
-        var breakMinutes = new TextBox { Width = 60, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var breakMinutes = new TextBox { Width = 60 };
         breakMinutes.SetBinding(TextBox.TextProperty, new Binding(nameof(IGreenBoardConfiguration.BreakMinutes)) { Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged });
-        var breakLabel = new Label { Content = texts.SettingBreakMinutes, Target = breakMinutes, Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Center };
-        var audio = new ComboBox { SelectedValuePath = nameof(ComboBoxItem.Tag), MinWidth = 200, Margin = new Thickness(8, 0, 0, 0) };
+        var audio = new ComboBox { SelectedValuePath = nameof(ComboBoxItem.Tag), Width = 260 };
         foreach (var (source, text) in new[]
                  {
                      (AudioCaptureSource.None, texts.RecordingAudioNone),
@@ -83,10 +86,9 @@ public sealed class GreenBoardSettingsView : UserControl
             audio.Items.Add(new ComboBoxItem { Content = text, Tag = source });
         }
         audio.SetBinding(Selector.SelectedValueProperty, new Binding(nameof(IGreenBoardConfiguration.RecordingAudio)) { Mode = BindingMode.TwoWay });
-        var audioLabel = new Label { Content = texts.SettingRecordingAudio, Target = audio, Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Center };
-        var directory = new TextBox { MinWidth = 260, Margin = new Thickness(8, 0, 0, 0), VerticalAlignment = VerticalAlignment.Center };
+        var directory = new TextBox { Width = 230, VerticalAlignment = VerticalAlignment.Center };
         directory.SetBinding(TextBox.TextProperty, new Binding(nameof(IGreenBoardConfiguration.RecordingDirectory)) { Mode = BindingMode.TwoWay, UpdateSourceTrigger = UpdateSourceTrigger.PropertyChanged });
-        var browse = new Button { Content = "…", ToolTip = texts.RecordingDirectoryBrowse, Padding = new Thickness(8, 0, 8, 0), Margin = new Thickness(4, 0, 0, 0) };
+        var browse = new Button { MinWidth = 0, Content = "…", ToolTip = texts.RecordingDirectoryBrowse, Padding = new Thickness(10, 0, 10, 0), Margin = new Thickness(6, 0, 0, 0) };
         AutomationProperties.SetName(browse, texts.RecordingDirectoryBrowse);
         browse.Click += (_, _) =>
         {
@@ -97,12 +99,12 @@ public sealed class GreenBoardSettingsView : UserControl
             }
         };
         // The animations: turning them on downloads the player (once), cancelling or a failed download turns them off again
-        var animations = new CheckBox { Content = texts.SettingAnimations, Margin = new Thickness(0, 0, 0, 6) };
+        var animations = new CheckBox { Content = texts.SettingAnimations };
         animations.SetBinding(ToggleButton.IsCheckedProperty, new Binding(nameof(IGreenBoardConfiguration.Animations)) { Mode = BindingMode.TwoWay });
         animations.Checked += (_, _) => PrepareAnimationsAsync(configuration, animations).FireAndLog("Animation player download", Log);
-        var openAnimations = new Button { Content = texts.OpenAnimationsFolder, Padding = new Thickness(8, 2, 8, 2), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 0, 0, 6) };
+        var openAnimations = new Button { Content = texts.OpenAnimationsFolder, Padding = new Thickness(8, 2, 8, 2), HorizontalAlignment = HorizontalAlignment.Left, Margin = new Thickness(0, 10, 0, 10) };
         openAnimations.Click += (_, _) => OpenAnimationsFolder();
-        var breakAnimation = new ComboBox { SelectedValuePath = nameof(ComboBoxItem.Tag), MinWidth = 200, Margin = new Thickness(8, 0, 0, 0) };
+        var breakAnimation = new ComboBox { SelectedValuePath = nameof(ComboBoxItem.Tag), Width = 260 };
         breakAnimation.Items.Add(new ComboBoxItem { Content = texts.BreakAnimationNone, Tag = string.Empty });
         breakAnimation.Items.Add(new ComboBoxItem { Content = texts.BreakAnimationRandom, Tag = "*" });
         foreach (var entry in AnimationLibrary.List(texts.AnimationsOwnCategory))
@@ -111,37 +113,44 @@ public sealed class GreenBoardSettingsView : UserControl
         }
         breakAnimation.SetBinding(Selector.SelectedValueProperty, new Binding(nameof(IGreenBoardConfiguration.BreakAnimation)) { Mode = BindingMode.TwoWay });
         breakAnimation.SetBinding(IsEnabledProperty, new Binding(nameof(IGreenBoardConfiguration.Animations)));
-        var breakAnimationLabel = new Label { Content = texts.SettingBreakAnimation, Target = breakAnimation, Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Center };
         var quickAnimations = QuickAnimationsGrid(configuration, texts);
-        var directoryLabel = new Label { Content = texts.SettingRecordingDirectory, Target = directory, Padding = new Thickness(0), VerticalAlignment = VerticalAlignment.Center };
+        var animationsHint = new TextBlock { Text = texts.SettingQuickAnimations, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 10, 0, 6) };
         Content = new StackPanel
         {
-            Margin = new Thickness(8),
             Children =
             {
-                new TextBlock { Text = texts.LabelBehavior, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 0, 0, 6) },
-                zoomFollows,
-                zoomMouseMonitor,
-                new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6), Children = { breakLabel, breakMinutes } },
-                breakHides,
-                new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6), Children = { audioLabel, audio } },
-                new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6), Children = { directoryLabel, directory, browse } },
-                Section(texts.LabelAnimations, new StackPanel
-                {
-                    Children =
-                    {
-                        animations,
-                        new StackPanel { Orientation = Orientation.Horizontal, Margin = new Thickness(0, 0, 0, 6), Children = { breakAnimationLabel, breakAnimation } },
-                        openAnimations,
-                        AnimationSites(texts),
-                        new TextBlock { Text = texts.SettingQuickAnimations, TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0, 6, 0, 6) },
-                        quickAnimations
-                    }
-                }),
-                Section(texts.LabelKeys, editor)
+                Group(texts.LabelBehavior,
+                    zoomFollows,
+                    zoomMouseMonitor,
+                    Row(texts.SettingBreakMinutes, breakMinutes),
+                    breakHides,
+                    Row(texts.SettingRecordingAudio, audio),
+                    Row(texts.SettingRecordingDirectory, new StackPanel { Orientation = Orientation.Horizontal, Children = { directory, browse } })),
+                Section(texts.LabelAnimations, Group(null,
+                    animations,
+                    Row(texts.SettingBreakAnimation, breakAnimation),
+                    new StackPanel { Children = { openAnimations, AnimationSites(texts) } },
+                    new StackPanel { Children = { animationsHint, quickAnimations } })),
+                Section(texts.LabelKeys, new GroupBox { Content = editor, Padding = new Thickness(14, 12, 14, 12) })
             }
         };
+        AutomationProperties.SetName(directory, texts.SettingRecordingDirectory);
     }
+
+    /// <summary>
+    /// The rows of a group on their own surface, like on the pages of the settings
+    /// </summary>
+    private static GroupBox Group(string header, params UIElement[] rows)
+    {
+        var panel = new RowsPanel();
+        foreach (var row in rows)
+        {
+            panel.Children.Add(row);
+        }
+        return new GroupBox { Header = header, Content = panel };
+    }
+
+    private static SettingRow Row(string header, UIElement control) => new() { Header = header, Content = control };
 
     /// <summary>
     /// Where to find more animations: links which open in the browser
@@ -173,7 +182,7 @@ public sealed class GreenBoardSettingsView : UserControl
         {
             Header = new TextBlock { Text = header, FontWeight = FontWeights.SemiBold },
             IsExpanded = false,
-            Margin = new Thickness(0, 12, 0, 0),
+            Margin = new Thickness(0, 0, 0, 12),
             Content = new Border { Margin = new Thickness(0, 6, 0, 0), Child = content }
         };
         // The themed expander of Greenshot.Base (ExpanderStyles.xaml), the plain one where it isn't loaded
@@ -277,6 +286,7 @@ public sealed class GreenBoardSettingsView : UserControl
             var size = new TextBox { Width = 50, Text = quick.Size.ToString(System.Globalization.CultureInfo.CurrentCulture) };
             AutomationProperties.SetName(size, $"{texts.QuickAnimationSize} {slot}");
             var loop = new CheckBox { IsChecked = quick.Loop };
+            loop.SetResourceReference(StyleProperty, "GreenshotCheckBoxStyle");
             AutomationProperties.SetName(loop, $"{texts.QuickAnimationLoop} {slot}");
 
             void Store()

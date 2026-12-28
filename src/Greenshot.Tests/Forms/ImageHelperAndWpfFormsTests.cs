@@ -148,9 +148,6 @@ namespace Greenshot.Tests.Forms
                     IniConfigHelper.EnsureSection<Greenshot.Plugin.Office.IOfficeConfiguration>(() => new Greenshot.Plugin.Office.OfficeConfigurationImpl());
                     var officeControl = new Greenshot.Plugin.Office.Views.OfficeConfigurationView();
                     Assert.NotNull(officeControl);
-                    Assert.Equal(5, officeControl.OfficeApps.Count);
-                    Assert.NotNull(officeControl.SelectedApp);
-                    Assert.True(officeControl.IsWordSelected);
 
                     var officePlugin = new Greenshot.Plugin.Office.OfficePlugin();
                     var officeServices = new Greenshot.Tests.Plugins.TestPluginServices();

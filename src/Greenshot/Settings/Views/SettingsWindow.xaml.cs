@@ -78,15 +78,6 @@ namespace Greenshot.Settings.Views
 #else
             PluginsTabItem.Content = new PluginsSettingsPage();
             AiToolsTabItem.Content = new AiToolsSettingsPage();
-
-            // Lazy plugin configuration: only select/load first plugin if the user navigates to the Plugins tab
-            SettingsTabControl.SelectionChanged += (s, e) =>
-            {
-                if (SettingsTabControl.SelectedItem == PluginsTabItem && _viewModel.SelectedPlugin == null && _viewModel.Plugins?.Count > 0)
-                {
-                    _viewModel.SelectedPlugin = _viewModel.Plugins[0];
-                }
-            };
 #endif
 
             if (!string.IsNullOrEmpty(initialTabName))

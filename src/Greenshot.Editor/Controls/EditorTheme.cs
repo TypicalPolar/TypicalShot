@@ -187,7 +187,7 @@ namespace Greenshot.Editor.Controls
         private static EditorTheme FromPalette(ThemePalette palette) => new()
         {
             IsDark = true,
-            Background = ToColor(palette.BackgroundBrush),
+            Background = ToColor(palette.TitleBarBrush),
             Foreground = ToColor(palette.ForegroundBrush),
             Muted = ToColor(palette.MutedBrush),
             MenuBackground = ToColor(palette.CardBackground),
@@ -200,7 +200,7 @@ namespace Greenshot.Editor.Controls
             Error = ToColor(palette.ErrorBrush),
             HotTab = ToColor(palette.ButtonHoverBrush),
             HotClose = ToColor(palette.ButtonPressedBrush),
-            CanvasSurround = ToColor(palette.TitleBarBrush)
+            CanvasSurround = ToColor(palette.BackgroundBrush)
         };
 
         /// <summary>
