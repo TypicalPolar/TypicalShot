@@ -164,7 +164,7 @@ namespace Greenshot.SelfService.Views
                     return;
                 }
                 // Written with the old level, so it is in the log also when the new level is less detailed
-                Log.Info($"Log level changed from {LogHelper.RootLevel?.Name} to {level.Name} in the log viewer, until Greenshot restarts");
+                Log.Info($"Log level changed from {LogHelper.RootLevel?.Name} to {level.Name} in the log viewer, until TypicalShot restarts");
                 LogHelper.RootLevel = level;
                 OnPropertyChanged();
             }
@@ -223,7 +223,7 @@ namespace Greenshot.SelfService.Views
 
             try
             {
-                var iconUri = new Uri("pack://application:,,,/Greenshot;component/icons/applicationIcon/icon.ico", UriKind.RelativeOrAbsolute);
+                var iconUri = new Uri("pack://application:,,,/TypicalShot;component/icons/applicationIcon/icon.ico", UriKind.RelativeOrAbsolute);
                 Icon = BitmapFrame.Create(iconUri);
             }
             catch

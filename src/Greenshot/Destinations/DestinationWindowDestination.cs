@@ -79,6 +79,11 @@ namespace Greenshot.Destinations
                         return result.WithTarget(result.Target ?? chosen.Descriptor.DisplayName).WithExportedBy(result.ExportedBy ?? chosen);
                     }
 
+                    if (result == ExportResult.Discarded)
+                    {
+                        return result;
+                    }
+
                     // Declined (e.g. the save dialog was closed) or failed: the window comes again, with the error
                     error = result.Error;
                 }

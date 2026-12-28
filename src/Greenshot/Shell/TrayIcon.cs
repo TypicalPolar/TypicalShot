@@ -117,9 +117,9 @@ namespace Greenshot.Shell
             }
 
             string applicationTitle = Texts.Core.ApplicationTitle;
-            if (applicationTitle.StartsWith("Greenshot", StringComparison.Ordinal))
+            if (applicationTitle.StartsWith("TypicalShot", StringComparison.Ordinal))
             {
-                applicationTitle = GreenshotEdition.ProductName + applicationTitle.Substring("Greenshot".Length);
+                applicationTitle = GreenshotEdition.ProductName + applicationTitle.Substring("TypicalShot".Length);
             }
 
             _taskbarIcon.ToolTipText = NotifyIconTextHelper.ToNotifyIconText(applicationTitle);

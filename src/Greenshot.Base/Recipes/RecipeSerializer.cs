@@ -36,7 +36,7 @@ namespace Greenshot.Base.Recipes
     public static class RecipeSerializer
     {
         public const string RecipeFileExtension = ".gsrecipe.json";
-        public const string RecipeFileFilter = "Greenshot Recipe (*.gsrecipe.json)|*.gsrecipe.json|JSON Recipe (*.json)|*.json|All files (*.*)|*.*";
+        public const string RecipeFileFilter = "TypicalShot Recipe (*.gsrecipe.json)|*.gsrecipe.json|JSON Recipe (*.json)|*.json|All files (*.*)|*.*";
 
         /// <summary>
         /// The settings of recipe files: the properties camelCase, parameter keys as the step declares them, enums as names, no nulls.

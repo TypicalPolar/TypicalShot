@@ -3,10 +3,14 @@ Name: "plugins\rapidocr"; Description: {cm:rapidocr}; Types: full custom; Flags:
 
 [Files]
 ; Only the plugin and the managed part of ONNX Runtime: onnxruntime.dll and the models are downloaded when the user chooses RapidOCR
-Source: {#PluginDir}\Greenshot.Plugin.RapidOcr\*.dll; DestDir: {app}\Plugins\Greenshot.Plugin.RapidOcr; Components: plugins\rapidocr; Flags: {#DefaultInstallFlags};
+Source: {#PluginDir}\Greenshot.Plugin.RapidOcr\*.dll; DestDir: {app}\Plugins\Greenshot.Plugin.RapidOcr; Flags: {#DefaultInstallFlags};
 ; The licenses of RapidOCR, the models and ONNX Runtime
-Source: {#SolutionDir}\Greenshot.Plugin.RapidOcr\Licenses\*; DestDir: {app}\Plugins\Greenshot.Plugin.RapidOcr\Licenses; Components: plugins\rapidocr; Flags: {#DefaultInstallFlags};
-Source: {#SolutionDir}\Greenshot.Plugin.RapidOcr\Languages\greenshot.rapidocr.*.ini; DestDir: {app}\Languages; Components: plugins\rapidocr; Flags: {#DefaultInstallFlags};
+Source: {#SolutionDir}\Greenshot.Plugin.RapidOcr\Licenses\*; DestDir: {app}\Plugins\Greenshot.Plugin.RapidOcr\Licenses; Flags: {#DefaultInstallFlags};
+Source: {#SolutionDir}\Greenshot.Plugin.RapidOcr\Languages\greenshot.rapidocr.*.ini; DestDir: {app}\Languages; Flags: {#DefaultInstallFlags};
+
+[INI]
+; Not chosen: installed, but switched off until the user switches it on in the settings (see all-plugins.iss)
+Filename: {#PluginChoiceFile}; Section: "SwitchedOff"; Key: "RapidOcr"; String: "1"; Components: not plugins\rapidocr
 
 [CustomMessages]
 rapidocr=RapidOCR text recognition plug-in (downloads its models when chosen)
@@ -29,4 +33,4 @@ cn.rapidocr=RapidOCR 文本识别插件（选择后下载模型）
 
 [UninstallDelete]
 // The downloaded onnxruntime.dll and models next to greenshot.ini (only greenshot.ini itself is kept)
-Type: filesandordirs; Name: "{userappdata}\Greenshot\RapidOCR"
+Type: filesandordirs; Name: "{userappdata}\TypicalShot\RapidOCR"

@@ -73,7 +73,7 @@ namespace Greenshot.Tests.Http
 
             await service.SendAsync(new HttpRequestMessage(HttpMethod.Get, "https://example.com/"), CancellationToken.None);
 
-            Assert.StartsWith("Greenshot/", Assert.Single(handler.Requests).UserAgent);
+            Assert.StartsWith("TypicalShot/", Assert.Single(handler.Requests).UserAgent);
         }
 
         [Fact]

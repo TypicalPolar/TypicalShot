@@ -46,7 +46,7 @@ namespace Greenshot.Tests.Helpers
         [Fact]
         public void Parse_FileArgument_IsTheCommand()
         {
-            // The form the shell uses when Greenshot.exe was chosen via "Open with"
+            // The form the shell uses when TypicalShot.exe was chosen via "Open with"
             CommandLineOptions options = GreenshotCommandLine.Parse([@"C:\x.greenshot"]);
 
             Assert.NotNull(options);
@@ -56,7 +56,7 @@ namespace Greenshot.Tests.Helpers
         [Fact]
         public void Parse_StartupOptionsFirst_TheRestIsTheCommandUnchanged()
         {
-            // --language after the command belongs to the command (e.g. a recipe argument), not to Greenshot.exe
+            // --language after the command belongs to the command (e.g. a recipe argument), not to TypicalShot.exe
             CommandLineOptions options = GreenshotCommandLine.Parse(["--language", "de-DE", "--no-run", "--recipe", "ocr", "--language", "en"]);
 
             Assert.NotNull(options);

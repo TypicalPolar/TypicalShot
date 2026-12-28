@@ -44,7 +44,7 @@ using Xunit;
 namespace Greenshot.Tests.Ipc
 {
     /// <summary>
-    /// Recipes written by AI tools: the commands are only for greenshot-mcp.exe with consent, a proposal is only saved when the user
+    /// Recipes written by AI tools: the commands are only for typicalshot-mcp.exe with consent, a proposal is only saved when the user
     /// approves it, and then only with the triggers and permissions the user switched on.
     /// </summary>
     [Collection(TestCollections.RecipeManager)]

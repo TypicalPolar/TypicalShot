@@ -67,6 +67,43 @@ namespace Greenshot.Tests.Core
             Assert.Equal(new NativeRect(110, 110, 100, 50), details.CropArea);
         }
 
+        /// <summary>A row of a file list: the name in the selection, the date and the size right of it</summary>
+        private static DetectedOcrLine Row() => new DetectedOcrLine(default(OcrBox), "name.sp 12/26/2026 12.9 KB", new List<OcrWordInfo>
+        {
+            new OcrWordInfo("name.sp", new NativeRect(110, 110, 80, 20)),
+            new OcrWordInfo("12/26/2026", new NativeRect(310, 110, 80, 20)),
+            new OcrWordInfo("12.9", new NativeRect(410, 110, 30, 20)),
+            new OcrWordInfo("KB", new NativeRect(445, 110, 20, 20))
+        }) { Source = TextSource.UiAutomation };
+
+        [Fact]
+        public void CropFeatures_LineLeavesTheSelection_OnlyItsWordsInTheSelectionStay()
+        {
+            var details = new CaptureDetails();
+            details.Features.Add(Row());
+
+            details.CropFeatures(new NativeRect(100, 100, 200, 100));
+
+            var line = Assert.IsType<DetectedOcrLine>(Assert.Single(details.Features));
+            Assert.Equal("name.sp", line.Text);
+            Assert.Equal("name.sp", Assert.Single(line.Words).Text);
+            Assert.Equal(new NativeRect(10, 10, 80, 20), line.Bounds);
+            Assert.Equal(TextSource.UiAutomation, line.Source);
+        }
+
+        [Fact]
+        public void AddApplicationText_AfterTheCrop_OnlyTheWordsInTheSelection_AndTheOcrGivesWay()
+        {
+            var details = new CaptureDetails();
+            var cropAreaWhenFound = details.CropArea;
+            details.CropFeatures(new NativeRect(100, 100, 200, 100));
+            details.Features.Add(new DetectedOcrLine(new NativeRect(12, 12, 76, 16), "narne.sp", new List<OcrWordInfo>()));
+
+            Greenshot.Base.Interfaces.Ocr.OcrLines.AddApplicationText(details, new IOcrLineFeature[] { Row() }, cropAreaWhenFound);
+
+            Assert.Equal(new[] { "name.sp" }, Texts(details));
+        }
+
         [Fact]
         public void AddFeatures_WithoutACrop_AddsEverything()
         {

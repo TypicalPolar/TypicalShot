@@ -111,7 +111,7 @@ public class DownloadFolder
         string iniDirectory = Path.GetDirectoryName(Core.GreenshotEnvironment.ConfigLocation);
         if (string.IsNullOrEmpty(iniDirectory))
         {
-            iniDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Greenshot");
+            iniDirectory = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "TypicalShot");
         }
         return Path.Combine(iniDirectory, name);
     }

@@ -3143,7 +3143,7 @@ public sealed class GreenBoardWindow : Window
                     flat.Dispose();
                     flat = cropped;
                 }
-                var factory = SimpleServiceProvider.Current.GetInstance<Func<ISurface>>() ?? throw new InvalidOperationException("Greenshot has no surface factory");
+                var factory = SimpleServiceProvider.Current.GetInstance<Func<ISurface>>() ?? throw new InvalidOperationException("TypicalShot has no surface factory");
                 surface = factory();
                 surface.CaptureDetails = new CaptureDetails { Title = _texts.Title, DateTime = DateTime.Now };
                 surface.Image = flat;

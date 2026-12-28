@@ -33,7 +33,7 @@ namespace Greenshot.Plugin.GreenBoard;
 /// What GreenBoard remembers
 /// </summary>
 [IniSection("GreenBoard")]
-[Description("Greenshot GreenBoard plugin configuration (beta)")]
+[Description("TypicalShot GreenBoard plugin configuration (beta)")]
 public interface IGreenBoardConfiguration : IIniSection
 {
     [Description("True when the note that GreenBoard is a beta feature was shown, it shows only the first time")]
@@ -73,7 +73,7 @@ public interface IGreenBoardConfiguration : IIniSection
     [DefaultValue(true)]
     bool MirrorContentOnly { get; set; }
 
-    [Description("The keys to start from: Greenshot, ZoomIt or PowerPoint (Settings > Plugins > GreenBoard)")]
+    [Description("The keys to start from: TypicalShot, ZoomIt or PowerPoint (Settings > Plugins > GreenBoard)")]
     [DefaultValue("Greenshot")]
     string KeyBaseline { get; set; }
 
@@ -100,7 +100,7 @@ public interface IGreenBoardConfiguration : IIniSection
     [DefaultValue(AudioCaptureSource.None)]
     AudioCaptureSource RecordingAudio { get; set; }
 
-    [Description("The folder for the videos of R; empty is Videos\\Greenshot")]
+    [Description("The folder for the videos of R; empty is Videos\\TypicalShot")]
     [DefaultValue("")]
     string RecordingDirectory { get; set; }
 
@@ -109,7 +109,7 @@ public interface IGreenBoardConfiguration : IIniSection
     [PolicyCategory(PolicyCategories.Common)]
     bool Animations { get; set; }
 
-    [Description("The animation of the break: empty for none, * for a random one, else its file in the Animations folder next to greenshot.ini (greenshot:name for Greenshot's own)")]
+    [Description("The animation of the break: empty for none, * for a random one, else its file in the Animations folder next to greenshot.ini (greenshot:name for TypicalShot's own)")]
     [DefaultValue("*")]
     string BreakAnimation { get; set; }
 

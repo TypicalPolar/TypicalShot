@@ -171,6 +171,7 @@ namespace Greenshot.Base.Core
 
                 string name = assembly.GetName().Name;
                 if (!name.StartsWith("Greenshot", StringComparison.OrdinalIgnoreCase) &&
+                    !name.StartsWith("TypicalShot", StringComparison.OrdinalIgnoreCase) &&
                     !name.StartsWith("Dapplo", StringComparison.OrdinalIgnoreCase))
                 {
                     continue;

@@ -9,7 +9,8 @@ the settings, nobody has to type them by hand.
 - **Plugins tab:** each plugin has a check box. The list shows the loaded plugins, the installed plugins which are switched off,
   and the names the settings mention. A change applies at the next start of Greenshot. Each loaded plugin shows who signed it,
   in green with a check mark when it is the certificate of Greenshot.exe; see [plugin-loading.md](plugin-loading.md) for the
-  signature check.
+  signature check. **Restart now** appears while a check box differs from what runs: it saves the settings and restarts Greenshot
+  (an editor with unsaved changes asks first, *Cancel* there keeps Greenshot running).
 - **Destinations tab:** *After a capture* chooses between the destination menu (*Ask for destination every time*) and *Send it to:* one or more destinations. *Destinations Greenshot offers* switches a destination on or off, a destination which is off isn't offered anywhere; a lock means the administrator decides, *Not loaded* is a destination of a plugin which isn't loaded
   (tray menu, picker, editor, recipes). The change applies when the settings are saved. In a recipe this also holds for a
   step which uses a destination of its own (Box, Dropbox, Jira, Confluence, PDF, Office, an external command or uploader of
@@ -17,6 +18,14 @@ the settings, nobody has to type them by hand.
 
 When the settings name an output destination which isn't there (e.g. its plugin is switched off), it stays in the settings and a
 capture skips it; when none of them is there, the capture opens in the editor.
+
+## In the setup
+
+The setup installs every plugin. The plugins which aren't checked there are switched off, not left out, so they can be switched on
+in the settings later without the setup (and without administrator rights). The setup writes them to `Plugins\setup-choice.ini`;
+at the start Greenshot adds them to the user's `ExcludePluginNames` and remembers them in `SetupExcludedPluginNames`. After that only
+a changed choice has an effect: an update with the same choice keeps what the user switched on or off, running the setup again
+and checking a plugin switches it on. The portable version has no such file, all its plugins start switched on.
 
 ## For administrators: greenshot-fixed.ini
 
@@ -70,6 +79,7 @@ plugin is only available while the plugin is loaded, blocking the plugin blocks 
 | `Office` | `Outlook`, `Word`, `Excel`, `Powerpoint`, `OneNote` |
 | `Pdf` | `Pdf` |
 | `RecipeEditor` | none |
+| `T3Code` | `T3CodeImage`, `T3CodeText` |
 | `Zxing` | `ZxingQrDestination` |
 
 Jira and Confluence were two plugins until 1.4 and are one now, `Atlassian`. In the plugin lists their old names still work and

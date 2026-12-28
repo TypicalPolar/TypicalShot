@@ -1763,7 +1763,7 @@ public partial class CollageWindow : Window
         }
         catch (Exception ex) when (ex is ArgumentException or System.IO.IOException or NotSupportedException)
         {
-            Log.Warn($"The collage file name template '{template}' can't be used, the file name pattern of Greenshot is used", ex);
+            Log.Warn($"The collage file name template '{template}' can't be used, the file name pattern of TypicalShot is used", ex);
             return null;
         }
     }

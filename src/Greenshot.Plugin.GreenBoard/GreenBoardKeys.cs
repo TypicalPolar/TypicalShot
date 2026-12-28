@@ -353,7 +353,7 @@ internal static class GreenBoardKeys
             keys[ColorNumber(i)] = Keys(K(Key.D1 + i));
         }
         // Greenshot's own keys, it copies no other application: nothing is locked
-        return new KeyMapBaseline("Greenshot", () => "Greenshot", keys, Array.Empty<string>());
+        return new KeyMapBaseline("Greenshot", () => "TypicalShot", keys, Array.Empty<string>());
     }
 
     /// <summary>

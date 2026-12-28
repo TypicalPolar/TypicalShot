@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
   <PropertyGroup>
     <RootNamespace>Greenshot</RootNamespace>
-    <AssemblyName>Greenshot</AssemblyName>
+    <AssemblyName>TypicalShot</AssemblyName>
     <OutputType>WinExe</OutputType>
     <ApplicationIcon>icons\applicationIcon\icon.ico</ApplicationIcon>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
@@ -20,10 +20,10 @@
   </ItemGroup>
   <!-- Every edition but Full has its name in the version info, so Explorer's file properties show it -->
   <PropertyGroup Condition="'$(GreenshotEdition)' != 'Full'">
-    <Product>Greenshot $(GreenshotEdition)</Product>
+    <Product>TypicalShot $(GreenshotEdition)</Product>
   </PropertyGroup>
   <!--
-    The full version is a 64-bit exe: COM doesn't give the click on a toast to a Greenshot it started for it when Greenshot.exe is
+    The full version is a 64-bit exe: COM doesn't give the click on a toast to a Greenshot it started for it when TypicalShot.exe is
     AnyCPU (its PE header says 32-bit, although it runs as a 64-bit process). Greenshot Light has no toasts and stays AnyCPU,
     so it also runs on 32-bit Windows and natively on ARM64.
   -->
@@ -82,7 +82,7 @@
   </ItemGroup>
   <!--
     Greenshot Light must not contain that code at all, not only leave it unused: the build fails when one of these types
-    (or members) is in the compiled Greenshot.exe. Names are looked up in the metadata string heap (UTF-8, zero terminated).
+    (or members) is in the compiled TypicalShot.exe. Names are looked up in the metadata string heap (UTF-8, zero terminated).
   -->
   <UsingTask TaskName="CheckLightAssembly" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
     <ParameterGroup>
@@ -103,7 +103,7 @@
             .ToList();
         foreach (var name in found)
         {
-            Log.LogError("Greenshot Light must not contain " + name + ", it is in " + Assembly);
+            Log.LogError("TypicalShot Light must not contain " + name + ", it is in " + Assembly);
         }
         ]]></Code>
     </Task>
@@ -134,7 +134,7 @@
     <EmbeddedResource Include="sounds\camera.wav" LogicalName="Greenshot.Sounds.camera" />
   </ItemGroup>
   <ItemGroup>
-    <!-- The edition only changes Greenshot.exe, the libraries are the same (and built as Debug or Release for DebugLight and ReleaseLight) -->
+    <!-- The edition only changes TypicalShot.exe, the libraries are the same (and built as Debug or Release for DebugLight and ReleaseLight) -->
     <ProjectReference Include="..\Greenshot.Base\Greenshot.Base.csproj" UndefineProperties="GreenshotEdition" SetConfiguration="Configuration=$(GreenshotBaseConfiguration)" />
     <ProjectReference Include="..\Greenshot.Editor\Greenshot.Editor.csproj" UndefineProperties="GreenshotEdition" SetConfiguration="Configuration=$(GreenshotBaseConfiguration)" />
   </ItemGroup>

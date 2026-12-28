@@ -34,7 +34,7 @@ using log4net;
 namespace Greenshot.Ai
 {
     /// <summary>
-    /// Consent, exclusions and notifications for AI tools (MCP clients) which use Greenshot through greenshot-mcp.exe.
+    /// Consent, exclusions and notifications for AI tools (MCP clients) which use Greenshot through typicalshot-mcp.exe.
     /// An AI tool can see whatever is on the screen, so:
     /// - nothing works until the user allowed that program (identified by Greenshot, see <see cref="AiToolCaller"/>; asked the first
     ///   time it connects, stored in AiToolsAllowedClients and revocable in the settings),
@@ -60,18 +60,18 @@ namespace Greenshot.Ai
         /// <summary>
         /// The message for a rejected request
         /// </summary>
-        public const string NotAllowedMessage = "The user did not allow this program to use Greenshot. Greenshot doesn't ask again until it is restarted; " +
-                                                "the user can allow it in the Greenshot settings (AI tools tab), or click \"Ask again\" there.";
+        public const string NotAllowedMessage = "The user did not allow this program to use TypicalShot. TypicalShot doesn't ask again until it is restarted; " +
+                                                "the user can allow it in the TypicalShot settings (AI tools tab), or click \"Ask again\" there.";
 
         /// <summary>
         /// The message for a request while AI tools are switched off
         /// </summary>
-        public const string DisabledMessage = "AI tools are switched off in Greenshot. To use Greenshot from an AI tool, switch them on in the Greenshot settings (AI tools tab).";
+        public const string DisabledMessage = "AI tools are switched off in TypicalShot. To use TypicalShot from an AI tool, switch them on in the TypicalShot settings (AI tools tab).";
 
         /// <summary>
         /// The message for a recipe proposal while proposals are switched off
         /// </summary>
-        public const string ProposalsDisabledMessage = "The user switched off recipe proposals by AI tools in the Greenshot settings (AI tools tab).";
+        public const string ProposalsDisabledMessage = "The user switched off recipe proposals by AI tools in the TypicalShot settings (AI tools tab).";
 
         /// <summary>
         /// AI tools may use Greenshot at all (opt-in, AiToolsEnabled)
@@ -133,7 +133,7 @@ namespace Greenshot.Ai
                     {
                         DeniedClients.Add(client.ExePath);
                     }
-                    Log.Info($"The user did not allow {client} to use Greenshot.");
+                    Log.Info($"The user did not allow {client} to use TypicalShot.");
                     return false;
                 }
 
@@ -151,7 +151,7 @@ namespace Greenshot.Ai
                         Log.Warn("Could not save the configuration after allowing an AI tool", ex);
                     }
                 }, cancellationToken).ConfigureAwait(false);
-                Log.Info($"The user allowed {client} to use Greenshot.");
+                Log.Info($"The user allowed {client} to use TypicalShot.");
                 return true;
             }
             finally
@@ -242,7 +242,7 @@ namespace Greenshot.Ai
                 return;
             }
             string client = string.IsNullOrWhiteSpace(clientName) ? "An AI tool" : clientName.Trim();
-            string message = $"{client} captured {what} with Greenshot.";
+            string message = $"{client} captured {what} with TypicalShot.";
             UiDispatcher.Current.RunOnUiAsync(() => notificationService.ShowInfoMessage(message, TimeSpan.FromSeconds(5))).FireAndLog("AI tool capture notification", Log);
         }
 
@@ -254,12 +254,12 @@ namespace Greenshot.Ai
         private static Task<bool> ShowConsentPromptAsync(AiToolClient client, CancellationToken cancellationToken)
         {
             string signer = string.IsNullOrEmpty(client.Signer) ? "This program is not signed." : $"Signed by: {client.Signer}";
-            string text = $"{client.DisplayName} wants to use Greenshot to list your windows and take screenshots, and to run Greenshot recipes.\r\n\r\n" +
+            string text = $"{client.DisplayName} wants to use TypicalShot to list your windows and take screenshots, and to run TypicalShot recipes.\r\n\r\n" +
                           $"Program: {client.ExePath}\r\n{signer}\r\n\r\n" +
                           "Screenshots can contain anything that is visible on your screen. Windows of excluded applications " +
                           "(password managers by default) are never shared. " +
-                          "You can change both in the Greenshot settings, on the AI tools tab.\r\n\r\n" +
-                          $"Allow {client.DisplayName} to use Greenshot?";
+                          "You can change both in the TypicalShot settings, on the AI tools tab.\r\n\r\n" +
+                          $"Allow {client.DisplayName} to use TypicalShot?";
             return UiDispatcher.Current.InvokeAsync(() =>
             {
                 // On top, so the question doesn't end up behind the AI tool's window. It doesn't take the keyboard, has no

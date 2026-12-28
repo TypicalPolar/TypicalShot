@@ -226,7 +226,7 @@ public class CustomUploaderPlugin : IGreenshotPlugin, IConfigurablePlugin, IReci
             $"Headers: {Names(definition.Headers)}",
             $"Answer: {error}",
             $"Time: {time:yyyy-MM-dd HH:mm:ss zzz}",
-            $"Greenshot: {EnvironmentInfo.GetGreenshotVersion()}");
+            $"TypicalShot: {EnvironmentInfo.GetGreenshotVersion()}");
     }
 
     /// <summary>

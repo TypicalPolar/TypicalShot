@@ -20,6 +20,7 @@
  */
 
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Net;
@@ -122,13 +123,18 @@ public class GreenshotMain
         }
 #endif
 
+        if (options.WaitForExitProcessId != 0)
+        {
+            WaitForExit(options.WaitForExitProcessId);
+        }
+
         // Register custom value converters (NativeRect, Color, etc.) before building the registry.
         IniValueConverters.Register();
         Editor.EditorInitialize.RegisterValueConverters();
 
         // Detect PortableApp (PAF) mode: the App\Greenshot directory lives next to the executable.
         var startupPath = AppContext.BaseDirectory;
-        var pafAppPath = Path.Combine(startupPath, @"App\Greenshot");
+        var pafAppPath = Path.Combine(startupPath, @"App\TypicalShot");
         GreenshotEnvironment.IsPortable = Directory.Exists(pafAppPath);
 
         // Build the IniConfigRegistry:
@@ -140,7 +146,7 @@ public class GreenshotMain
 
         var builder = IniConfigRegistry.ForFile("greenshot.ini")
 
-            .AddAppDataPath("Greenshot")
+            .AddAppDataPath("TypicalShot")
             .AddSearchPath(startupPath)
             // Ignored when not given, the directory is created when missing and greenshot-fixed.ini is never read from it.
             // An unusable directory is logged (IniListener.OnError) and the search paths are used instead.
@@ -173,7 +179,7 @@ public class GreenshotMain
                .AutoSaveInterval(TimeSpan.FromSeconds(2))
                .EmptyWhenNull()
                .LockFile()
-               .EnableMetadata(applicationName: "Greenshot")
+               .EnableMetadata(applicationName: "TypicalShot")
                // greenshot.ini keeps only what the user set, inherited values are written as comments (Dapplo.Ini 2). A file
                // written before holds every key: once, the values which equal the default become inherited again, so a
                // changed default (greenshot-defaults.ini or a new version) reaches the user.
@@ -208,6 +214,29 @@ public class GreenshotMain
         LOG.Info("Starting: " + EnvironmentInfo.EnvironmentToString(false));
 
         GreenshotApplication.Start(options);
+    }
+
+    /// <summary>
+    /// Greenshot restarts itself: wait for the end of the previous process, it holds the mutex and greenshot.ini
+    /// </summary>
+    private static void WaitForExit(int processId)
+    {
+        try
+        {
+            using var previousProcess = Process.GetProcessById(processId);
+            if (!previousProcess.WaitForExit(30000))
+            {
+                LOG.WarnFormat("The previous TypicalShot (process {0}) didn't end within 30 seconds, starting anyway.", processId);
+            }
+        }
+        catch (ArgumentException)
+        {
+            // It ended already
+        }
+        catch (Exception ex)
+        {
+            LOG.Warn("Couldn't wait for the end of the previous TypicalShot", ex);
+        }
     }
 
     internal static void Application_ThreadException(object sender, ThreadExceptionEventArgs e)

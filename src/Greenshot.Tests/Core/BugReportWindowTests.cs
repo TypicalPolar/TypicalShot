@@ -60,9 +60,9 @@ namespace Greenshot.Tests.Core
             string searchUrl = ExceptionHelper.GetGitHubSearchUrl(hash);
             string newIssueUrl = ExceptionHelper.GetNewIssueUrl(hash, "System.NullReferenceException");
 
-            Assert.StartsWith("https://github.com/greenshot/greenshot/issues", searchUrl);
+            Assert.StartsWith("https://github.com/TypicalPolar/TypicalShot/issues", searchUrl);
             Assert.Contains(hash, searchUrl);
-            Assert.StartsWith("https://github.com/greenshot/greenshot/issues/new", newIssueUrl);
+            Assert.StartsWith("https://github.com/TypicalPolar/TypicalShot/issues/new", newIssueUrl);
             Assert.Contains(hash, newIssueUrl);
             Assert.Contains("System.NullReferenceException", newIssueUrl);
         }
@@ -129,7 +129,7 @@ namespace Greenshot.Tests.Core
         public void UpdateService_DownloadsUri_IsConfigured()
         {
             Assert.NotNull(Greenshot.Helpers.UpdateService.DownloadsUri);
-            Assert.Equal("https://getgreenshot.org/downloads", Greenshot.Helpers.UpdateService.DownloadsUri.AbsoluteUri);
+            Assert.Equal("https://github.com/TypicalPolar/TypicalShot/releases", Greenshot.Helpers.UpdateService.DownloadsUri.AbsoluteUri);
         }
 
         [Fact]
@@ -137,7 +137,7 @@ namespace Greenshot.Tests.Core
         {
             Assert.Equal("Full", Greenshot.Base.Core.EditionInfo.Name);
             Assert.True(Greenshot.Base.Core.EditionInfo.IsFull);
-            Assert.Equal("Greenshot", Greenshot.Base.Core.EditionInfo.ProductName);
+            Assert.Equal("TypicalShot", Greenshot.Base.Core.EditionInfo.ProductName);
             Assert.Equal(string.Empty, Greenshot.Base.Core.EditionInfo.Suffix);
         }
 
@@ -151,7 +151,7 @@ namespace Greenshot.Tests.Core
                 Downloads = new System.Collections.Generic.Dictionary<string, string> { ["light"] = "https://getgreenshot.org/downloads/light" }
             });
 
-            Assert.Equal("https://getgreenshot.org/downloads", service.DownloadsUrl.AbsoluteUri);
+            Assert.Equal("https://github.com/TypicalPolar/TypicalShot/releases", service.DownloadsUrl.AbsoluteUri);
         }
 
         [Fact]
@@ -169,7 +169,7 @@ namespace Greenshot.Tests.Core
             Assert.Equal("1.3.0", vm.LatestReleaseVersion);
             Assert.True(vm.IsOutdated);
             Assert.Contains("A newer version (1.3.0) is available", vm.VersionComparisonText);
-            Assert.Equal("https://getgreenshot.org/downloads", vm.UpgradeDownloadUrl);
+            Assert.Equal("https://github.com/TypicalPolar/TypicalShot/releases", vm.UpgradeDownloadUrl);
         }
 
         [Fact]

@@ -68,5 +68,10 @@ namespace Greenshot.Base.Interfaces
         /// Exit Greenshot
         /// </summary>
         void Exit();
+
+        /// <summary>
+        /// Exit Greenshot and start it again. Like <see cref="Exit"/> the user can cancel in an editor with unsaved changes, then Greenshot keeps running.
+        /// </summary>
+        void Restart();
     }
 }

@@ -181,7 +181,7 @@ namespace Greenshot.Recipes.Steps
             {
 #if GREENSHOT_LIGHT
                 // The window of an AI tool's Window argument: Greenshot Light has no AI tools
-                context.Fail($"Capturing a given window ({windowHandle}) is not available in Greenshot Light.");
+                context.Fail($"Capturing a given window ({windowHandle}) is not available in TypicalShot Light.");
 #else
                 await AcquireWindowAsync(context, windowHandle, alignDpi, cancellationToken).ConfigureAwait(false);
 #endif

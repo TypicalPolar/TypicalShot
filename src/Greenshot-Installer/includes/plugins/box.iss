@@ -3,8 +3,12 @@ Name: "plugins\box"; Description: {cm:box}; Types: full custom; Flags: disableno
 
 [Files]
 ; The plugin and the libraries only it uses; the build removed its copies of the files Greenshot itself installs
-Source: {#PluginDir}\Greenshot.Plugin.Box\*.dll; DestDir: {app}\Plugins\Greenshot.Plugin.Box; Components: plugins\box; Flags: {#DefaultInstallFlags};
-Source: {#SolutionDir}\Greenshot.Plugin.Box\Languages\greenshot.box.*.ini; DestDir: {app}\Languages; Components: plugins\box; Flags: {#DefaultInstallFlags};
+Source: {#PluginDir}\Greenshot.Plugin.Box\*.dll; DestDir: {app}\Plugins\Greenshot.Plugin.Box; Flags: {#DefaultInstallFlags};
+Source: {#SolutionDir}\Greenshot.Plugin.Box\Languages\greenshot.box.*.ini; DestDir: {app}\Languages; Flags: {#DefaultInstallFlags};
+
+[INI]
+; Not chosen: installed, but switched off until the user switches it on in the settings (see all-plugins.iss)
+Filename: {#PluginChoiceFile}; Section: "SwitchedOff"; Key: "Box"; String: "1"; Components: not plugins\box
 
 [CustomMessages]
 box=Box plug-in

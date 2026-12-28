@@ -36,6 +36,11 @@ namespace Greenshot.Plugins.Views
             InitializeComponent();
         }
 
+        private void Restart_Click(object sender, RoutedEventArgs e)
+        {
+            (Window.GetWindow(this) as SettingsWindow)?.SaveAndRestart();
+        }
+
         private void AdministratorSettings_Click(object sender, RoutedEventArgs e)
         {
             (Window.GetWindow(this) as SettingsWindow)?.AdministratorSettings_Click(sender, e);

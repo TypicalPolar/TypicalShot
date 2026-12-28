@@ -48,7 +48,7 @@
     <ProjectReference Include="..\Greenshot.ImageSharpDrawing\Greenshot.ImageSharpDrawing.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <InternalsVisibleTo Include="Greenshot" />
+    <InternalsVisibleTo Include="TypicalShot" />
   </ItemGroup>
   <ItemGroup>
     <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">

@@ -4,6 +4,8 @@ Greenshot releases are delivered in different flavors.
 
 ## Versioning
 
+**TypicalShot has its own version** (`0.1.0`, set by hand in [src/version.json](../src/version.json)), see [UPSTREAM.md](../UPSTREAM.md). The rest of this section is about Greenshot.
+
 This project uses NerdBank.GitVersioning (NB.GV) as configured in [src/version.json](../src/version.json). 
 That file defines the base version and how NB.GV converts Git branches, tags and CI build 
 metadata into SemVer version numbers for assemblies and NuGet packages.

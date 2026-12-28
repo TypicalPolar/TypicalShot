@@ -1,4 +1,4 @@
-#define ExeName "Greenshot"
+#define ExeName "TypicalShot"
 ; Basic build version determined by nerdbank gitversioning, e.g. 1.2.345
 #define Version GetEnv('BuildVersionSimple')
 ; Build version with optional suffix depending on branch, e.g. 1.2.345-g1tc033174ef
@@ -7,7 +7,7 @@
 #define GreenshotProjectDir "..\Greenshot"
 #define LanguagesDir "..\Greenshot\Languages"
 #define BinDir "bin\Release\net480"
-; Greenshot Light (setup-light.iss) installs its own build of Greenshot.exe, see Greenshot.csproj
+; TypicalShot Light (setup-light.iss) installs its own build of TypicalShot.exe, see Greenshot.csproj
 #ifndef ReleaseDir
   #define ReleaseDir "..\Greenshot\bin\Release\net480"
 #endif
@@ -16,7 +16,7 @@
 #define DefaultInstallFlags "overwritereadonly ignoreversion"
 
 #ifndef AppDisplayName
-  #define AppDisplayName "Greenshot"
+  #define AppDisplayName "TypicalShot"
 #endif
 
 #ifndef OutputSuffix

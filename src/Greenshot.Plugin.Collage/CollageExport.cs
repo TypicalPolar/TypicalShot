@@ -209,7 +209,7 @@ internal static class CollageExport
 
     private static ISurface CreateSurface()
     {
-        var factory = SimpleServiceProvider.Current.GetInstance<Func<ISurface>>() ?? throw new InvalidOperationException("Greenshot has no surface factory");
+        var factory = SimpleServiceProvider.Current.GetInstance<Func<ISurface>>() ?? throw new InvalidOperationException("TypicalShot has no surface factory");
         var surface = factory();
         surface.CaptureDetails = new CaptureDetails
         {

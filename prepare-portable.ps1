@@ -24,14 +24,14 @@ foreach ($file in $SbomFiles) {
         Copy-Item $filePath "$OutputPath" -Force
     }
 }
-# Copy greenshot.exe
-Copy-Item "$BuildArtifactsPath\Greenshot.exe" "$OutputPath" -Force
-# Copy greenshot.exe.config
-Copy-Item "$BuildArtifactsPath\Greenshot.exe.config" "$OutputPath" -Force
-# Copy the command line (greenshot-cli.exe) and greenshot-proxy.exe, which forwards files and URLs to Greenshot; not for Greenshot Light
+# Copy typicalshot.exe
+Copy-Item "$BuildArtifactsPath\TypicalShot.exe" "$OutputPath" -Force
+# Copy typicalshot.exe.config
+Copy-Item "$BuildArtifactsPath\TypicalShot.exe.config" "$OutputPath" -Force
+# Copy the command line (typicalshot-cli.exe) and typicalshot-proxy.exe, which forwards files and URLs to Greenshot; not for Greenshot Light
 if (-not $Light) {
-    Copy-Item "$BuildArtifactsPath\greenshot-cli.exe" "$OutputPath" -Force
-    Copy-Item "$BuildArtifactsPath\greenshot-proxy.exe" "$OutputPath" -Force
+    Copy-Item "$BuildArtifactsPath\typicalshot-cli.exe" "$OutputPath" -Force
+    Copy-Item "$BuildArtifactsPath\typicalshot-proxy.exe" "$OutputPath" -Force
 }
 
 # Copy all dlls

@@ -121,7 +121,7 @@ namespace Greenshot.Base.Wpf
             }
             try
             {
-                var scope = VariableScope.ForCapture(new CaptureDetails { Title = string.IsNullOrWhiteSpace(sampleTitle) ? "Greenshot" : sampleTitle });
+                var scope = VariableScope.ForCapture(new CaptureDetails { Title = string.IsNullOrWhiteSpace(sampleTitle) ? "TypicalShot" : sampleTitle });
                 scope.Preview = true;
                 if (!string.IsNullOrEmpty(extension) && !extension.StartsWith(".", StringComparison.Ordinal))
                 {

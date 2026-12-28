@@ -28,14 +28,14 @@ namespace Greenshot.Tests.Forms
 {
     public class SetupSectionViewModelTests
     {
-        private const string ProgramFilesGreenshot = @"C:\Program Files\Greenshot\Greenshot.exe";
+        private const string ProgramFilesGreenshot = @"C:\Program Files\Greenshot\TypicalShot.exe";
 
         [Theory]
-        [InlineData(@"{6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\Greenshot.exe", true)]
-        [InlineData(@"C:\Program Files\Greenshot\Greenshot.exe", true)]
-        [InlineData(@"c:\program files\greenshot\greenshot.exe", true)]
-        [InlineData(@"{6D809377-6AF0-444B-8957-A3773F02200E}\Other\Greenshot.exe", false)]
-        [InlineData(@"D:\Portable\Greenshot\Greenshot.exe", false)]
+        [InlineData(@"{6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\TypicalShot.exe", true)]
+        [InlineData(@"C:\Program Files\Greenshot\TypicalShot.exe", true)]
+        [InlineData(@"c:\program files\greenshot\typicalshot.exe", true)]
+        [InlineData(@"{6D809377-6AF0-444B-8957-A3773F02200E}\Other\TypicalShot.exe", false)]
+        [InlineData(@"D:\Portable\Greenshot\TypicalShot.exe", false)]
         [InlineData("", false)]
         public void IsSameExecutable_ResolvesKnownFolderPaths(string registeredPath, bool expected)
         {
@@ -62,7 +62,7 @@ namespace Greenshot.Tests.Forms
                 // The icon of an older version (WinForms used id 1) was shown, that doesn't count for the current one
                 using (var old = settings.CreateSubKey("2"))
                 {
-                    old.SetValue("ExecutablePath", @"{6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\Greenshot.exe");
+                    old.SetValue("ExecutablePath", @"{6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\TypicalShot.exe");
                     old.SetValue("UID", 1, RegistryValueKind.DWord);
                     old.SetValue("IsPromoted", 1, RegistryValueKind.DWord);
                 }
@@ -71,7 +71,7 @@ namespace Greenshot.Tests.Forms
                 Assert.False(SetupSectionViewModel.ShowNextToClock(root, ProgramFilesGreenshot, 0));
 
                 using var icon = settings.CreateSubKey("3");
-                icon.SetValue("ExecutablePath", @"{6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\Greenshot.exe");
+                icon.SetValue("ExecutablePath", @"{6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\TypicalShot.exe");
                 icon.SetValue("UID", 0, RegistryValueKind.DWord);
                 // A new icon is hidden until the user shows it
                 Assert.True(SetupSectionViewModel.IsHiddenInOverflow(root, ProgramFilesGreenshot, 0));

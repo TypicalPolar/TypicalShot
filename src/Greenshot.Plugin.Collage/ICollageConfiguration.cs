@@ -34,7 +34,7 @@ namespace Greenshot.Plugin.Collage;
 /// Plugins page of the settings): a collage is much larger than a screenshot, the settings of Greenshot would make it slow
 /// </summary>
 [IniSection("Collage")]
-[Description("Greenshot collage plugin configuration (beta)")]
+[Description("TypicalShot collage plugin configuration (beta)")]
 public interface ICollageConfiguration : IIniSection
 {
     [Description("The layout of the collage: auto (a placeholder for every image) or the id of a fixed layout, e.g. grid_2x2")]
@@ -105,7 +105,7 @@ public interface ICollageConfiguration : IIniSection
     [DefaultValue(100)]
     int CaptionSize { get; set; }
 
-    [Description("The file name Save as suggests for a collage, a template like the file name pattern of Greenshot, e.g. ${payload.time:yyyy-MM-dd HH_mm_ss}-${payload.title} (the title is Collage); empty for the file name pattern of Greenshot")]
+    [Description("The file name Save as suggests for a collage, a template like the file name pattern of TypicalShot, e.g. ${payload.time:yyyy-MM-dd HH_mm_ss}-${payload.title} (the title is Collage); empty for the file name pattern of TypicalShot")]
     [DefaultValue("")]
     string FileNameTemplate { get; set; }
 

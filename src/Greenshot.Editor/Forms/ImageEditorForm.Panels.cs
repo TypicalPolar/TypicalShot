@@ -310,6 +310,7 @@ namespace Greenshot.Editor.Forms
         private void SurfaceElementsChanged(object sender, EventArgs e)
         {
             UpdateUndoRedoSurfaceDependencies();
+            UpdatePropertiesBarVisibility();
             _panelContext?.OnElementsChanged();
         }
 

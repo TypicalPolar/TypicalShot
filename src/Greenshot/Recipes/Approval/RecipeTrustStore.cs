@@ -43,7 +43,7 @@ namespace Greenshot.Recipes.Approval
 
         private static string StoreFilePath => _storeFilePathOverride ?? Path.Combine(
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "Greenshot",
+            "TypicalShot",
             "recipe_trust.dat"
         );
 

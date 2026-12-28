@@ -67,6 +67,11 @@ namespace Greenshot.Views
         // Version & Metadata
         public string AppVersionTitle { get; }
         public string BitnessText { get; }
+
+        /// <summary>
+        /// The Greenshot version TypicalShot is based on
+        /// </summary>
+        public string BasedOnText => string.Format(Texts.Core.AboutBasedOn, EnvironmentInfo.GreenshotBaseVersion);
         public Visibility PortableBadgeVisibility => GreenshotEnvironment.IsPortable ? Visibility.Visible : Visibility.Collapsed;
         public Visibility BetaTesterBadgeVisibility => CoreConfiguration != null && CoreConfiguration.IsBetaTester ? Visibility.Visible : Visibility.Collapsed;
 
@@ -112,20 +117,20 @@ namespace Greenshot.Views
             }
             catch (Exception ex)
             {
-                Log.Warn("Could not load Greenshot window icon", ex);
+                Log.Warn("Could not load TypicalShot window icon", ex);
             }
 
             DataContext = this;
 
             var version = EnvironmentInfo.GetGreenshotVersion();
-            var versionWithBuild = EnvironmentInfo.GetGreenshotVersion(true);
+            var greenshotVersion = EnvironmentInfo.GreenshotBaseVersion;
 
             AppVersionTitle = $"{GreenshotEdition.ProductName} {version}";
             BitnessText = $"{OsInfo.Bits}-bit";
 
-            WebsiteUrl = $"https://getgreenshot.org/?version={versionWithBuild}";
-            BugsUrl = $"https://getgreenshot.org/tickets/?version={versionWithBuild}";
-            DonationsUrl = $"https://getgreenshot.org/support/?version={versionWithBuild}";
+            WebsiteUrl = $"https://getgreenshot.org/?version={greenshotVersion}";
+            BugsUrl = "https://github.com/TypicalPolar/TypicalShot/issues";
+            DonationsUrl = $"https://getgreenshot.org/support/?version={greenshotVersion}";
 
             // Populate all localized strings from language files
             InitializeLanguage();

@@ -76,6 +76,10 @@ namespace Greenshot.SelfService.ViewModels
                     return texts.SetupVersionChecking;
                 }
 
+                if (!UpdateService.HasUpdateFeed)
+                {
+                    return string.Format(Texts.Settings.UpdateCurrentVersion, _updateService.CurrentVersion);
+                }
                 if (_versionCheckFailed || _updateService.LatestReleaseVersion == null)
                 {
                     return texts.SetupVersionUnknown;
@@ -263,7 +267,7 @@ namespace Greenshot.SelfService.ViewModels
         /// A new icon is hidden until the user shows it, also before Windows wrote its key. Windows 10 has no NotifyIconSettings, there it's never reported as hidden.
         /// </summary>
         /// <param name="currentUser">HKEY_CURRENT_USER</param>
-        /// <param name="executablePath">The path of Greenshot.exe</param>
+        /// <param name="executablePath">The path of TypicalShot.exe</param>
         /// <param name="iconId">The id Greenshot adds its icon with</param>
         /// <returns>True when Windows 11 doesn't show the icon next to the clock</returns>
         internal static bool IsHiddenInOverflow(RegistryKey currentUser, string executablePath, int iconId)
@@ -322,7 +326,7 @@ namespace Greenshot.SelfService.ViewModels
 
         /// <summary>
         /// The path of an executable in a known folder starts with the GUID of the folder,
-        /// e.g. {6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\Greenshot.exe for C:\Program Files\Greenshot\Greenshot.exe
+        /// e.g. {6D809377-6AF0-444B-8957-A3773F02200E}\Greenshot\TypicalShot.exe for C:\Program Files\Greenshot\TypicalShot.exe
         /// </summary>
         internal static bool IsSameExecutable(string registeredPath, string executablePath)
         {

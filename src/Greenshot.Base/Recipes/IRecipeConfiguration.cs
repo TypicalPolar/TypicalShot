@@ -32,7 +32,7 @@ namespace Greenshot.Base.Recipes
     /// Configuration for the Recipe Editor plugin.
     /// </summary>
     [IniSection("Recipe")]
-    [Description("Greenshot Recipe Editor configuration")]
+    [Description("TypicalShot Recipe Editor configuration")]
     public interface IRecipeConfiguration : IIniSection
     {
         [DataMember(Name = "EnableRecipeFeature")]
@@ -49,7 +49,7 @@ namespace Greenshot.Base.Recipes
         [DefaultValue(null)]
         string DisabledRecipeIds { get; set; }
 
-        [Description("Whether recipes can be installed from the Greenshot recipe catalog (greenshot:install-recipe links). An administrator switches it off in greenshot-fixed.ini.")]
+        [Description("Whether recipes can be installed from the TypicalShot recipe catalog (greenshot:install-recipe links). An administrator switches it off in greenshot-fixed.ini.")]
         [DefaultValue(true)]
         [PolicyCategory(PolicyCategories.Common)]
         [NotChangeableByLink]

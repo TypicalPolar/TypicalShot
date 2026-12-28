@@ -51,7 +51,7 @@ namespace Greenshot.Plugins
         private static readonly TimeSpan StartTimeout = TimeSpan.FromSeconds(30);
 
         private static readonly string ApplicationPath = Path.GetDirectoryName(Application.ExecutablePath);
-        private static readonly string PafPath = Path.Combine(Application.StartupPath, @"App\Greenshot");
+        private static readonly string PafPath = Path.Combine(Application.StartupPath, @"App\TypicalShot");
 
         private readonly Dictionary<Type, Func<object, object>> _settingsViews = new();
         private readonly List<IGreenshotPlugin> _startedPlugins = new();
@@ -64,7 +64,12 @@ namespace Greenshot.Plugins
         public IReadOnlyList<string> FoundPluginNames { get; private set; } = Array.Empty<string>();
 
         /// <summary>
-        /// The plugins which aren't signed like Greenshot.exe and weren't approved yet, the user is asked about them after the start
+        /// The names of the plugins which weren't loaded because the user (or the setup) switched them off, as it was at the start
+        /// </summary>
+        public IReadOnlyList<string> SwitchedOffPluginNames { get; private set; } = Array.Empty<string>();
+
+        /// <summary>
+        /// The plugins which aren't signed like TypicalShot.exe and weren't approved yet, the user is asked about them after the start
         /// </summary>
         public IReadOnlyList<HeldBackPlugin> HeldBackPlugins { get; private set; } = Array.Empty<HeldBackPlugin>();
 
@@ -118,7 +123,7 @@ namespace Greenshot.Plugins
         }
 
         /// <summary>
-        /// Ask about each plugin which isn't signed like Greenshot.exe, on the UI thread: Load approves its SHA-256 for the next start,
+        /// Ask about each plugin which isn't signed like TypicalShot.exe, on the UI thread: Load approves its SHA-256 for the next start,
         /// Don't load rejects it, closing the question asks again at the next start
         /// </summary>
         public void AskAboutHeldBackPlugins()
@@ -249,6 +254,11 @@ namespace Greenshot.Plugins
             }
 
             FoundPluginNames = pluginFiles.Select(ConfigurationRestrictions.PluginNameFromFile).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+
+            // The setup installs every plugin, the ones which weren't chosen there are switched off
+            PluginSetupChoice.ApplyFromFile(CoreConfig, pluginFiles);
+            SwitchedOffPluginNames = FoundPluginNames.Where(name => !ConfigurationRestrictions.IsPluginAllowed(CoreConfig, name)
+                && !ConfigurationRestrictions.IsPluginBlockedByAdministrator(CoreConfig, name)).ToList();
 
             // Instantiate all plugins first, greenshot.ini is already loaded so the include / exclude settings apply before a plugin is loaded,
             // then the signature check (see docs/vNext/plugin-loading.md)

@@ -37,7 +37,7 @@ using Dapplo.Ini.WindowsPolicies;
 namespace Greenshot.Editor.Configuration
 {
     [IniSection("Editor")]
-    [Description("Greenshot editor configuration")]
+    [Description("TypicalShot editor configuration")]
     public interface IEditorConfiguration : IIniSection, IAfterLoad
     {
         [Description("Last used colors")]

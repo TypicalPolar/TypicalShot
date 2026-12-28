@@ -133,7 +133,7 @@ namespace Greenshot.SelfService.ViewModels
 
                 // Build complete report combining environment info + memory metrics
                 var sb = new StringBuilder();
-                sb.AppendLine("=== Greenshot System & Memory Diagnostics ===");
+                sb.AppendLine("=== TypicalShot System & Memory Diagnostics ===");
                 sb.AppendLine(EnvironmentInfo.EnvironmentToString(true));
                 sb.AppendLine();
                 sb.AppendLine("=== Memory Information ===");

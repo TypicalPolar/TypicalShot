@@ -164,7 +164,7 @@ namespace Greenshot.Base.Capturing
                     catch (UnauthorizedAccessException ex)
                     {
                         throw new CaptureDeviceException(CaptureDeviceProblem.AccessDenied, Device.Name,
-                            "Windows doesn't allow Greenshot to use the camera: Settings > Privacy & security > Camera > Let desktop apps access your camera.", ex);
+                            "Windows doesn't allow TypicalShot to use the camera: Settings > Privacy & security > Camera > Let desktop apps access your camera.", ex);
                     }
                     catch (Exception ex) when (exclusive && ex is not OperationCanceledException)
                     {

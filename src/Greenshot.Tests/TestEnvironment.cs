@@ -82,6 +82,7 @@ namespace Greenshot.Tests
                 Texts.Register<Greenshot.Plugin.Pdf.IPdfLanguage>(new Greenshot.Plugin.Pdf.PdfLanguageImpl());
                 Texts.Register<Greenshot.Plugin.RecipeEditor.IRecipeEditorLanguage>(new Greenshot.Plugin.RecipeEditor.RecipeEditorLanguageImpl());
                 Texts.Register<Greenshot.Plugin.Stamps.IStampsLanguage>(new Greenshot.Plugin.Stamps.StampsLanguageImpl());
+                Texts.Register<Greenshot.Plugin.T3Code.IT3CodeLanguage>(new Greenshot.Plugin.T3Code.T3CodeLanguageImpl());
                 Texts.Register<Greenshot.Plugin.RapidOcr.IRapidOcrLanguage>(new Greenshot.Plugin.RapidOcr.RapidOcrLanguageImpl());
                 Texts.Register<Greenshot.Plugin.Zxing.IZxingLanguage>(new Greenshot.Plugin.Zxing.ZxingLanguageImpl());
 

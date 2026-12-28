@@ -125,12 +125,13 @@ namespace Greenshot.Tests.Settings
             try
             {
                 config.ResetKey(nameof(ICoreConfiguration.ReadApplicationText));
-                var change = ReadOne("Core.ReadApplicationText", "False");
+                // Off unless the user wants it: recognized text is what the picture shows
+                var change = ReadOne("Core.ReadApplicationText", "True");
                 Assert.True(change.CurrentIsDefault);
-                Assert.Equal("True", change.CurrentValue);
+                Assert.Equal("False", change.CurrentValue);
                 string text = SettingsLink.DescribeChange(change);
-                Assert.Contains("Now: not set, so the default applies: True", text);
-                Assert.Contains("New: False", text);
+                Assert.Contains("Now: not set, so the default applies: False", text);
+                Assert.Contains("New: True", text);
             }
             finally
             {
@@ -148,11 +149,11 @@ namespace Greenshot.Tests.Settings
             bool before = config.ReadApplicationText;
             try
             {
-                config.ReadApplicationText = false;
+                config.ReadApplicationText = true;
                 var change = ReadOne("Core.ReadApplicationText", "");
                 Assert.False(change.CurrentIsDefault);
-                Assert.Equal("True", change.DefaultValue);
-                Assert.Contains("New: not set, so the default applies: True", SettingsLink.DescribeChange(change));
+                Assert.Equal("False", change.DefaultValue);
+                Assert.Contains("New: not set, so the default applies: False", SettingsLink.DescribeChange(change));
             }
             finally
             {

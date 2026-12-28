@@ -140,7 +140,7 @@ namespace Greenshot.Plugin.Office.Destinations
             // Set default if non is set
             if (string.IsNullOrEmpty(attachmentName))
             {
-                attachmentName = "Greenshot Capture";
+                attachmentName = "TypicalShot Capture";
             }
 
             // Make sure it's "clean" so it doesn't corrupt the header

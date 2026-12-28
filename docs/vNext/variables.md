@@ -59,7 +59,7 @@ empty text). *Trusted* values may choose a folder or a program (see Where a text
 | `counter.folder` | number | file names of a file written to a folder (not uploads) | yes | The next free number in the folder the file goes to, read from its files |
 | `counter.global` | number | file names | yes | One number for all files, stored in greenshot.ini; goes up when a file was written or uploaded |
 | `counter.name` | number | file names of a file written to a folder (not uploads) | yes | The next free number among the files of the folder with the same name apart from the number |
-| `env.<name>` | text | when the variable is set | yes | An environment variable of Greenshot's process (as %NAME% in Windows) |
+| `env.<name>` | text | when the variable is set | yes | An environment variable of TypicalShot's process (as %NAME% in Windows) |
 | `export.file` | text | while an export writes a file | yes | The full path of the file written by this export |
 | `export.folder` | text | while an export writes a file | yes | The folder of the file written by this export |
 | `export.name` | text | while an export writes a file | yes | The file name with extension of the file written by this export |

@@ -29,7 +29,7 @@ using System.Text.Json.Nodes;
 namespace Greenshot.Ipc.Cli
 {
     /// <summary>
-    /// Renders the human readable console output of greenshot-cli.exe for LIST_RECIPES and DESCRIBE_RECIPE,
+    /// Renders the human readable console output of typicalshot-cli.exe for LIST_RECIPES and DESCRIBE_RECIPE,
     /// from the same data that JSON clients receive.
     /// </summary>
     public static class CliTextRenderer

@@ -50,6 +50,49 @@ namespace Greenshot.Tests.Native
         }
 
         [Theory]
+        [InlineData(211, 141, 3d)]
+        [InlineData(1200, 1000, 2d)]
+        [InlineData(2560, 1440, 1d)]
+        [InlineData(6000, 100, 1d)]
+        [InlineData(20000, 100, 0.5)]
+        public void GetScale_SmallImagesLarger_LargeOnesAsTheEngineTakesThem(int width, int height, double scale) =>
+            Assert.Equal(scale, Win10OcrProvider.GetScale(width, height, 10000));
+
+        /// <summary>
+        /// A small region with file names at the normal text size (100%): at that size the engine missed most of them
+        /// </summary>
+        [Fact]
+        public async Task DoOcrAsync_SmallRegionWithNormalScreenText_ReadsEveryLine()
+        {
+            Assert.SkipWhen(Environment.OSVersion.Platform != PlatformID.Win32NT, "Windows OCR only runs on Windows.");
+            var provider = new Win10OcrProvider();
+            var language = provider.GetAvailableLanguages().FirstOrDefault(l => l.LanguageTag.StartsWith("en", StringComparison.OrdinalIgnoreCase));
+            if (language == null)
+            {
+                Assert.Skip("No English OCR language is installed.");
+            }
+
+            var names = new[] { "keeplasers.sp", "teamkill_reactions_fix.sp", "survivor_mourn_fix.sp", "survivor_mourn_fix.txt", "balancer_hp.sp" };
+            using var image = new Bitmap(211, 141, PixelFormat.Format32bppArgb);
+            using (var graphics = Graphics.FromImage(image))
+            using (var font = new Font("Segoe UI", 12, GraphicsUnit.Pixel))
+            {
+                graphics.Clear(Color.White);
+                graphics.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
+                for (int index = 0; index < names.Length; index++)
+                {
+                    graphics.DrawString(names[index], font, Brushes.Black, 32, 6 + index * 28);
+                }
+            }
+
+            var lines = await provider.DoOcrAsync(image, language.LanguageTag);
+
+            // The engine sometimes reads an underscore as a space
+            Assert.Equal(names.Select(name => name.Replace('_', ' ')), lines.OrderBy(line => line.Bounds.Top).Select(line => line.Text.Replace('_', ' ')));
+            Assert.InRange(lines[0].Bounds.X, 28, 40);
+        }
+
+        [Theory]
         [InlineData(30d)]
         [InlineData(-25d)]
         [InlineData(10d)]

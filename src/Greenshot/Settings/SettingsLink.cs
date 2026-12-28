@@ -113,7 +113,7 @@ namespace Greenshot.Settings
             var approval = new DefinitionApproval
             {
                 Title = "Change settings",
-                Name = "Change Greenshot settings",
+                Name = "Change TypicalShot settings",
                 Kind = "From a greenshot:config link"
             };
             foreach (var change in changes)
@@ -232,7 +232,7 @@ namespace Greenshot.Settings
             string key = section?.GetKeys().FirstOrDefault(k => string.Equals(k, keyName, StringComparison.OrdinalIgnoreCase));
             if (key == null)
             {
-                change.Problem = "Greenshot has no such setting";
+                change.Problem = "TypicalShot has no such setting";
                 return change;
             }
 

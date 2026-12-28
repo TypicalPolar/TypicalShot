@@ -115,6 +115,11 @@ namespace Greenshot.Base.Interfaces
 
         public static ExportResult Declined { get; } = new ExportResult(ExportStatus.Declined);
 
+        /// <summary>
+        /// Declined, and the user is done with the capture: a picker doesn't ask for another destination
+        /// </summary>
+        public static ExportResult Discarded { get; } = new ExportResult(ExportStatus.Declined);
+
         public static ExportResult Succeeded(string filePath = null, Uri uri = null, string target = null, bool clearsModified = true, bool keepsCapture = false) =>
             new ExportResult(ExportStatus.Succeeded, filePath, uri, target: target, clearsModified: clearsModified, keepsCapture: keepsCapture);
 

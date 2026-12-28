@@ -62,15 +62,15 @@ namespace Greenshot.Shell
             {
                 // Every edition and variant, before a window or the tray icon: otherwise Windows registers an app id of its own
                 // for the tray icon (also for the .zip, which leaves nothing behind)
-                AppUserModelId.SetForCurrentProcess(AppUserModelId.Greenshot);
+                AppUserModelId.SetForCurrentProcess(AppUserModelId.TypicalShot);
 
                 // Fix for Bug 2495900, Multi-user Environment
                 // check whether there's an local instance running already
-                _applicationMutex = ResourceMutex.Create("F48E86D3-E34C-4DB7-8F8F-9A0EA55F0D08", "Greenshot", false);
+                _applicationMutex = ResourceMutex.Create("EAF8E795-3FE1-460C-B0C2-F1EC84796F32", "TypicalShot", false);
 
                 var isAlreadyRunning = !_applicationMutex.IsLocked;
 
-                // A command (e.g. a file, --recipe, --reload, --exit) is handled exactly like one from greenshot-cli.exe:
+                // A command (e.g. a file, --recipe, --reload, --exit) is handled exactly like one from typicalshot-cli.exe:
                 // the unparsed arguments are sent as a CLI request and parsed by the running Greenshot
                 IpcEnvelope startupCommand = null;
                 if (options.CommandArguments.Length > 0)
@@ -87,7 +87,7 @@ namespace Greenshot.Shell
                     startupCommand = IpcEnvelope.CreateCli(options.CommandArguments, IpcSources.Cli, Environment.CurrentDirectory);
                     if (isAlreadyRunning)
                     {
-                        Log.Info($"Sending the command '{parsed.Envelope.Command}' to the running Greenshot.");
+                        Log.Info($"Sending the command '{parsed.Envelope.Command}' to the running TypicalShot.");
                         NamedPipeClient.SendMessage(startupCommand);
                         FreeMutex();
                         return;
@@ -113,7 +113,7 @@ namespace Greenshot.Shell
                 // (a link in the Startup folder, another Run value, Windows restarting its apps) was first, nobody needs to be told
                 if (isAlreadyRunning && (options.Autostart || options.Restore))
                 {
-                    Log.Info($"Greenshot runs already, this start by Windows ({(options.Autostart ? "--autostart" : "--restore")}) ends.");
+                    Log.Info($"TypicalShot runs already, this start by Windows ({(options.Autostart ? "--autostart" : "--restore")}) ends.");
                     FreeMutex();
                     return;
                 }
@@ -129,7 +129,7 @@ namespace Greenshot.Shell
                         currentProcessId = currentProcess.Id;
                     }
 
-                    foreach (Process greenshotProcess in Process.GetProcessesByName("greenshot"))
+                    foreach (Process greenshotProcess in Process.GetProcessesByName("TypicalShot"))
                     {
                         try
                         {
@@ -219,6 +219,10 @@ namespace Greenshot.Shell
                 Dispatcher.PushFrame(MessageLoop);
                 GC.KeepAlive(shell);
                 Log.Debug("The message loop ended.");
+                if (_restartAfterExit)
+                {
+                    StartAgain();
+                }
             }
             catch (Exception ex)
             {
@@ -238,6 +242,31 @@ namespace Greenshot.Shell
         internal static void EndMessageLoop()
         {
             MessageLoop.Continue = false;
+        }
+
+        private static bool _restartAfterExit;
+
+        /// <summary>
+        /// Start Greenshot again when the shutdown is done
+        /// </summary>
+        internal static void RestartAfterExit() => _restartAfterExit = true;
+
+        /// <summary>
+        /// Start a new Greenshot, which waits until this process ended: until then greenshot.ini is locked
+        /// </summary>
+        private static void StartAgain()
+        {
+            try
+            {
+                using var currentProcess = Process.GetCurrentProcess();
+                var arguments = RestartManagerHelper.CreateStartAgainArguments(currentProcess.Id, IniConfigRegistry.Get().OverrideDirectory);
+                Log.InfoFormat("Starting TypicalShot again: {0}", arguments);
+                using var newProcess = Process.Start(new ProcessStartInfo(Application.ExecutablePath, arguments) { UseShellExecute = false });
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Couldn't start TypicalShot again", ex);
+            }
         }
 
         /// <summary>

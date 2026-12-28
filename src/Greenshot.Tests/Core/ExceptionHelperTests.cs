@@ -101,7 +101,7 @@ namespace Greenshot.Tests.Core
             string hash = "bda64fc43a57";
             string url = ExceptionHelper.GetGitHubSearchUrl(hash);
 
-            Assert.Contains("github.com/greenshot/greenshot/issues", url);
+            Assert.Contains("github.com/TypicalPolar/TypicalShot/issues", url);
             Assert.Contains(hash, url);
         }
 

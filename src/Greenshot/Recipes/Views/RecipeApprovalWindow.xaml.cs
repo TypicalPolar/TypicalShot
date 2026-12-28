@@ -201,7 +201,7 @@ namespace Greenshot.Recipes.Views
         public Visibility CatalogUpdateVisibility => IsValidationError && CatalogRecipeId != null ? Visibility.Visible : Visibility.Collapsed;
 
         public string WindowTitleSubtitle { get; private set; }
-        public string WindowFullTitle => $"Greenshot{WindowTitleSubtitle}";
+        public string WindowFullTitle => $"TypicalShot{WindowTitleSubtitle}";
         public string HeaderIcon { get; private set; }
         public string HeaderTitle { get; private set; }
         public string HeaderDescription { get; private set; }
@@ -1012,7 +1012,7 @@ namespace Greenshot.Recipes.Views
             report.AppendLine(string.IsNullOrEmpty(RecipeVersion) ? $"Recipe: {RecipeName} ({RecipeId})" : $"Recipe: {RecipeName} {RecipeVersion} ({RecipeId})");
             report.AppendLine($"File: {FilePath}");
             report.AppendLine($"SHA-256: {FileHash}");
-            report.AppendLine($"Greenshot: {EnvironmentInfo.GetGreenshotVersion()}");
+            report.AppendLine($"TypicalShot: {EnvironmentInfo.GetGreenshotVersion()}");
             report.AppendLine("Errors:");
             foreach (var error in ValidationErrors)
             {

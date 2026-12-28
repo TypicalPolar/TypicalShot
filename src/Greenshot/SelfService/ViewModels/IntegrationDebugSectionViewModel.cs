@@ -84,7 +84,7 @@ namespace Greenshot.SelfService.ViewModels
         public Brush ActionFeedbackBrush { get => _actionFeedbackBrush; set { _actionFeedbackBrush = value; OnPropertyChanged(); } }
 
         public string BaseDirectory => AppDomain.CurrentDomain.BaseDirectory;
-        public string ProxyPath => Path.Combine(BaseDirectory, "greenshot-proxy.exe");
+        public string ProxyPath => Path.Combine(BaseDirectory, "typicalshot-proxy.exe");
         public string ChromeManifestPath => Path.Combine(BaseDirectory, "org.greenshot.proxy.json");
         public string FirefoxManifestPath => Path.Combine(BaseDirectory, "org.greenshot.proxy-firefox.json");
         public string ExtensionDirectory => Path.GetFullPath(Path.Combine(BaseDirectory, @"..\..\..\..\Greenshot.BrowserExtension"));
@@ -128,7 +128,7 @@ namespace Greenshot.SelfService.ViewModels
             }
 
             // Custom URL Scheme: greenshot://
-            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Classes\greenshot\shell\open\command"))
+            using (var key = Registry.CurrentUser.OpenSubKey(@"Software\Classes\typicalshot\shell\open\command"))
             {
                 var val = key?.GetValue(null)?.ToString();
                 string target = GetCommandProgram(val);
@@ -190,10 +190,10 @@ namespace Greenshot.SelfService.ViewModels
                 }
 
                 // Custom URL Scheme: greenshot://
-                string exePath = Path.Combine(BaseDirectory, "Greenshot.exe");
-                using (var key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\greenshot"))
+                string exePath = Path.Combine(BaseDirectory, "TypicalShot.exe");
+                using (var key = Registry.CurrentUser.CreateSubKey(@"Software\Classes\typicalshot"))
                 {
-                    key?.SetValue(null, "URL:Greenshot Protocol");
+                    key?.SetValue(null, "URL:TypicalShot Protocol");
                     key?.SetValue("URL Protocol", "");
                     using (var iconKey = key.CreateSubKey("DefaultIcon"))
                     {
@@ -223,7 +223,7 @@ namespace Greenshot.SelfService.ViewModels
                 Registry.CurrentUser.DeleteSubKeyTree(@"Software\Google\Chrome\NativeMessagingHosts\org.greenshot.proxy", false);
                 Registry.CurrentUser.DeleteSubKeyTree(@"Software\Microsoft\Edge\NativeMessagingHosts\org.greenshot.proxy", false);
                 Registry.CurrentUser.DeleteSubKeyTree(@"Software\Mozilla\NativeMessagingHosts\org.greenshot.proxy", false);
-                Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\greenshot", false);
+                Registry.CurrentUser.DeleteSubKeyTree(@"Software\Classes\typicalshot", false);
 
                 CheckStatus();
                 ActionFeedback = Texts.SelfService.DebugUnregisterSuccess;

@@ -57,7 +57,7 @@ public sealed class ProtectedRecordFile<TRecord> where TRecord : class
     /// A file in %LocalAppData%\Greenshot
     /// </summary>
     public static string InLocalAppData(string fileName) =>
-        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Greenshot", fileName);
+        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "TypicalShot", fileName);
 
     /// <summary>
     /// The records by key (ignoring case). A file which can't be read (e.g. a profile copied to another computer) is moved to

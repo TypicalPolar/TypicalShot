@@ -391,6 +391,7 @@ namespace Greenshot.Base.Core
             ExcludePlugins ??= new List<string>();
             IncludePlugins ??= new List<string>();
             ExcludePluginNames ??= new List<string>();
+            SetupExcludedPluginNames ??= new List<string>();
             AllowedPluginNames ??= new List<string>();
             BlockedPluginNames ??= new List<string>();
             AllowedDestinations ??= new List<string>();

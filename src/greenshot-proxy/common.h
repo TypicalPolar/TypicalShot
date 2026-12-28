@@ -1,7 +1,7 @@
 #pragma once
 
 /*
- * Shared definitions for greenshot-cli.exe (console CLI) and greenshot-proxy.exe (browser / shell integration).
+ * Shared definitions for typicalshot-cli.exe (console CLI) and typicalshot-proxy.exe (browser / shell integration).
  *
  * Both executables are built WITHOUT the C runtime: they only use the Win32 API (kernel32, advapi32, shell32),
  * see rt.h for the small replacements. This keeps them tiny and fast to start. All parsing of command lines,
@@ -25,7 +25,7 @@ typedef unsigned int UINT32_T;
 #define MIN_JSON_PAYLOAD_SIZE 2u               /* Minimum valid JSON e.g. "{}" */
 #define CHUNK_SIZE 65536u                      /* Relay copy buffer (heap allocated) */
 #define COLD_START_TIMEOUT_MS 8000             /* Max wait for Greenshot to create its pipe after starting it */
-#define PIPE_PREFIX L"\\\\.\\pipe\\Greenshot_"
+#define PIPE_PREFIX L"\\\\.\\pipe\\TypicalShot_"
 #define STARTUP_MUTEX_PREFIX L"Local\\Greenshot_Startup_"
 
 #define PROXY_CLIENT_VERSION "1.4.0"

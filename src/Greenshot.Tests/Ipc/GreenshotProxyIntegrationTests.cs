@@ -39,8 +39,8 @@ namespace Greenshot.Tests.Ipc
     /// </summary>
     internal static class ProxyBinaries
     {
-        public const string Cli = "greenshot-cli.exe";
-        public const string Proxy = "greenshot-proxy.exe";
+        public const string Cli = "typicalshot-cli.exe";
+        public const string Proxy = "typicalshot-proxy.exe";
 
         public static string Find(string fileName)
         {
@@ -77,11 +77,11 @@ namespace Greenshot.Tests.Ipc
             {
                 return $"{fileName} was not found in the build output (build the solution with MSBuild, including the C++ projects).";
             }
-            if (needsPipe && Process.GetProcessesByName("Greenshot").Length > 0)
+            if (needsPipe && Process.GetProcessesByName("TypicalShot").Length > 0)
             {
                 return "Greenshot is running and owns the pipe these tests need.";
             }
-            if (needsPipe && Process.GetProcessesByName("greenshot-mcp").Length > 0)
+            if (needsPipe && Process.GetProcessesByName("typicalshot-mcp").Length > 0)
             {
                 return "greenshot-mcp is running and connected to the pipe these tests need.";
             }
@@ -99,7 +99,7 @@ namespace Greenshot.Tests.Ipc
     }
 
     /// <summary>
-    /// Runs greenshot-cli.exe / greenshot-proxy.exe against an in-process fake Greenshot pipe server.
+    /// Runs typicalshot-cli.exe / typicalshot-proxy.exe against an in-process fake Greenshot pipe server.
     /// </summary>
     public class GreenshotProxyIntegrationTests
     {
@@ -184,7 +184,7 @@ namespace Greenshot.Tests.Ipc
                 string stdout = process.StandardOutput.ReadToEnd();
                 Assert.True(process.WaitForExit(5000));
                 Assert.Equal(0, process.ExitCode);
-                Assert.Contains("Greenshot Proxy CLI", stdout);
+                Assert.Contains("TypicalShot Proxy CLI", stdout);
                 Assert.Contains("--list-recipes", stdout);
                 Assert.Contains("--recipe", stdout);
             }

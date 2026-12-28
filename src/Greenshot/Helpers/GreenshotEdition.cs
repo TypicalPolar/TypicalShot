@@ -24,7 +24,7 @@ using Greenshot.Base.Core;
 namespace Greenshot.Helpers
 {
     /// <summary>
-    /// The edition this Greenshot.exe was built as. Greenshot Light (built with /p:GreenshotEdition=Light, which defines
+    /// The edition this TypicalShot.exe was built as. Greenshot Light (built with /p:GreenshotEdition=Light, which defines
     /// GREENSHOT_LIGHT) is the basics only: it doesn't load plugins and has no AI tools (greenshot-mcp) and no browser
     /// extension. That code is compiled out with #if GREENSHOT_LIGHT where it starts.
     /// </summary>

@@ -49,7 +49,7 @@ namespace Greenshot.Helpers
         /// <summary>
         /// Directory where editor state is stored for restore after a system restart.
         /// </summary>
-        public static string StateDirectory => Path.Combine(Path.GetTempPath(), "Greenshot", "RestartState");
+        public static string StateDirectory => Path.Combine(Path.GetTempPath(), "TypicalShot", "RestartState");
 
         /// <summary>
         /// How long the end of the session waits for the editors to save their state
@@ -64,13 +64,26 @@ namespace Greenshot.Helpers
         /// <param name="iniDirectory">The active --ini-directory (absolute) or null</param>
         internal static string CreateRestartArguments(string iniDirectory)
         {
+            return "--restore" + CreateIniDirectoryArgument(iniDirectory);
+        }
+
+        /// <summary>
+        /// Creates the command line to start Greenshot again after this one exited: the new one waits for the end of this process
+        /// </summary>
+        /// <param name="processId">The process which exits</param>
+        /// <param name="iniDirectory">The active --ini-directory (absolute) or null</param>
+        internal static string CreateStartAgainArguments(int processId, string iniDirectory) =>
+            $"--wait-for-exit {processId}{CreateIniDirectoryArgument(iniDirectory)}";
+
+        private static string CreateIniDirectoryArgument(string iniDirectory)
+        {
             if (string.IsNullOrEmpty(iniDirectory))
             {
-                return "--restore";
+                return string.Empty;
             }
 
             // A trailing backslash (e.g. D:\) would escape the closing quote, so double it
-            return $"--restore --ini-directory \"{(iniDirectory.EndsWith(@"\") ? iniDirectory + @"\" : iniDirectory)}\"";
+            return $" --ini-directory \"{(iniDirectory.EndsWith(@"\") ? iniDirectory + @"\" : iniDirectory)}\"";
         }
 
         /// <summary>
@@ -147,7 +160,7 @@ namespace Greenshot.Helpers
             }
             catch (Exception ex)
             {
-                Log.Debug("Could not tell the named pipe clients that Greenshot exits.", ex);
+                Log.Debug("Could not tell the named pipe clients that TypicalShot exits.", ex);
             }
         }
 
@@ -259,7 +272,7 @@ namespace Greenshot.Helpers
         /// </summary>
         public static void RestoreState()
         {
-            Log.InfoFormat("Greenshot started with a request to restore state.");
+            Log.InfoFormat("TypicalShot started with a request to restore state.");
             try
             {
                 string stateDir = StateDirectory;

@@ -3,8 +3,12 @@ Name: "plugins\zxing"; Description: {cm:zxing}; Types: default full custom; Flag
 
 [Files]
 ; The plugin and the libraries only it uses; the build removed its copies of the files Greenshot itself installs
-Source: {#PluginDir}\Greenshot.Plugin.Zxing\*.dll; DestDir: {app}\Plugins\Greenshot.Plugin.Zxing; Components: plugins\zxing; Flags: {#DefaultInstallFlags};
-Source: {#SolutionDir}\Greenshot.Plugin.Zxing\Languages\greenshot.zxing.*.ini; DestDir: {app}\Languages; Components: plugins\zxing; Flags: {#DefaultInstallFlags};
+Source: {#PluginDir}\Greenshot.Plugin.Zxing\*.dll; DestDir: {app}\Plugins\Greenshot.Plugin.Zxing; Flags: {#DefaultInstallFlags};
+Source: {#SolutionDir}\Greenshot.Plugin.Zxing\Languages\greenshot.zxing.*.ini; DestDir: {app}\Languages; Flags: {#DefaultInstallFlags};
+
+[INI]
+; Not chosen: installed, but switched off until the user switches it on in the settings (see all-plugins.iss)
+Filename: {#PluginChoiceFile}; Section: "SwitchedOff"; Key: "Zxing"; String: "1"; Components: not plugins\zxing
 
 [CustomMessages]
 zxing=ZXing QR/Barcode plug-in

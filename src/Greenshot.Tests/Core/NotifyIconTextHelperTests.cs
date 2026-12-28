@@ -37,7 +37,7 @@ namespace Greenshot.Tests.Core
         [InlineData("\r\n\t")]
         public void ToNotifyIconText_NullOrWhitespace_ReturnsFallback(string text)
         {
-            Assert.Equal("Greenshot", NotifyIconTextHelper.ToNotifyIconText(text));
+            Assert.Equal("TypicalShot", NotifyIconTextHelper.ToNotifyIconText(text));
         }
 
         [Theory]

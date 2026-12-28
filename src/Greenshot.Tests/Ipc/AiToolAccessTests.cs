@@ -43,7 +43,7 @@ using Xunit;
 namespace Greenshot.Tests.Ipc
 {
     /// <summary>
-    /// The rules for AI tools (greenshot-mcp.exe): whitelist, consent, excluded processes, window ids and the LIST_WINDOWS /
+    /// The rules for AI tools (typicalshot-mcp.exe): whitelist, consent, excluded processes, window ids and the LIST_WINDOWS /
     /// LIST_AI_TOOLS / RUN_AI_TOOL replies.
     /// Shares the collection with the other dispatcher tests, as it changes the core configuration.
     /// </summary>
@@ -478,11 +478,11 @@ namespace Greenshot.Tests.Ipc
         }
 
         [Theory]
-        [InlineData(@"C:\Program Files\Greenshot\greenshot-mcp.exe", @"C:\Program Files\Greenshot\", true)]
-        [InlineData(@"C:\Program Files\Greenshot\GREENSHOT-MCP.EXE", @"C:\Program Files\Greenshot", true)]
-        [InlineData(@"C:\Users\me\Downloads\greenshot-mcp.exe", @"C:\Program Files\Greenshot\", false)]
+        [InlineData(@"C:\Program Files\Greenshot\typicalshot-mcp.exe", @"C:\Program Files\Greenshot\", true)]
+        [InlineData(@"C:\Program Files\Greenshot\TYPICALSHOT-MCP.EXE", @"C:\Program Files\Greenshot", true)]
+        [InlineData(@"C:\Users\me\Downloads\typicalshot-mcp.exe", @"C:\Program Files\Greenshot\", false)]
         [InlineData(@"C:\Program Files\Greenshot\other.exe", @"C:\Program Files\Greenshot\", false)]
-        [InlineData(@"D:\code\greenshot\publish\greenshot-mcp.exe", @"C:\Program Files\Greenshot\", true)]
+        [InlineData(@"D:\code\greenshot\publish\typicalshot-mcp.exe", @"C:\Program Files\Greenshot\", true)]
         [InlineData(null, @"C:\Program Files\Greenshot\", false)]
         public void McpServer_MustBeInGreenshotsDirectory(string serverPath, string greenshotDirectory, bool trusted)
         {
@@ -491,14 +491,14 @@ namespace Greenshot.Tests.Ipc
         }
 
         [Theory]
-        [InlineData(@"C:\Program Files\Greenshot\greenshot-cli.exe", "cli", true)]
-        [InlineData(@"C:\Program Files\Greenshot\Greenshot.exe", "cli", true)]
-        [InlineData(@"C:\Program Files\Greenshot\greenshot-proxy.exe", "url_scheme", true)]
-        [InlineData(@"C:\Program Files\Greenshot\greenshot-proxy.exe", "native_messaging", true)]
-        [InlineData(@"C:\Program Files\Greenshot\greenshot-proxy.exe", "open_with", true)]
-        [InlineData(@"C:\Program Files\Greenshot\greenshot-proxy.exe", "cli", false)]
-        [InlineData(@"C:\Program Files\Greenshot\greenshot-cli.exe", "native_messaging", false)]
-        [InlineData(@"C:\Users\me\Downloads\greenshot-cli.exe", "cli", false)]
+        [InlineData(@"C:\Program Files\Greenshot\typicalshot-cli.exe", "cli", true)]
+        [InlineData(@"C:\Program Files\Greenshot\TypicalShot.exe", "cli", true)]
+        [InlineData(@"C:\Program Files\Greenshot\typicalshot-proxy.exe", "url_scheme", true)]
+        [InlineData(@"C:\Program Files\Greenshot\typicalshot-proxy.exe", "native_messaging", true)]
+        [InlineData(@"C:\Program Files\Greenshot\typicalshot-proxy.exe", "open_with", true)]
+        [InlineData(@"C:\Program Files\Greenshot\typicalshot-proxy.exe", "cli", false)]
+        [InlineData(@"C:\Program Files\Greenshot\typicalshot-cli.exe", "native_messaging", false)]
+        [InlineData(@"C:\Users\me\Downloads\typicalshot-cli.exe", "cli", false)]
         [InlineData(@"C:\Program Files\Greenshot\evil.exe", "cli", false)]
         [InlineData(null, "cli", false)]
         public void PipeClients_MustBeGreenshotsOwnPrograms(string clientPath, string source, bool allowed)

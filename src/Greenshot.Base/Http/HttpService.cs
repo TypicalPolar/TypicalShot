@@ -78,7 +78,7 @@ namespace Greenshot.Base.Http
             {
                 Timeout = timeout
             };
-            _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"Greenshot/{EnvironmentInfo.GetGreenshotVersion(true)}");
+            _httpClient.DefaultRequestHeaders.UserAgent.ParseAdd($"TypicalShot/{EnvironmentInfo.GetGreenshotVersion(true)}");
         }
 
         internal static HttpClientHandler CreateHandler(bool followRedirects)

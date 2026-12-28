@@ -4006,7 +4006,7 @@ namespace Greenshot.Editor.Drawing
                     SelectElements(dcs);
                     return;
                 }
-                LOG.Warn("The Greenshot elements on the clipboard couldn't be read, pasting the other content.");
+                LOG.Warn("The TypicalShot elements on the clipboard couldn't be read, pasting the other content.");
             }
 
             var clipboard = ClipboardHelper.ReadSnapshot(ClipboardHelper.SelectImageReadFormats().Concat(ClipboardHelper.TextReadFormats));

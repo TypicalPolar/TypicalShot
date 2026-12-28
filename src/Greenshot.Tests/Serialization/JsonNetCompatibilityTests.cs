@@ -443,7 +443,7 @@ namespace Greenshot.Tests.Serialization
         }
 
         /// <summary>
-        /// As greenshot-proxy.exe (HELLO, CLI) and the browser extension write the messages: unknown properties, numbers where texts are expected
+        /// As typicalshot-proxy.exe (HELLO, CLI) and the browser extension write the messages: unknown properties, numbers where texts are expected
         /// </summary>
         [Fact]
         public void IpcFrames_OfTheProxyAndTheBrowserExtension_AreRead()

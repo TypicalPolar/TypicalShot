@@ -29,7 +29,7 @@ using Greenshot.Base.Core;
 namespace Greenshot.Plugin.Atlassian.Confluence;
 
 [IniSection("Confluence")]
-[Description("Greenshot Confluence Plugin configuration")]
+[Description("TypicalShot Confluence Plugin configuration")]
 public interface IConfluenceConfiguration : IIniSection
 {
     [Description("Url to Confluence system (e.g., https://confluence.example.com or https://domain.atlassian.net/wiki for Cloud).")]

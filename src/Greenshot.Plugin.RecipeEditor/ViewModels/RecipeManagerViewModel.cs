@@ -245,7 +245,7 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
             }
             if (Is(TriggerConfig.TypeCommandline))
             {
-                string label = $"⌨ greenshot-cli.exe run {t.GetParameter<string>("Command") ?? Recipe.Id}";
+                string label = $"⌨ typicalshot-cli.exe run {t.GetParameter<string>("Command") ?? Recipe.Id}";
                 if (t.GetParameter("AllowBrowserInvocation", false))
                 {
                     label += t.IsBrowserInvocationApproved ? " " + Texts.Get<IRecipeEditorLanguage>().TriggerSuffixWebPages : " " + Texts.Get<IRecipeEditorLanguage>().TriggerSuffixWebPagesNotApproved;
@@ -505,8 +505,8 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
 
         private void ExecuteGetMoreRecipes()
         {
-            // The catalog filters by the file version (1.4.123), the assembly version is only 1.4.0.0
-            string url = _catalog?.CatalogUrl ?? RecipeCatalogUrl + Uri.EscapeDataString(typeof(EnvironmentInfo).Assembly.GetName().Version?.ToString(3) ?? string.Empty);
+            // The catalog filters by the Greenshot version
+            string url = _catalog?.CatalogUrl ?? RecipeCatalogUrl + EnvironmentInfo.GreenshotBaseVersion;
             try
             {
                 System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });

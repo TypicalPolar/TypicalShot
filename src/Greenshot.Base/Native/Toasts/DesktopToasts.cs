@@ -86,7 +86,7 @@ namespace Greenshot.Base.Native.Toasts
         /// its icon folder. Call it before <see cref="Register"/>, which then writes the own registration.
         /// </summary>
         /// <param name="appId">The own app id: it is kept, only the Toolkit's values are removed from it</param>
-        /// <param name="exeFileName">The file name of the exe, e.g. Greenshot.exe</param>
+        /// <param name="exeFileName">The file name of the exe, e.g. TypicalShot.exe</param>
         /// <returns>The app ids whose registration was removed</returns>
         public static IReadOnlyCollection<string> RemoveOldRegistrations(string appId, string exeFileName)
         {
@@ -133,7 +133,7 @@ namespace Greenshot.Base.Native.Toasts
         }
 
         /// <summary>
-        /// The file name of the exe a command line starts, e.g. Greenshot.exe for "C:\Program Files\Greenshot\Greenshot.exe" -ToastActivated
+        /// The file name of the exe a command line starts, e.g. TypicalShot.exe for "C:\Program Files\Greenshot\TypicalShot.exe" -ToastActivated
         /// </summary>
         internal static string GetExeFileName(string commandLine)
         {

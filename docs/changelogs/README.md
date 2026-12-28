@@ -4,6 +4,10 @@ This directory contains comprehensive changelogs for all Greenshot releases.
 
 ## Available Changelogs
 
+### TypicalShot
+
+- **[TypicalShot](CHANGELOG-TypicalShot.md)** - What TypicalShot adds to Greenshot, with its own versions
+
 ### Stable Releases
 
 - **[1.3 Series](CHANGELOG-1.3.md)** - All stable releases from 1.3.290 to 1.3.315 (May 2025 - March 2026)

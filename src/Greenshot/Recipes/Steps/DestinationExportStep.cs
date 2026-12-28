@@ -49,7 +49,7 @@ namespace Greenshot.Recipes.Steps
     [StepParameter("ImportMode", ContractDataType.Enum, DefaultValue = "OpenAsCapture", Description = "OpenAsCapture: the capture becomes the surface (CurrentEditor replaces it, AvailableEditor opens a tab); AddAsImage: the capture is added as image (Editor)", AllowedValues = new[] { "OpenAsCapture", "AddAsImage" })]
     [StepParameter("MatchSizeToCapture", ContractDataType.Boolean, Description = "Size the editor to the capture (Editor)")]
     [StepParameter("PrinterName", ContractDataType.String, Description = "Printer to use (Printer)")]
-    [StepParameter("ShowPrintOptions", ContractDataType.Boolean, Description = "Show Greenshot print options (empty uses configuration)")]
+    [StepParameter("ShowPrintOptions", ContractDataType.Boolean, Description = "Show TypicalShot print options (empty uses configuration)")]
     [StepParameter("ShowPrinterDialog", ContractDataType.Boolean, Description = "Show the system printer dialog")]
     [StepParameter("AllowRotate", ContractDataType.Boolean, Description = "Rotate to fit the page (Printer)")]
     [StepParameter("AllowEnlarge", ContractDataType.Boolean, Description = "Enlarge to fit the page (Printer)")]

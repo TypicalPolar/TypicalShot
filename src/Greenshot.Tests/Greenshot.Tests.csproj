@@ -9,7 +9,7 @@
     <!-- The tests don't pass TestContext.Current.CancellationToken to every call that takes a token, a hanging test is stopped by the runner -->
     <NoWarn>$(NoWarn);xUnit1051</NoWarn>
     <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
-    <!-- Like Greenshot.exe, which it references (see Greenshot.csproj) -->
+    <!-- Like TypicalShot.exe, which it references (see Greenshot.csproj) -->
     <PlatformTarget>x64</PlatformTarget>
   </PropertyGroup>
 
@@ -44,6 +44,7 @@
     <ProjectReference Include="..\Greenshot.Plugin.Dropbox\Greenshot.Plugin.Dropbox.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.Office\Greenshot.Plugin.Office.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.Pdf\Greenshot.Plugin.Pdf.csproj" />
+    <ProjectReference Include="..\Greenshot.Plugin.T3Code\Greenshot.Plugin.T3Code.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.RecipeEditor\Greenshot.Plugin.RecipeEditor.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.Stamps\Greenshot.Plugin.Stamps.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.GreenBoard\Greenshot.Plugin.GreenBoard.csproj" />

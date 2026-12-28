@@ -80,12 +80,12 @@ namespace Greenshot.Mcp
             }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                return ErrorResult($"Could not talk to Greenshot: {ex.Message}");
+                return ErrorResult($"Could not talk to TypicalShot: {ex.Message}");
             }
 
             if (!string.Equals((string?)reply["status"], "ok", StringComparison.OrdinalIgnoreCase))
             {
-                string message = (string?)reply["stderr"] ?? (string?)reply["streamed_stderr"] ?? "Greenshot reported an error.";
+                string message = (string?)reply["stderr"] ?? (string?)reply["streamed_stderr"] ?? "TypicalShot reported an error.";
                 return ErrorResult(message);
             }
             return onSuccess(reply);

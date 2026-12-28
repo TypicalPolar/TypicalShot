@@ -38,7 +38,7 @@ namespace Greenshot.Tests.Ipc
     public class NamedPipeIpcTests
     {
         /// <summary>
-        /// Greenshot.exe sends its command arguments as the same CLI request that greenshot-cli.exe and greenshot-proxy.exe send.
+        /// TypicalShot.exe sends its command arguments as the same CLI request that typicalshot-cli.exe and typicalshot-proxy.exe send.
         /// </summary>
         [Fact]
         public void EnvelopeSerialization_Cli_MatchesTheProxyRequest()
@@ -69,7 +69,7 @@ namespace Greenshot.Tests.Ipc
             Assert.Equal(expectedSid, userSid);
 
             string pipeName = NamedPipeEndpoint.GetPipeName();
-            Assert.Equal("Greenshot_" + userSid, pipeName);
+            Assert.Equal("TypicalShot_" + userSid, pipeName);
 
             var security = NamedPipeEndpoint.CreateServerSecurity();
             Assert.NotNull(security);

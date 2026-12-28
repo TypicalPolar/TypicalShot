@@ -54,15 +54,15 @@ namespace Greenshot.Tests.Core
             var directory = WriteTemplates();
             try
             {
-                var admx = File.ReadAllText(Path.Combine(directory, "greenshot.admx"));
-                var adml = File.ReadAllText(Path.Combine(directory, "en-US", "greenshot.adml"));
+                var admx = File.ReadAllText(Path.Combine(directory, "typicalshot.admx"));
+                var adml = File.ReadAllText(Path.Combine(directory, "en-US", "typicalshot.adml"));
 
-                Assert.Contains(@"SOFTWARE\Policies\Greenshot\Greenshot\Core", admx);
-                Assert.Contains(@"SOFTWARE\Policies\Greenshot\Greenshot\Recommended\Core", admx);
+                Assert.Contains(@"SOFTWARE\Policies\TypicalShot\TypicalShot\Core", admx);
+                Assert.Contains(@"SOFTWARE\Policies\TypicalShot\TypicalShot\Recommended\Core", admx);
                 Assert.Contains("\"OutputFileFormat\"", admx);
                 Assert.Contains("\"BlockedDestinations\"", admx);
                 Assert.Contains(PolicyCategories.Common, adml);
-                Assert.Contains("Greenshot 1.4 or later", adml);
+                Assert.Contains("TypicalShot 0.1 or later", adml);
             }
             finally
             {
@@ -81,7 +81,7 @@ namespace Greenshot.Tests.Core
             var directory = WriteTemplates();
             try
             {
-                var admx = File.ReadAllText(Path.Combine(directory, "greenshot.admx"));
+                var admx = File.ReadAllText(Path.Combine(directory, "typicalshot.admx"));
                 Assert.DoesNotContain("\"" + key + "\"", admx);
             }
             finally
@@ -91,8 +91,8 @@ namespace Greenshot.Tests.Core
         }
 
         /// <summary>
-        /// Greenshot.exe --policy-templates: the sections are found in the assemblies next to it, the plugins included
-        /// (in the test output the plugin dlls are next to Greenshot.exe)
+        /// TypicalShot.exe --policy-templates: the sections are found in the assemblies next to it, the plugins included
+        /// (in the test output the plugin dlls are next to TypicalShot.exe)
         /// </summary>
         [Fact]
         public void WriteForInstallation_FindsTheSectionsOfGreenshotAndThePlugins()
@@ -101,15 +101,15 @@ namespace Greenshot.Tests.Core
             try
             {
                 Assert.True(PolicyTemplates.WriteForInstallation(directory));
-                var admx = File.ReadAllText(Path.Combine(directory, "greenshot.admx"));
-                Assert.Contains(@"Greenshot\Greenshot\Core", admx);
-                Assert.Contains(@"Greenshot\Greenshot\Editor", admx);
-                Assert.Contains(@"Greenshot\Greenshot\Jira", admx);
-                Assert.Contains(@"Greenshot\Greenshot\Box", admx);
-                Assert.Contains(@"Greenshot\Greenshot\Collage", admx);
-                Assert.Contains(@"Greenshot\Greenshot\GreenBoard", admx);
-                Assert.Contains(@"Greenshot\Greenshot\RapidOcr", admx);
-                Assert.Contains(@"Greenshot\Greenshot\ExternalCommand\DisabledCommands", admx);
+                var admx = File.ReadAllText(Path.Combine(directory, "typicalshot.admx"));
+                Assert.Contains(@"TypicalShot\TypicalShot\Core", admx);
+                Assert.Contains(@"TypicalShot\TypicalShot\Editor", admx);
+                Assert.Contains(@"TypicalShot\TypicalShot\Jira", admx);
+                Assert.Contains(@"TypicalShot\TypicalShot\Box", admx);
+                Assert.Contains(@"TypicalShot\TypicalShot\Collage", admx);
+                Assert.Contains(@"TypicalShot\TypicalShot\GreenBoard", admx);
+                Assert.Contains(@"TypicalShot\TypicalShot\RapidOcr", admx);
+                Assert.Contains(@"TypicalShot\TypicalShot\ExternalCommand\DisabledCommands", admx);
                 // Sign-in tokens are never a policy
                 Assert.DoesNotContain("\"RefreshToken\"", admx);
                 // Nor what a plugin keeps for itself: a position on the screen, a cache, the keys of Greenshot 1.3 which are only read to convert them
@@ -134,7 +134,7 @@ namespace Greenshot.Tests.Core
             var reg = PolicyTemplates.CreateRegFile("[Core]\r\nBlockedDestinations=Printer,Box\r\nAskForUnsignedPlugins=False\r\n");
 
             Assert.StartsWith("Windows Registry Editor Version 5.00", reg.TrimStart('﻿'));
-            Assert.Contains(@"[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\Greenshot\Greenshot\Core]", reg);
+            Assert.Contains(@"[HKEY_LOCAL_MACHINE\SOFTWARE\Policies\TypicalShot\TypicalShot\Core]", reg);
             Assert.Contains("\"AskForUnsignedPlugins\"=dword:00000000", reg);
             Assert.Contains(@"Core\BlockedDestinations]", reg);
             Assert.Contains("\"1\"=\"Printer\"", reg);

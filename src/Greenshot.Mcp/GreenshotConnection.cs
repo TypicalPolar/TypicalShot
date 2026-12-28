@@ -44,12 +44,12 @@ namespace Greenshot.Mcp
 
     /// <summary>
     /// One request to the running Greenshot over its named pipe (Greenshot_&lt;user SID&gt;), using the protocol of
-    /// greenshot-cli.exe and the browser extension: frames with a 4-byte little-endian length and UTF-8 JSON. The first frame is
+    /// typicalshot-cli.exe and the browser extension: frames with a 4-byte little-endian length and UTF-8 JSON. The first frame is
     /// HELLO with source "mcp", which selects the command whitelist and consent rules for AI tools in Greenshot.
     /// </summary>
     public static class GreenshotConnection
     {
-        private const string PipePrefix = "Greenshot_";
+        private const string PipePrefix = "TypicalShot_";
         private const int ConnectTimeoutMilliseconds = 2000;
         private const int StartupTimeoutMilliseconds = 20000;
         // A capture of several 4K displays as base64 PNG can be large
@@ -80,7 +80,7 @@ namespace Greenshot.Mcp
             while (true)
             {
                 var frame = await ReadFrameAsync(pipe, cancellationToken).ConfigureAwait(false)
-                            ?? throw new GreenshotConnectionException("Greenshot closed the connection without a reply.");
+                            ?? throw new GreenshotConnectionException("TypicalShot closed the connection without a reply.");
 
                 string? greenshotEvent = (string?)frame["event"];
                 if (greenshotEvent != null)
@@ -89,7 +89,7 @@ namespace Greenshot.Mcp
                     if (string.Equals(greenshotEvent, "shutdown", StringComparison.OrdinalIgnoreCase))
                     {
                         GreenshotState.OnShutdown((string?)frame["reason"]);
-                        throw new GreenshotConnectionException("Greenshot is exiting, the request was not finished.");
+                        throw new GreenshotConnectionException("TypicalShot is exiting, the request was not finished.");
                     }
                     continue;
                 }
@@ -169,7 +169,7 @@ namespace Greenshot.Mcp
         }
 
         /// <summary>
-        /// Connects to Greenshot; starts Greenshot.exe from the same directory when it isn't running (and startGreenshot is true).
+        /// Connects to Greenshot; starts TypicalShot.exe from the same directory when it isn't running (and startGreenshot is true).
         /// </summary>
         private static async Task<NamedPipeClientStream> ConnectAsync(bool startGreenshot, CancellationToken cancellationToken)
         {
@@ -185,12 +185,12 @@ namespace Greenshot.Mcp
                 await pipe.DisposeAsync().ConfigureAwait(false);
             }
 
-            string greenshotExe = Path.Combine(AppContext.BaseDirectory, "Greenshot.exe");
+            string greenshotExe = Path.Combine(AppContext.BaseDirectory, "TypicalShot.exe");
             if (!startGreenshot || !File.Exists(greenshotExe))
             {
                 throw new GreenshotConnectionException(GreenshotState.IsClosedByUser
-                    ? "Greenshot was closed by the user. Ask the user to start Greenshot to use these tools."
-                    : "Greenshot is not running. Please start Greenshot and try again.");
+                    ? "TypicalShot was closed by the user. Ask the user to start TypicalShot to use these tools."
+                    : "TypicalShot is not running. Please start TypicalShot and try again.");
             }
 
             try
@@ -199,7 +199,7 @@ namespace Greenshot.Mcp
             }
             catch (Exception ex)
             {
-                throw new GreenshotConnectionException($"Greenshot is not running and could not be started: {ex.Message}", ex);
+                throw new GreenshotConnectionException($"TypicalShot is not running and could not be started: {ex.Message}", ex);
             }
 
             pipe = new NamedPipeClientStream(".", pipeName, PipeDirection.InOut, PipeOptions.Asynchronous);
@@ -211,7 +211,7 @@ namespace Greenshot.Mcp
             catch (TimeoutException ex)
             {
                 await pipe.DisposeAsync().ConfigureAwait(false);
-                throw new GreenshotConnectionException("Greenshot was started, but did not accept the connection in time. Please try again.", ex);
+                throw new GreenshotConnectionException("TypicalShot was started, but did not accept the connection in time. Please try again.", ex);
             }
         }
 
@@ -238,23 +238,23 @@ namespace Greenshot.Mcp
             }
             if (read < 4)
             {
-                throw new GreenshotConnectionException("Greenshot closed the connection in the middle of a reply.");
+                throw new GreenshotConnectionException("TypicalShot closed the connection in the middle of a reply.");
             }
 
             int length = BinaryPrimitives.ReadInt32LittleEndian(lengthBytes);
             if (length <= 0 || length > MaxReplySize)
             {
-                throw new GreenshotConnectionException($"Greenshot sent an invalid reply length ({length}).");
+                throw new GreenshotConnectionException($"TypicalShot sent an invalid reply length ({length}).");
             }
 
             byte[] payload = new byte[length];
             if (await ReadExactlyOrEndAsync(stream, payload, cancellationToken).ConfigureAwait(false) < length)
             {
-                throw new GreenshotConnectionException("Greenshot closed the connection in the middle of a reply.");
+                throw new GreenshotConnectionException("TypicalShot closed the connection in the middle of a reply.");
             }
 
             return JsonNode.Parse(payload) as JsonObject
-                   ?? throw new GreenshotConnectionException("Greenshot sent a reply which is not a JSON object.");
+                   ?? throw new GreenshotConnectionException("TypicalShot sent a reply which is not a JSON object.");
         }
 
         private static async Task<int> ReadExactlyOrEndAsync(Stream stream, byte[] buffer, CancellationToken cancellationToken)

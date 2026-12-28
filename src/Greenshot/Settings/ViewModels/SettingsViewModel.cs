@@ -225,7 +225,7 @@ namespace Greenshot.Settings.ViewModels
             }
             catch (Exception ex)
             {
-                Log.Warn("Failed to load Greenshot icon source", ex);
+                Log.Warn("Failed to load TypicalShot icon source", ex);
             }
 
             return _greenshotIconSource;

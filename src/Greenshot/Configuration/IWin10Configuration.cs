@@ -26,7 +26,7 @@ using Dapplo.Ini.Interfaces;
 namespace Greenshot.Configuration
 {
     [IniSection("Win10")]
-    [Description("Greenshot Windows Plugin configuration")]
+    [Description("TypicalShot Windows Plugin configuration")]
     public interface IWin10Configuration : IIniSection
     {
         [Description("Default OCR language tag (e.g. en-US, de-DE). Leave empty for user profile languages.")]

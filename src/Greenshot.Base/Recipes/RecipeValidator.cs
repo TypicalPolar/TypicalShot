@@ -24,6 +24,7 @@ using System.Globalization;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text.Json;
 using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
@@ -235,7 +236,7 @@ namespace Greenshot.Base.Recipes
                 }
                 else if (major != "2")
                 {
-                    result.AddError($"Unsupported {what.ToLowerInvariant()} version '{definition.Version}'. This version of Greenshot supports version 2.x recipes.");
+                    result.AddError($"Unsupported {what.ToLowerInvariant()} version '{definition.Version}'. This version of TypicalShot supports version 2.x recipes.");
                 }
             }
 
@@ -900,6 +901,17 @@ namespace Greenshot.Base.Recipes
             }
         }
 
+        /// <summary>
+        /// The version a requirement is compared with. The plugins of TypicalShot have its version, but recipes ask for the Greenshot
+        /// version of a plugin; other plugins have their own.
+        /// </summary>
+        internal static Version GetExtensionVersion(Assembly plugin)
+        {
+            var name = plugin.GetName();
+            bool isOwn = name.Name.StartsWith("Greenshot.", StringComparison.OrdinalIgnoreCase) && name.Version == typeof(RecipeValidator).Assembly.GetName().Version;
+            return isOwn ? EnvironmentInfo.GreenshotBaseVersion : name.Version;
+        }
+
         private static void ValidateRequirement(RecipeRequirement req, RecipeValidationResult result)
         {
             if (req == null) return;
@@ -951,7 +963,7 @@ namespace Greenshot.Base.Recipes
                     }
                     else if (!string.IsNullOrWhiteSpace(req.MinVersion) && Version.TryParse(req.MinVersion, out var minV))
                     {
-                        var curV = match.GetType().Assembly.GetName().Version;
+                        var curV = GetExtensionVersion(match.GetType().Assembly);
                         if (curV != null && curV < minV)
                         {
                             result.AddError($"This recipe requires extension '{match.Name}' version {req.MinVersion} or newer, but version {curV} is installed.");
@@ -1096,7 +1108,7 @@ namespace Greenshot.Base.Recipes
                 if (option.DefaultValue != null && !option.TryConvert(option.DefaultValue, out _))
                 {
                     string hint = option.Type == ContractDataType.DirectoryPath
-                        ? @" A folder is a full path, which may use ${user.*} and ${machine.*} values like ${user.pictures}\Greenshot."
+                        ? @" A folder is a full path, which may use ${user.*} and ${machine.*} values like ${user.pictures}\TypicalShot."
                         : string.Empty;
                     result.AddError($"Option '{option.Key}': the default '{option.DefaultValue}' is not a valid {option.Type}.{hint}");
                 }

@@ -113,8 +113,8 @@ namespace Greenshot.Recipes.Pipeline
 
             if (_stopped)
             {
-                Log.WarnFormat("Not starting recipe '{0}', Greenshot is shutting down.", recipe.Name);
-                return CaptureFlowHandle.Rejected(recipe, "Greenshot is shutting down.");
+                Log.WarnFormat("Not starting recipe '{0}', TypicalShot is shutting down.", recipe.Name);
+                return CaptureFlowHandle.Rejected(recipe, "TypicalShot is shutting down.");
             }
 
             // Only one interactive selection at a time: a second start brings the open selection to the front.

@@ -50,7 +50,7 @@ namespace Greenshot.Ai
         private static readonly ILog Log = LogManager.GetLogger(typeof(AiToolCapture));
 
         /// <summary>
-        /// True when the flow was started by an AI tool (only greenshot-mcp.exe can fire an AI tool trigger)
+        /// True when the flow was started by an AI tool (only typicalshot-mcp.exe can fire an AI tool trigger)
         /// </summary>
         public static bool IsAiToolRun(CaptureFlowContext context)
         {

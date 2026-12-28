@@ -5,7 +5,7 @@ INSTALLER
 The Greenshot installer is made with Inno Setup, see http://www.jrsoftware.org/isinfo.php
 For command line options of the installer see: http://www.jrsoftware.org/ishelp/index.php?topic=setupcmdline
 Additionally some Greenshot options can also be passed to the installer, these are the /norun and /configure options.
-Passed to the installer these work exactly like using them with the Greenshot.exe when installed!
+Passed to the installer these work exactly like using them with the TypicalShot.exe when installed!
 
 Important facts to the installer:
 1) When doing a normal installation and Greenshot is running the installer will show this, Greenshot needs to be terminated.

@@ -371,7 +371,7 @@ namespace Greenshot.Base.Recipes.Triggers
         }
 
         /// <summary>
-        /// A trigger which offers the recipe as a tool to AI tools (MCP clients connected through greenshot-mcp.exe).
+        /// A trigger which offers the recipe as a tool to AI tools (MCP clients connected through typicalshot-mcp.exe).
         /// </summary>
         /// <param name="toolName">The tool name the AI uses (letters, digits, _ and -)</param>
         /// <param name="description">What the tool does, for the AI</param>

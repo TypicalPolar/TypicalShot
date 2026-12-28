@@ -26,7 +26,7 @@ using Dapplo.Ini.Interfaces;
 namespace Greenshot.Plugin.Zxing;
 
 [IniSection("Zxing")]
-[Description("Greenshot ZXing Plugin configuration")]
+[Description("TypicalShot ZXing Plugin configuration")]
 public interface IZxingConfiguration : IIniSection
 {
     [Description("Scan screen captures for QR codes, they are shown while selecting and in the notification")]

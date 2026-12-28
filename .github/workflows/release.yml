@@ -5,17 +5,8 @@ env:
 name: Build and Deploy
 
 on:
+  # Only started by hand: it publishes a public pre-release and a version tag
   workflow_dispatch:
-  push:
-    branches:
-      - 'main'
-      - 'release/1.*'
-    paths-ignore:
-      - '.github/**'
-      - '.gitignore'
-      - '*.md'
-      - 'LICENSE'
-      - 'build-and-deploy.ps1'
 
 jobs:
   # Build Greenshot with MSBuild
@@ -70,23 +61,23 @@ jobs:
         Picasa_ClientId: ${{ secrets.Picasa_ClientId }}
         Picasa_ClientSecret: ${{ secrets.Picasa_ClientSecret }}
 
-    # The Release build publishes greenshot-mcp.exe next to Greenshot.exe as its last step, after the checksums, the SBOM,
+    # The Release build publishes typicalshot-mcp.exe next to TypicalShot.exe as its last step, after the checksums, the SBOM,
     # the installers and the portable versions, so it is only in its own download
     - name: Upload MCP server artifact
       uses: actions/upload-artifact@v4
       with:
         name: artifacts-greenshot-mcp
-        path: src/Greenshot/bin/Release/net480/greenshot-mcp.exe
+        path: src/Greenshot/bin/Release/net480/typicalshot-mcp.exe
         if-no-files-found: error
 
     # The administrative templates (ADMX/ADML) for the Windows policies, generated from the settings of this build and its plugins,
-    # see docs/vNext/policies.md. Greenshot.exe is a WinExe: Start-Process -Wait waits for it to end.
+    # see docs/vNext/policies.md. TypicalShot.exe is a WinExe: Start-Process -Wait waits for it to end.
     - name: Generate policy templates
       shell: pwsh
       run: |
         $output = Join-Path "${{ github.workspace }}" "policy-templates"
-        $process = Start-Process -FilePath "src/Greenshot/bin/Release/net480/Greenshot.exe" -ArgumentList "--policy-templates", "`"$output`"" -Wait -PassThru
-        if ($process.ExitCode -ne 0 -or -not (Test-Path (Join-Path $output "greenshot.admx"))) { throw "The policy templates were not written (exit code $($process.ExitCode))" }
+        $process = Start-Process -FilePath "src/Greenshot/bin/Release/net480/TypicalShot.exe" -ArgumentList "--policy-templates", "`"$output`"" -Wait -PassThru
+        if ($process.ExitCode -ne 0 -or -not (Test-Path (Join-Path $output "typicalshot.admx"))) { throw "The policy templates were not written (exit code $($process.ExitCode))" }
         Copy-Item "docs/vNext/policy-templates-readme.txt" (Join-Path $output "README.txt")
 
     - name: Upload policy templates artifact
@@ -99,8 +90,8 @@ jobs:
     - name: Copy Files
       run: |
         mkdir -p ${{ github.workspace }}/artifacts
-        cp installer/Greenshot-INSTALLER-*.exe ${{ github.workspace }}/artifacts/
-        cp installer/Greenshot-Light-INSTALLER-*.exe ${{ github.workspace }}/artifacts/
+        cp installer/TypicalShot-INSTALLER-*.exe ${{ github.workspace }}/artifacts/
+        cp installer/TypicalShot-Light-INSTALLER-*.exe ${{ github.workspace }}/artifacts/
     
     - name: Upload Installer Artifact
       uses: actions/upload-artifact@v4
@@ -116,7 +107,7 @@ jobs:
         path: src/Greenshot/bin/Release/net480/**
         if-no-files-found: error
 
-    # Greenshot Light, its own build of Greenshot.exe (see Greenshot.csproj), for the Light portable version (the Light installer is built from it in the build)
+    # Greenshot Light, its own build of TypicalShot.exe (see Greenshot.csproj), for the Light portable version (the Light installer is built from it in the build)
     - name: Upload light build artifacts
       uses: actions/upload-artifact@v4
       with:
@@ -145,11 +136,11 @@ jobs:
         if: env.IS_MAIN_OR_RELEASE_BRANCH == 'true'
         id: version_from_filename
         run: |
-          $file = Get-ChildItem artifacts-installer -Filter "Greenshot-INSTALLER-*.exe" | Select-Object -First 1
+          $file = Get-ChildItem artifacts-installer -Filter "TypicalShot-INSTALLER-*.exe" | Select-Object -First 1
           if (-not $file) {
             throw "No matching file found in 'artifacts-installer' directory."
           }
-          if ($file.Name -match "Greenshot-INSTALLER-([\d\.]+(-g[\da-f]+)?)(.*)\.exe") {
+          if ($file.Name -match "TypicalShot-INSTALLER-([\d\.]+(-g[\da-f]+)?)(.*)\.exe") {
             echo "version=$($matches[1])" >> $Env:GITHUB_OUTPUT
           } else {
             throw "Version number could not be extracted from file name: $($file.Name)"
@@ -211,9 +202,9 @@ jobs:
 
       - name: Create ZIP archives
         run: |
-          $zipName = "Greenshot-PORTABLE-${{ needs.pre_deploy.outputs.version }}-UNSTABLE-UNSIGNED.zip"
+          $zipName = "TypicalShot-PORTABLE-${{ needs.pre_deploy.outputs.version }}-UNSTABLE-UNSIGNED.zip"
           Compress-Archive -Path "${{ github.workspace }}/portable/*" -DestinationPath $zipName -Force
-          $lightZipName = "Greenshot-Light-PORTABLE-${{ needs.pre_deploy.outputs.version }}-UNSTABLE-UNSIGNED.zip"
+          $lightZipName = "TypicalShot-Light-PORTABLE-${{ needs.pre_deploy.outputs.version }}-UNSTABLE-UNSIGNED.zip"
           Compress-Archive -Path "${{ github.workspace }}/portable-light/*" -DestinationPath $lightZipName -Force
         shell: pwsh
       
@@ -221,7 +212,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: artifacts-greenshot-portable
-          path: Greenshot-*PORTABLE-*.zip
+          path: TypicalShot-*PORTABLE-*.zip
           if-no-files-found: error
 
   deploy:
@@ -268,13 +259,13 @@ jobs:
       - name: Create policy templates ZIP
         run: |
           cd artifacts-greenshot-policy-templates
-          zip -r "Greenshot-PolicyTemplates-${{ needs.pre_deploy.outputs.version }}.zip" .
+          zip -r "TypicalShot-PolicyTemplates-${{ needs.pre_deploy.outputs.version }}.zip" .
         shell: bash
 
       - name: Create MCP server ZIP
         run: |
           cd artifacts-greenshot-mcp
-          zip "Greenshot-MCP-${{ needs.pre_deploy.outputs.version }}-win-x64.zip" greenshot-mcp.exe
+          zip "TypicalShot-MCP-${{ needs.pre_deploy.outputs.version }}-win-x64.zip" typicalshot-mcp.exe
         shell: bash
 
       - name: Create tag
@@ -290,14 +281,14 @@ jobs:
         run: |
           branch="${BRANCH_NAME:-${GITHUB_REF#refs/heads/}}"
           sanitized=$(echo "$branch" | sed 's/[^a-zA-Z0-9._-]/_/g')
-          mv artifacts-installer/Greenshot-INSTALLER-*.exe "artifacts-installer/Greenshot-INSTALLER-${sanitized}.exe"
-          mv artifacts-installer/Greenshot-Light-INSTALLER-*.exe "artifacts-installer/Greenshot-Light-INSTALLER-${sanitized}.exe"
+          mv artifacts-installer/TypicalShot-INSTALLER-*.exe "artifacts-installer/TypicalShot-INSTALLER-${sanitized}.exe"
+          mv artifacts-installer/TypicalShot-Light-INSTALLER-*.exe "artifacts-installer/TypicalShot-Light-INSTALLER-${sanitized}.exe"
         shell: bash
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          name: "Greenshot ${{ needs.pre_deploy.outputs.version }} (continuous build)"
+          name: "TypicalShot ${{ needs.pre_deploy.outputs.version }} (continuous build)"
           tag_name: ${{ needs.pre_deploy.outputs.tag_name }}
           files: artifacts-installer/*.exe, artifacts-greenshot-portable/*.zip, artifacts-greenshot-mcp/*.zip, artifacts-greenshot-policy-templates/*.zip
           generate_release_notes: true

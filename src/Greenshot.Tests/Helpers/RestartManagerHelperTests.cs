@@ -32,7 +32,7 @@ namespace Greenshot.Tests.Helpers
         /// Splits the arguments the way Windows does for the restarted process.
         /// The executable name follows different rules, so a dummy one is put in front and left out of the result.
         /// </summary>
-        private static string[] SplitArguments(string arguments) => Shell32Api.SplitCommandLine("Greenshot.exe " + arguments).Skip(1).ToArray();
+        private static string[] SplitArguments(string arguments) => Shell32Api.SplitCommandLine("TypicalShot.exe " + arguments).Skip(1).ToArray();
 
         [Fact]
         public void CreateRestartArguments_WithoutIniDirectory_OnlyRestores()
@@ -55,6 +55,20 @@ namespace Greenshot.Tests.Helpers
             Assert.NotNull(options);
             Assert.True(options.Restore);
             Assert.Equal(iniDirectory, options.IniDirectory);
+        }
+
+        [Theory]
+        [InlineData(null)]
+        [InlineData(@"D:\")]
+        public void CreateStartAgainArguments_WaitsForTheProcess_WithTheSameDirectory(string iniDirectory)
+        {
+            CommandLineOptions options = GreenshotCommandLine.Parse(SplitArguments(RestartManagerHelper.CreateStartAgainArguments(1234, iniDirectory)));
+
+            Assert.NotNull(options);
+            Assert.Equal(1234, options.WaitForExitProcessId);
+            Assert.False(options.Restore);
+            Assert.Equal(iniDirectory, options.IniDirectory);
+            Assert.Empty(options.CommandArguments);
         }
     }
 }

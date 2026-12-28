@@ -168,7 +168,7 @@ namespace Greenshot.Shell
             // A hidden top level window, never shown: the owner of the windows which belong to no other window
             _ownerWindow = new WpfWindow
             {
-                Title = "Greenshot",
+                Title = "TypicalShot",
                 WindowStyle = WpfWindowStyle.None,
                 ShowInTaskbar = false,
                 ShowActivated = false,
@@ -289,7 +289,7 @@ namespace Greenshot.Shell
                 ApplicationStartupHelper.ShowWelcome();
             }
 #if !GREENSHOT_LIGHT
-            // Plugins which aren't signed like Greenshot.exe: the question comes after the start, not inside it
+            // Plugins which aren't signed like TypicalShot.exe: the question comes after the start, not inside it
             if (PluginHelper.Instance.HeldBackPlugins.Count > 0)
             {
                 UserQuestions.Enqueue("the plugins which aren't signed", PluginHelper.Instance.AskAboutHeldBackPlugins);
@@ -309,7 +309,7 @@ namespace Greenshot.Shell
 
             if (startupCommand != null)
             {
-                // The command Greenshot was started with takes the same way as one from greenshot-cli.exe, now that the pipe server listens
+                // The command Greenshot was started with takes the same way as one from typicalshot-cli.exe, now that the pipe server listens
                 AsyncCommand.RunInBackground(() =>
                 {
                     NamedPipeClient.SendMessage(startupCommand);
@@ -495,13 +495,21 @@ namespace Greenshot.Shell
         /// </summary>
         public void Exit()
         {
-            AsyncCommand.Run(ExitAsync, "Exit Greenshot");
+            AsyncCommand.Run(ExitAsync, "Exit TypicalShot");
+        }
+
+        /// <inheritdoc />
+        public void Restart()
+        {
+            AsyncCommand.Run(() => ExitAsync(true), "Restart TypicalShot");
         }
 
         /// <summary>
         /// Shutdown / cleanup: wait (bounded) for the running flows, stop the plugins and the STA workers, then exit.
         /// </summary>
-        public async Task ExitAsync()
+        public Task ExitAsync() => ExitAsync(false);
+
+        private async Task ExitAsync(bool restart)
         {
             if (Interlocked.CompareExchange(ref _shutdownState, 1, 0) != 0)
             {
@@ -512,9 +520,15 @@ namespace Greenshot.Shell
             // (cancel in the save question, or in the save dialog)
             if (!await UiDispatcher.InvokeAsync(ImageEditorForm.CloseAllAsync))
             {
-                Log.Info("The exit was cancelled in an editor, Greenshot keeps running.");
+                Log.Info("The exit was cancelled in an editor, TypicalShot keeps running.");
                 Volatile.Write(ref _shutdownState, 0);
                 return;
+            }
+
+            // Only now: a cancelled restart must not start Greenshot again at a later exit
+            if (restart)
+            {
+                GreenshotApplication.RestartAfterExit();
             }
 
             Log.Info("Exit: " + EnvironmentInfo.EnvironmentToString(false));
@@ -529,7 +543,7 @@ namespace Greenshot.Shell
                 }
                 catch (Exception ex)
                 {
-                    Log.Debug("Could not tell the named pipe clients that Greenshot exits.", ex);
+                    Log.Debug("Could not tell the named pipe clients that TypicalShot exits.", ex);
                 }
             }
 
@@ -694,7 +708,7 @@ namespace Greenshot.Shell
                 if (cancelExit.Cancel)
                 {
                     // Everything is stopped already (tray icon, hotkeys, plugins): staying would leave an invisible Greenshot
-                    Log.Warn("A form cancelled the exit, Greenshot ends anyway.");
+                    Log.Warn("A form cancelled the exit, TypicalShot ends anyway.");
                 }
             }
             catch (Exception e)

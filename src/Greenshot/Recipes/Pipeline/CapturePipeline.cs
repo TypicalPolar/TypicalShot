@@ -107,7 +107,7 @@ namespace Greenshot.Recipes.Pipeline
                 config => new DestinationExportStep(config, _dispatcher));
             _stepRegistry.Register<DestinationExportStep>(WellKnownStepTypes.Clipboard, "Copy to Clipboard", "Copies the image and/or the extracted text to the clipboard.",
                 config => new DestinationExportStep(config, _dispatcher));
-            _stepRegistry.Register<DestinationExportStep>(WellKnownStepTypes.Editor, "Open in Editor", "Opens the capture in the Greenshot editor.",
+            _stepRegistry.Register<DestinationExportStep>(WellKnownStepTypes.Editor, "Open in Editor", "Opens the capture in the TypicalShot editor.",
                 config => new DestinationExportStep(config, _dispatcher));
             _stepRegistry.Register<DestinationExportStep>(WellKnownStepTypes.Printer, "Printer", "Prints the capture.",
                 config => new DestinationExportStep(config, _dispatcher));

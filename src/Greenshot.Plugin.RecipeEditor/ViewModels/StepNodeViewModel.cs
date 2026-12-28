@@ -3798,7 +3798,7 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
 
         public string VideoOutputDirectory
         {
-            get => GetParam("OutputDirectory", @"%USERPROFILE%\Videos\Greenshot");
+            get => GetParam("OutputDirectory", @"%USERPROFILE%\Videos\TypicalShot");
             set { SetParam("OutputDirectory", value); OnPropertyChanged(nameof(VideoOutputDirectory)); }
         }
 

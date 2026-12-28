@@ -46,7 +46,7 @@ namespace Greenshot.Shell
         /// </summary>
         public static void OpenDonatePage()
         {
-            Process.Start("https://getgreenshot.org/support/?version=" + EnvironmentInfo.GetGreenshotVersion(true));
+            Process.Start("https://getgreenshot.org/support/?version=" + EnvironmentInfo.GreenshotBaseVersion);
         }
 
         /// <summary>

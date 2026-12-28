@@ -110,7 +110,7 @@ namespace Greenshot.Views
                     // Fallback to basic message box if WPF window fails to initialize
                     MessageBox.Show(
                         $"An unexpected error occurred and the error reporter could not be initialized.\n\n{ex?.Message ?? fullReport}",
-                        "Greenshot - Error",
+                        "TypicalShot - Error",
                         MessageBoxButton.OK,
                         MessageBoxImage.Error);
                 }

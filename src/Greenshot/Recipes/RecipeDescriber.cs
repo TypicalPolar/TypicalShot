@@ -142,7 +142,7 @@ namespace Greenshot.Recipes
             }
             if (Is(type, TriggerConfig.TypeContextMenu))
             {
-                return new RecipeTriggerDescription { Label = $"Entry \"{menuText}\" in the Greenshot menu" };
+                return new RecipeTriggerDescription { Label = $"Entry \"{menuText}\" in the TypicalShot menu" };
             }
             if (Is(type, TriggerConfig.TypeEditor))
             {
@@ -172,7 +172,7 @@ namespace Greenshot.Recipes
             {
                 return new RecipeTriggerDescription
                 {
-                    Label = $"Command line: greenshot-cli.exe run {trigger.GetParameter<string>("Command") ?? recipe.Id}",
+                    Label = $"Command line: typicalshot-cli.exe run {trigger.GetParameter<string>("Command") ?? recipe.Id}",
                     Risk = "Programs and scripts on this PC can start it."
                 };
             }
@@ -181,16 +181,16 @@ namespace Greenshot.Recipes
                 string filter = trigger.GetParameter<string>("Filter");
                 return new RecipeTriggerDescription
                 {
-                    Label = string.IsNullOrWhiteSpace(filter) ? "When a file is opened with Greenshot" : $"When a file ({filter}) is opened with Greenshot",
-                    Risk = "Runs for files opened with Greenshot, for example with \"Open with\" in Explorer."
+                    Label = string.IsNullOrWhiteSpace(filter) ? "When a file is opened with TypicalShot" : $"When a file ({filter}) is opened with TypicalShot",
+                    Risk = "Runs for files opened with TypicalShot, for example with \"Open with\" in Explorer."
                 };
             }
             if (Is(type, TriggerConfig.TypeNotification))
             {
                 return new RecipeTriggerDescription
                 {
-                    Label = "When a Greenshot notification is clicked",
-                    Risk = "Gets the capture of a clicked Greenshot notification, instead of the default recipe."
+                    Label = "When a TypicalShot notification is clicked",
+                    Risk = "Gets the capture of a clicked TypicalShot notification, instead of the default recipe."
                 };
             }
             if (Is(type, TriggerConfig.TypeExtension))
@@ -199,7 +199,7 @@ namespace Greenshot.Recipes
                 return new RecipeTriggerDescription
                 {
                     Label = string.IsNullOrWhiteSpace(browser) ? "Captures from the browser extension" : $"Captures from the browser extension ({browser})",
-                    Risk = "Handles the captures the Greenshot browser extension sends, instead of the default recipe."
+                    Risk = "Handles the captures the TypicalShot browser extension sends, instead of the default recipe."
                 };
             }
             if (Is(type, TriggerConfig.TypeAiTool))

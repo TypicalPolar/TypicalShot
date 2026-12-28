@@ -1,11 +1,11 @@
-; The greenshot: URL protocol, e.g. greenshot://log?search=HDR opens the log viewer filtered on HDR.
-; greenshot-proxy.exe passes the URL to Greenshot (or starts it), which only accepts the commands a web page may run
+; The typicalshot: URL protocol, e.g. typicalshot://log?search=HDR opens the log viewer filtered on HDR.
+; typicalshot-proxy.exe passes the URL to TypicalShot (or starts it), which only accepts the commands a web page may run
 ; (see IpcSecurityDispatcher and docs/vNext/greenshot-proxy-and-integration.md).
-; Registry keys are case-insensitive: the file type ProgIDs must never be called "greenshot"
+; Registry keys are case-insensitive: the file type ProgIDs must never be called "typicalshot"
 
 [Registry]
-Root: HKA; Subkey: Software\Classes\greenshot; ValueType: string; ValueName: ""; ValueData: "URL:Greenshot Protocol"; Flags: uninsdeletekey noerror
-Root: HKA; Subkey: Software\Classes\greenshot; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: noerror
-Root: HKA; Subkey: Software\Classes\greenshot\DefaultIcon; ValueType: string; ValueName: ""; ValueData: """{app}\Greenshot.exe"",0"; Flags: noerror
-Root: HKA; Subkey: Software\Classes\greenshot\shell\open\command; ValueType: string; ValueName: ""; ValueData: """{app}\greenshot-proxy.exe"" ""%1"""; Flags: noerror
-Root: HKA; Subkey: Software\Greenshot\Capabilities\URLAssociations; ValueType: string; ValueName: "greenshot"; ValueData: "greenshot"; Flags: noerror
+Root: HKA; Subkey: Software\Classes\typicalshot; ValueType: string; ValueName: ""; ValueData: "URL:TypicalShot Protocol"; Flags: uninsdeletekey noerror
+Root: HKA; Subkey: Software\Classes\typicalshot; ValueType: string; ValueName: "URL Protocol"; ValueData: ""; Flags: noerror
+Root: HKA; Subkey: Software\Classes\typicalshot\DefaultIcon; ValueType: string; ValueName: ""; ValueData: """{app}\TypicalShot.exe"",0"; Flags: noerror
+Root: HKA; Subkey: Software\Classes\typicalshot\shell\open\command; ValueType: string; ValueName: ""; ValueData: """{app}\typicalshot-proxy.exe"" ""%1"""; Flags: noerror
+Root: HKA; Subkey: Software\TypicalShot\Capabilities\URLAssociations; ValueType: string; ValueName: "typicalshot"; ValueData: "typicalshot"; Flags: noerror

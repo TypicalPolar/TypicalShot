@@ -32,7 +32,7 @@ namespace Greenshot.Plugin.Atlassian.Jira;
 /// Description of IJiraConfiguration.
 /// </summary>
 [IniSection("Jira")]
-[Description("Greenshot Jira Plugin configuration")]
+[Description("TypicalShot Jira Plugin configuration")]
 public interface IJiraConfiguration : IIniSection
 {
     [Description("Base url to Jira system, without anything else")]

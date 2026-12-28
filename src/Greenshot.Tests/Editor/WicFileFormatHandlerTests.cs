@@ -402,7 +402,7 @@ namespace Greenshot.Tests.Editor
         {
             var frameInfo = WicImage.GetFrameInfo(stream);
             Assert.True(frameInfo.Metadata.TryGet(WicMetadataPaths.Software(container), out var software), "No Software tag");
-            Assert.StartsWith("Greenshot", Convert.ToString(software));
+            Assert.StartsWith("TypicalShot", Convert.ToString(software));
         }
 
         /// <summary>

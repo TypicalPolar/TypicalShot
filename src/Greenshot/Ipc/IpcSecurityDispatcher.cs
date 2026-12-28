@@ -305,7 +305,7 @@ namespace Greenshot.Ipc
             {
                 return false;
             }
-            // e.g. AI tool commands only for greenshot-mcp.exe: not for the command line, a web page or the browser extension
+            // e.g. AI tool commands only for typicalshot-mcp.exe: not for the command line, a web page or the browser extension
             if (Extensions.Any(e => !e.IsAllowedForSource(command, source)))
             {
                 return false;
@@ -463,7 +463,7 @@ namespace Greenshot.Ipc
                 case "EXIT":
                     try
                     {
-                        await context.ReplyAsync(new { status = "ok", exit_code = 0, stdout = "Greenshot exiting." }).ConfigureAwait(false);
+                        await context.ReplyAsync(new { status = "ok", exit_code = 0, stdout = "TypicalShot exiting." }).ConfigureAwait(false);
                     }
                     catch { }
                     InvokeOnUi(shell, () => onExit?.Invoke());
@@ -473,7 +473,7 @@ namespace Greenshot.Ipc
                     InvokeOnUi(shell, () => onReloadConfig?.Invoke());
                     try
                     {
-                        await context.ReplyAsync(new { status = "ok", exit_code = 0, stdout = "Greenshot configuration reloaded." }).ConfigureAwait(false);
+                        await context.ReplyAsync(new { status = "ok", exit_code = 0, stdout = "TypicalShot configuration reloaded." }).ConfigureAwait(false);
                     }
                     catch { }
                     break;
@@ -531,12 +531,12 @@ namespace Greenshot.Ipc
                 status = "ok",
                 exit_code = 0,
                 version = versionStr,
-                stdout = $"Greenshot version {versionStr}"
+                stdout = $"TypicalShot version {versionStr}"
             }).ConfigureAwait(false);
         }
 
         /// <summary>
-        /// True when the reply is printed by greenshot-cli.exe as text (and not requested as --json).
+        /// True when the reply is printed by typicalshot-cli.exe as text (and not requested as --json).
         /// </summary>
         private static bool WantsTextOutput(IpcRequestContext context)
         {
@@ -544,7 +544,7 @@ namespace Greenshot.Ipc
         }
 
         /// <summary>
-        /// CLI: a raw command line forwarded by greenshot-cli.exe / greenshot-proxy.exe. It is parsed according to the connection
+        /// CLI: a raw command line forwarded by typicalshot-cli.exe / typicalshot-proxy.exe. It is parsed according to the connection
         /// source and the resulting command is dispatched like any other request (including the per-source whitelist).
         /// </summary>
         private static async Task HandleCliAsync(IpcRequestContext context, IGreenshotShell shell, Action onExit, Action onReloadConfig, Action onFirstLaunch, Action<string> onOpenFile)
@@ -613,7 +613,7 @@ namespace Greenshot.Ipc
                 status = "ok",
                 exit_code = 0,
                 recipes = list,
-                // Console output for greenshot-cli.exe; JSON clients use "recipes"
+                // Console output for typicalshot-cli.exe; JSON clients use "recipes"
                 stdout = WantsTextOutput(context) ? CliTextRenderer.RenderRecipeList(JsonSerializer.SerializeToNode(list, GreenshotJson.Options)) : null
             }).ConfigureAwait(false);
         }
@@ -747,7 +747,7 @@ namespace Greenshot.Ipc
                 status = "ok",
                 exit_code = 0,
                 recipe = recipeInfo,
-                // Console output for greenshot-cli.exe; JSON clients use "recipe"
+                // Console output for typicalshot-cli.exe; JSON clients use "recipe"
                 stdout = WantsTextOutput(context) ? CliTextRenderer.RenderRecipeDescription(JsonSerializer.SerializeToNode(recipeInfo, GreenshotJson.Options)) : null
             }).ConfigureAwait(false);
         }
@@ -1589,15 +1589,7 @@ namespace Greenshot.Ipc
 
             try
             {
-                string text = rawUrl.Trim();
-                if (text.StartsWith("greenshot://", StringComparison.OrdinalIgnoreCase))
-                {
-                    text = text.Substring(12);
-                }
-                else if (text.StartsWith("greenshot:", StringComparison.OrdinalIgnoreCase))
-                {
-                    text = text.Substring(10);
-                }
+                string text = UrlScheme.Strip(rawUrl.Trim());
 
                 string pathAndAction = text;
                 int qIdx = text.IndexOf('?');

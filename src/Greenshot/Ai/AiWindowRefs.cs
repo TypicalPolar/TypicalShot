@@ -30,7 +30,7 @@ namespace Greenshot.Ai
     /// Window references for AI tools: list_windows hands out short ids like "w7" instead of window handles, and a recipe argument
     /// of type Window only accepts such an id. So an AI tool can only capture windows Greenshot listed to it:
     /// <list type="bullet">
-    /// <item>the ids belong to one AI tool and greenshot-mcp.exe process (another program, or a new session, can't use them),</item>
+    /// <item>the ids belong to one AI tool and typicalshot-mcp.exe process (another program, or a new session, can't use them),</item>
     /// <item>they expire <see cref="Lifetime"/> after the last list_windows which showed the window,</item>
     /// <item>windows of excluded processes never get an id,</item>
     /// <item>an id stops working when the window is closed (also when Windows reuses the handle for another process).</item>
@@ -208,7 +208,7 @@ namespace Greenshot.Ai
         }
 
         /// <summary>
-        /// Drops the expired ids of all AI tools, and the AI tools (greenshot-mcp.exe sessions) without ids
+        /// Drops the expired ids of all AI tools, and the AI tools (typicalshot-mcp.exe sessions) without ids
         /// </summary>
         private static void PruneScopes(DateTime now)
         {

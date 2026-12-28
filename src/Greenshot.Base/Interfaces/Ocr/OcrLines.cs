@@ -81,31 +81,46 @@ namespace Greenshot.Base.Interfaces.Ocr
         /// <param name="cancellationToken">CancellationToken</param>
         /// <param name="userInteraction">shows the progress while OCR takes longer than a moment, null: nothing is shown</param>
         public static Task<List<IOcrLineFeature>> GetAsync(ICaptureDetails captureDetails, IExportSource source, string languageTag, IUserInteraction userInteraction, CancellationToken cancellationToken) =>
-            GetAsync(captureDetails, source == null ? null : async token =>
+            GetAsync(captureDetails, Render(source), languageTag, userInteraction, cancellationToken);
+
+        private static Func<CancellationToken, Task<(Image Image, IDisposable Owner)>> Render(IExportSource source) =>
+            source == null ? null : async token =>
             {
                 var lease = await source.RenderAsync(new SurfaceOutputSettings(WellKnownFileFormats.Png, 100, false) { DisableReduceColors = true }, token).ConfigureAwait(false);
                 return (lease?.Image, lease);
-            }, languageTag, userInteraction, cancellationToken);
+            };
+
+        /// <summary>
+        /// Only what the picture shows, as it is now with everything drawn on it: read by this engine, without the text the capture has
+        /// already (read from an application, or before something was made unreadable)
+        /// </summary>
+        /// <param name="source">the capture to render for the OCR</param>
+        /// <param name="ocrProvider">what reads the text; null: the OCR of the settings</param>
+        /// <param name="userInteraction">shows the progress while OCR takes longer than a moment, null: nothing is shown</param>
+        /// <param name="cancellationToken">CancellationToken</param>
+        public static Task<List<IOcrLineFeature>> ReadPictureAsync(IExportSource source, IOcrProvider ocrProvider, IUserInteraction userInteraction, CancellationToken cancellationToken) =>
+            GetAsync(null, Render(source), null, userInteraction, cancellationToken, ocrProvider);
 
         /// <param name="captureDetails">the details of the capture, which keep the lines</param>
         /// <param name="image">gives the image for the OCR and what to dispose after it (the provider reads the pixels before it returns)</param>
         /// <param name="languageTag">the OCR language</param>
         /// <param name="cancellationToken">CancellationToken</param>
         /// <param name="userInteraction">shows the progress, null: nothing is shown</param>
+        /// <param name="ocrProvider">what reads the text, null: the OCR of the settings</param>
         private static Task<List<IOcrLineFeature>> GetAsync(ICaptureDetails captureDetails, Func<CancellationToken, Task<(Image Image, IDisposable Owner)>> image, string languageTag,
-            IUserInteraction userInteraction, CancellationToken cancellationToken)
+            IUserInteraction userInteraction, CancellationToken cancellationToken, IOcrProvider ocrProvider = null)
         {
             // The window only shows when it takes longer than a moment, lines the capture already has come without it
             if (userInteraction?.IsInteractive != true || Find(captureDetails).Count > 0)
             {
-                return GetCoreAsync(captureDetails, image, languageTag, cancellationToken);
+                return GetCoreAsync(captureDetails, image, languageTag, ocrProvider, cancellationToken);
             }
 
-            return userInteraction.RunWithProgressAsync(Texts.Core.OcrRunning, (_, token) => GetCoreAsync(captureDetails, image, languageTag, token), cancellationToken);
+            return userInteraction.RunWithProgressAsync(Texts.Core.OcrRunning, (_, token) => GetCoreAsync(captureDetails, image, languageTag, ocrProvider, token), cancellationToken);
         }
 
         private static async Task<List<IOcrLineFeature>> GetCoreAsync(ICaptureDetails captureDetails, Func<CancellationToken, Task<(Image Image, IDisposable Owner)>> image, string languageTag,
-            CancellationToken cancellationToken)
+            IOcrProvider ocrProvider, CancellationToken cancellationToken)
         {
             if (captureDetails?.ProcessingTask != null)
             {
@@ -131,7 +146,7 @@ namespace Greenshot.Base.Interfaces.Ocr
             }
 
             // OCR is optional (e.g. no Windows OCR language installed): without it there is simply no text
-            var ocrProvider = SimpleServiceProvider.Current.GetInstance<IOcrProvider>(isOptional: true);
+            ocrProvider ??= SimpleServiceProvider.Current.GetInstance<IOcrProvider>(isOptional: true);
             if (ocrProvider == null)
             {
                 return lines;
@@ -264,6 +279,22 @@ namespace Greenshot.Base.Interfaces.Ocr
         }
 
         /// <summary>
+        /// What of a line is in the image: the words with their middle in it, the line itself when that are all, null when there are none
+        /// </summary>
+        public static IOcrLineFeature Within(IOcrLineFeature line, NativeSize imageSize)
+        {
+            if (line.Words == null || line.Words.Count == 0)
+            {
+                return line;
+            }
+            var image = new NativeRect(0, 0, imageSize.Width, imageSize.Height);
+            var words = line.Words
+                .Where(word => image.Contains(new NativePoint(word.Bounds.Left + word.Bounds.Width / 2, word.Bounds.Top + word.Bounds.Height / 2)))
+                .ToList();
+            return words.Count == line.Words.Count ? line : words.Count == 0 ? null : PartOf(line, words);
+        }
+
+        /// <summary>
         /// A part of a line: some of its words, joined as the line joins them (without spaces for Chinese and Japanese)
         /// </summary>
         private static IOcrLineFeature PartOf(IOcrLineFeature line, List<OcrWordInfo> words)
@@ -303,8 +334,9 @@ namespace Greenshot.Base.Interfaces.Ocr
             lock (captureDetails.Features)
             {
                 // The lines are moved to the crop area of now, those outside it aren't added
+                int before = captureDetails.Features.Count;
                 captureDetails.AddFeatures(lines, cropAreaWhenFound);
-                var added = lines.Where(line => captureDetails.Features.Contains(line)).Select(line => line.Bounds).ToList();
+                var added = captureDetails.Features.Skip(before).Select(line => line.Bounds).ToList();
                 // OCR lines under it give way; of a line only partly under it the other words stay, in its place
                 int replaced = 0;
                 for (int index = captureDetails.Features.Count - 1; index >= 0; index--)

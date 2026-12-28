@@ -81,7 +81,7 @@ namespace Greenshot.Recipes.Steps
             {
                 // No exports to show (e.g. a recipe which only copies a text): the message on its own
                 var title = context.Payload?.RawCapture?.CaptureDetails?.Title;
-                var notification = new Notification(NotificationKind.Info, message, TimeSpan.FromHours(1), title: string.IsNullOrWhiteSpace(title) ? "Greenshot" : title);
+                var notification = new Notification(NotificationKind.Info, message, TimeSpan.FromHours(1), title: string.IsNullOrWhiteSpace(title) ? "TypicalShot" : title);
                 await context.Ui.InvokeAsync(() => UserInteraction.Current.NotifyAsync(notification).FireAndLog("Recipe notification", Log), cancellationToken).ConfigureAwait(false);
             }
         }

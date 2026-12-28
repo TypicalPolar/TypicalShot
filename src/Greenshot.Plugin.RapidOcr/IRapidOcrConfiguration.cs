@@ -26,7 +26,7 @@ using Dapplo.Ini.Interfaces;
 namespace Greenshot.Plugin.RapidOcr;
 
 [IniSection("RapidOcr")]
-[Description("Greenshot RapidOCR Plugin configuration")]
+[Description("TypicalShot RapidOCR Plugin configuration")]
 public interface IRapidOcrConfiguration : IIniSection
 {
     [Description("Keep the models loaded between recognitions: faster OCR, but about 80 MB stay in memory. Off: the models are loaded for each OCR (about 0.1-0.2 s) and unloaded after it")]

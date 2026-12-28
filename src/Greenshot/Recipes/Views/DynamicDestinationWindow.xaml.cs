@@ -71,7 +71,7 @@ namespace Greenshot.Recipes.Views
 
         public event PropertyChangedEventHandler PropertyChanged;
 
-        public string WindowTitle => $"Greenshot - {HeaderTitle}";
+        public string WindowTitle => $"TypicalShot - {HeaderTitle}";
         public string HeaderTitle => !string.IsNullOrWhiteSpace(_customTitle) ? _customTitle : Texts.Settings.Destination;
         public string ErrorMessage { get; set; }
         public Visibility ErrorBannerVisibility => !string.IsNullOrWhiteSpace(ErrorMessage) ? Visibility.Visible : Visibility.Collapsed;

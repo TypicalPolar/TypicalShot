@@ -34,14 +34,14 @@ using Greenshot.Recipes;
 namespace Greenshot.Ai
 {
     /// <summary>
-    /// The built-in recipes behind the AI tools of greenshot-mcp.exe
+    /// The built-in recipes behind the AI tools of typicalshot-mcp.exe
     /// </summary>
     internal sealed class AiToolRecipes : IBuiltInRecipeProvider
     {
         public IEnumerable<CaptureRecipe> CreateRecipes() => RegisterAiToolRecipes();
 
         /// <summary>
-        /// The tools AI tools get (greenshot-mcp.exe): capturing a window, a region or the screen, optionally with OCR.
+        /// The tools AI tools get (typicalshot-mcp.exe): capturing a window, a region or the screen, optionally with OCR.
         /// The image and text go back to the AI tool, there is no destination.
         /// </summary>
         private static IEnumerable<CaptureRecipe> RegisterAiToolRecipes()

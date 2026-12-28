@@ -26,7 +26,7 @@ using System.Reflection;
 namespace Greenshot.Base.Core
 {
     /// <summary>
-    /// The edition of the running Greenshot: Full or Light (more may follow). The build writes it into Greenshot.exe as
+    /// The edition of the running Greenshot: Full or Light (more may follow). The build writes it into TypicalShot.exe as
     /// [AssemblyMetadata("GreenshotEdition", ...)], see GreenshotEdition in Directory.Build.props, so the libraries, which are
     /// the same for every edition, can show it too.
     /// </summary>
@@ -54,7 +54,7 @@ namespace Greenshot.Base.Core
         /// <summary>
         /// The product name with the edition, e.g. "Greenshot" or "Greenshot Light"
         /// </summary>
-        public static string ProductName => IsFull ? "Greenshot" : $"Greenshot {Name}";
+        public static string ProductName => IsFull ? "TypicalShot" : $"TypicalShot {Name}";
 
         /// <summary>
         /// The edition for the version text in logs and reports: empty for the full edition, otherwise e.g. " Light"
@@ -65,11 +65,11 @@ namespace Greenshot.Base.Core
         {
             try
             {
-                // Greenshot.exe, also when it isn't the entry assembly (e.g. in the tests)
+                // TypicalShot.exe, also when it isn't the entry assembly (e.g. in the tests)
                 var greenshotAssembly = Assembly.GetEntryAssembly();
-                if (greenshotAssembly?.GetName().Name != "Greenshot")
+                if (greenshotAssembly?.GetName().Name != "TypicalShot")
                 {
-                    greenshotAssembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "Greenshot");
+                    greenshotAssembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "TypicalShot");
                 }
 
                 var edition = greenshotAssembly?.GetCustomAttributes<AssemblyMetadataAttribute>()

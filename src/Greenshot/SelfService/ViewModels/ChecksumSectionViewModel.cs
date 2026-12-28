@@ -948,9 +948,9 @@ namespace Greenshot.SelfService.ViewModels
             try
             {
                 var sb = new StringBuilder();
-                sb.AppendLine("Greenshot Installation Integrity Report");
+                sb.AppendLine("TypicalShot Installation Integrity Report");
                 sb.AppendLine($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
-                sb.AppendLine($"Greenshot Version: {EnvironmentInfo.GetGreenshotVersion()}{EditionInfo.Suffix} ({OsInfo.Bits}-bit)");
+                sb.AppendLine($"TypicalShot Version: {EnvironmentInfo.GetGreenshotVersion()}{EditionInfo.Suffix} ({OsInfo.Bits}-bit)");
                 sb.AppendLine($"Base Directory: {BaseDirectory}");
                 sb.AppendLine($"Checksum File: {ChecksumFilePath}");
                 sb.AppendLine();

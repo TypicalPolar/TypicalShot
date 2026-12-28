@@ -95,7 +95,7 @@ namespace Greenshot.SelfService.ViewModels
             get
             {
                 string sub = Texts.SelfService.CategoryHotkeysSub;
-                return string.IsNullOrEmpty(sub) ? "Greenshot shortcuts, conflict detection and OneDrive / Windows fixes" : sub;
+                return string.IsNullOrEmpty(sub) ? "TypicalShot shortcuts, conflict detection and OneDrive / Windows fixes" : sub;
             }
         }
         public override string Icon => "⌨️";
@@ -234,7 +234,7 @@ namespace Greenshot.SelfService.ViewModels
                 TriggerManager.Instance.RestartHotkeyTriggers();
                 RefreshGreenshotHotkeys();
 
-                StatusMessage = Texts.SelfService.HotkeysReregisterSuccess ?? "Successfully re-registered Greenshot hotkeys!";
+                StatusMessage = Texts.SelfService.HotkeysReregisterSuccess ?? "Successfully re-registered TypicalShot hotkeys!";
             }
             catch (Exception ex)
             {
@@ -358,7 +358,7 @@ namespace Greenshot.SelfService.ViewModels
                 CheckOneDriveStatus();
                 ReRegisterHotkeys();
 
-                StatusMessage = Texts.SelfService.HotkeysOnedriveSuccess ?? "Disabled OneDrive screenshot capture! Greenshot hotkeys re-registered.";
+                StatusMessage = Texts.SelfService.HotkeysOnedriveSuccess ?? "Disabled OneDrive screenshot capture! TypicalShot hotkeys re-registered.";
             }
             catch (Exception ex)
             {
@@ -428,7 +428,7 @@ namespace Greenshot.SelfService.ViewModels
                 CheckSnippingToolStatus();
                 ReRegisterHotkeys();
 
-                StatusMessage = Texts.SelfService.HotkeysSnippingSuccess ?? "Disabled Windows Snipping Tool takeover! Greenshot hotkeys re-registered.";
+                StatusMessage = Texts.SelfService.HotkeysSnippingSuccess ?? "Disabled Windows Snipping Tool takeover! TypicalShot hotkeys re-registered.";
             }
             catch (Exception ex)
             {

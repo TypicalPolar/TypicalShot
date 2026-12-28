@@ -7,7 +7,7 @@
     along by accident doesn't ship. This check fails the build when a .dll, .exe or .com in the main directory of the build
     output is not in core-files.iss (it would be missing in the installation), or when core-files.iss names one that
     isn't there. Not checked: build-only libraries that are not shipped (as in generate-checksums.ps1) and
-    greenshot-mcp.exe, which is a separate download.
+    typicalshot-mcp.exe, which is a separate download.
     With -Light the output is the one of Greenshot Light (setup-light.iss): lines in #ifndef IsLightEdition are not installed,
     lines in #ifdef IsLightEdition only there.
 #>
@@ -21,7 +21,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$notShipped = @('Microsoft.Build.*.dll', 'Microsoft.IO.Redist.dll', 'Microsoft.NET.StringTools.dll', 'greenshot-mcp.exe')
+$notShipped = @('Microsoft.Build.*.dll', 'Microsoft.IO.Redist.dll', 'Microsoft.NET.StringTools.dll', 'typicalshot-mcp.exe')
 
 $listed = @()
 # The #ifdef / #ifndef IsLightEdition blocks, innermost last: whether the lines in them are installed

@@ -196,7 +196,7 @@ namespace Greenshot.Base.Expressions
         private static VariableProvider Env()
         {
             var p = new VariableProvider("env");
-            p.AddWildcard<string>(null, Trusted, "An environment variable of Greenshot's process (as %NAME% in Windows)", (name, s) => Variable(name, EnvironmentVariableTarget.Process)).Available = "when the variable is set";
+            p.AddWildcard<string>(null, Trusted, "An environment variable of TypicalShot's process (as %NAME% in Windows)", (name, s) => Variable(name, EnvironmentVariableTarget.Process)).Available = "when the variable is set";
             return p;
         }
 

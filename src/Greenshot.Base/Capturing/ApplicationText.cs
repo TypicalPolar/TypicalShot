@@ -189,7 +189,8 @@ namespace Greenshot.Base.Capturing
                 var words = new List<OcrWordInfo>();
                 foreach (var word in line.Words)
                 {
-                    if (string.IsNullOrWhiteSpace(word.Text) || word.Bounds.IsEmpty)
+                    string text = WithoutDirectionMarks(word.Text);
+                    if (string.IsNullOrWhiteSpace(text) || word.Bounds.IsEmpty)
                     {
                         continue;
                     }
@@ -198,7 +199,14 @@ namespace Greenshot.Base.Capturing
                     {
                         continue;
                     }
-                    words.AddRange(Split(word.Text, word.Bounds.Offset(-captureBounds.X, -captureBounds.Y), word.LinkTarget));
+                    foreach (var part in Split(text, word.Bounds.Offset(-captureBounds.X, -captureBounds.Y), word.LinkTarget))
+                    {
+                        // Some lists give the text of a cell twice at the same place, e.g. the Explorer: from the cell and from the label in it
+                        if (!words.Any(other => other.Text == part.Text && OcrLines.IsCovered(part.Bounds, new[] { other.Bounds })))
+                        {
+                            words.Add(part);
+                        }
+                    }
                 }
                 foreach (var part in SplitAtGaps(words))
                 {
@@ -215,6 +223,11 @@ namespace Greenshot.Base.Capturing
             }
             return result;
         }
+
+        /// <summary>
+        /// Without the invisible marks for the writing direction, which Windows puts into dates
+        /// </summary>
+        private static string WithoutDirectionMarks(string text) => text?.Replace("\u200E", "").Replace("\u200F", "");
 
         /// <summary>
         /// How much wider than the text is high a gap between two words of a line may be: a wider gap separates columns

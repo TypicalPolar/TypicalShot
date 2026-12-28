@@ -26,6 +26,10 @@
         <!-- Which plugins are loaded at the next start, greenshot-fixed.ini makes it a restriction -->
         <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,0" LastChildFill="False">
             <Button DockPanel.Dock="Right" Content="{wpf:Text Settings.BlockPlugins}" Style="{StaticResource SecondaryButtonStyle}" Click="AdministratorSettings_Click"/>
+            <!-- Only while a check box differs from what runs -->
+            <Button x:Name="RestartButton" DockPanel.Dock="Right" Content="{wpf:Text Settings.RestartNow}" Margin="0,0,8,0"
+                    Style="{StaticResource PrimaryButtonStyle}" Click="Restart_Click"
+                    Visibility="{Binding IsPluginRestartNeeded, Converter={StaticResource BooleanToVisibilityConverter}}"/>
             <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
                 <TextBlock Text="{wpf:Text Settings.PluginsRestart}" TextWrapping="Wrap"
                            Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
@@ -79,7 +83,7 @@
                                        Text="{Binding Version}"
                                        FontSize="{wpf:FontSize 11}"
                                        Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                            <!-- Who signed the file: green with a check mark when it is the certificate of Greenshot.exe -->
+                            <!-- Who signed the file: green with a check mark when it is the certificate of TypicalShot.exe -->
                             <TextBlock Grid.Row="2" Grid.Column="1" FontSize="{wpf:FontSize 11}" TextWrapping="Wrap">
                                 <TextBlock.Style>
                                     <Style TargetType="TextBlock">
