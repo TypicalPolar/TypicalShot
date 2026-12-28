@@ -33,7 +33,7 @@ Based on Greenshot 1.4.577.
 - *Show the keys during a capture* on the Capture tab switches the Keys panel on or off, until now only `F1` during a capture did
 
 **A click on an entry with a sub menu uses it**
-- *Open in image editor*, *Send to printer* and the Office destinations work with one click, pointing at them still opens the sub menu
+- *Open in image editor*, *Send to printer* and the Office destinations work with one click on the icon or the text, pointing at them still opens the sub menu
 
 **No empty row above the tabs of the editor**
 - The bar with the properties of the tools is hidden while there is nothing to show in it, e.g. for a new capture. It stays once something with properties is drawn, so the image doesn't move while you select
