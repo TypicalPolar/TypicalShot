@@ -310,7 +310,7 @@ Images come first: an extension an image format can load is never given to a plu
 - WPF images are `Resource` items, referenced with pack URIs.
 - The icons of the editor are vector outlines: `EditorIcons.Bind(item, "Save")`, see [icons.md](icons.md)
 - WinForms images, icons and sounds are embedded files loaded with `EmbeddedResources`, never put into a .resx with the designer
-  (see "Adding images" in the README).
+  (see "Adding images" in [building.md](../building.md)).
 - Icons are drawn by the Greenshot team, don't replace or redraw them in a UI change.
 - Icons on WinForms tool strips and menus are bound, not assigned: `IconBinder.Bind(item, IconSource.FromResource(type, name))`
   (or `IconSource.FromKey` for destination icon keys, `IconSource.FromImage` for an image you made, e.g. a window icon). The size is

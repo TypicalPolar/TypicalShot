@@ -47,7 +47,7 @@
   </PropertyGroup>
 
   <!--
-    NuGet audit warnings that don't apply to Greenshot, see "Known vulnerability warnings" in README.md for the reasons.
+    NuGet audit warnings that don't apply to Greenshot, see "Known vulnerability warnings" in docs/building.md for the reasons.
     Remove an entry when the package that caused it is updated.
   -->
   <ItemGroup>
