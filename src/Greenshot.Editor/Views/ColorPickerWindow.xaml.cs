@@ -35,6 +35,7 @@ using Dapplo.Windows.Icons.SafeHandles;
 using Dapplo.Windows.Messages.Enums;
 using Dapplo.Windows.User32;
 using Greenshot.Base.Core;
+using Greenshot.Base.Wpf;
 using Greenshot.Editor.Configuration;
 using Greenshot.Editor.Controls;
 using Color = System.Drawing.Color;
@@ -69,8 +70,7 @@ namespace Greenshot.Editor.Views
 
             try
             {
-                var icon = GreenshotResources.GetGreenshotIcon();
-                Icon = icon != null ? ImageHelper.ToBitmapSource(icon) : null;
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch
             {

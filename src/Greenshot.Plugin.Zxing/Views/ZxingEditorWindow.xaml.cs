@@ -21,6 +21,7 @@
 
 using System.Windows;
 using Greenshot.Base.Core;
+using Greenshot.Base.Wpf;
 using Greenshot.Plugin.Zxing.Drawing;
 using Greenshot.Plugin.Zxing.ViewModels;
 
@@ -36,7 +37,7 @@ namespace Greenshot.Plugin.Zxing.Views
         public ZxingEditorWindow(ZxingModel model)
         {
             InitializeComponent();
-            Icon = GreenshotResources.GetGreenshotIcon()?.ToBitmapSource();
+            Icon = AppIcon.CreateWindowIcon();
             ViewModel = new BarcodeEditorViewModel(model);
             EditorView.DataContext = ViewModel;
         }

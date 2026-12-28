@@ -55,9 +55,8 @@ VersionInfoProductName={#AppDisplayName}
 VersionInfoProductTextVersion={#VersionEnhanced}
 VersionInfoTextVersion={#VersionEnhanced}
 VersionInfoVersion={#Version}
-; Bitmaps made by icons/applicationIcon/Make-Icons.ps1: 164x314, and twice that for high DPI
-WizardImageFile=installer-large.bmp,installer-large-200.bmp
-; 55x58, and twice that for high DPI
-WizardSmallImageFile=installer-small.bmp,installer-small-200.bmp
+; Made by icons/applicationIcon/Make-Icons.ps1, one for each scaling of Windows
+WizardImageFile=wizard\pane-*.png
+WizardSmallImageFile=wizard\small-*.png
 WizardStyle=modern
 UninstallDisplayName={#AppDisplayName}

@@ -25,6 +25,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using Greenshot.Base.Core;
+using Greenshot.Base.Wpf;
 using Greenshot.Settings.ViewModels;
 using log4net;
 using Greenshot.Base.Languages;
@@ -51,7 +52,7 @@ namespace Greenshot.Recipes.Views
             InitializeComponent();
             try
             {
-                Icon = ImageHelper.ToBitmapSource(GreenshotResources.GetGreenshotIcon());
+                Icon = AppIcon.CreateWindowIcon();
             }
             catch (Exception ex)
             {

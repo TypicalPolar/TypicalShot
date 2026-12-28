@@ -28,6 +28,7 @@ using System.Threading.Tasks;
 using Dapplo.Windows.Icons;
 using Dapplo.Windows.Shell32.Enums;
 using Greenshot.Base.Interfaces;
+using Greenshot.Base.Wpf;
 using log4net;
 
 namespace Greenshot.Base.Core
@@ -137,7 +138,7 @@ namespace Greenshot.Base.Core
         }
 
         /// <summary>
-        /// Which original the key uses for the size: exe icons have a small (16) and a large (32) icon, a sized provider can have any size.
+        /// Which original the key uses for the size: exe icons have a small (16) and a large (32) icon, our own icon and a sized provider can have any size.
         /// Null when the key always has the same original.
         /// </summary>
         /// <param name="iconKey">string with the key</param>
@@ -153,6 +154,11 @@ namespace Greenshot.Base.Core
             if (iconKey.StartsWith(ExePrefix, StringComparison.Ordinal))
             {
                 return IsLargeIcon(pixelSize) ? "large" : "small";
+            }
+
+            if (iconKey == Greenshot)
+            {
+                return pixelSize.ToString(CultureInfo.InvariantCulture);
             }
 
             if (BuiltIn.CanProvide(iconKey))
@@ -175,6 +181,11 @@ namespace Greenshot.Base.Core
         /// </summary>
         public static async Task<System.Windows.Media.ImageSource> GetImageSourceAsync(string iconKey, CancellationToken cancellationToken = default)
         {
+            if (iconKey == Greenshot)
+            {
+                return AppIcon.Small;
+            }
+
             // The built in icons don't change: the picker, the settings and the menus share one frozen source per key, instead of loading
             // (e.g. extracting an icon of Windows from imageres.dll) and converting it again each time they open. The icons of the providers
             // aren't kept, they can change (e.g. a definition gets its icon later).
@@ -220,7 +231,7 @@ namespace Greenshot.Base.Core
                 Image image = null;
                 if (iconKey == Greenshot)
                 {
-                    using var icon = GreenshotResources.GetGreenshotIcon();
+                    using var icon = pixelSize > 0 ? GreenshotResources.GetGreenshotIcon(pixelSize) : GreenshotResources.GetGreenshotIcon();
                     image = icon?.ToBitmap();
                 }
                 else if (iconKey.StartsWith(StockPrefix, StringComparison.Ordinal))

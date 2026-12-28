@@ -192,6 +192,49 @@ namespace Greenshot.Tests.Forms
             Assert.True(source.IsFrozen);
         }
 
+        [Theory]
+        [InlineData(16)]
+        [InlineData(20)]
+        [InlineData(24)]
+        [InlineData(32)]
+        public void ApplicationIcon_SmallSizes_AreTheirOwnImages(int size)
+        {
+            using var icon = GreenshotResources.GetGreenshotIcon(size);
+            Assert.Equal(size, icon.Width);
+            Assert.Equal(size, Greenshot.Base.Wpf.AppIcon.ForPixels(size).PixelWidth);
+        }
+
+        [Fact]
+        public void ApplicationIcon_SizeBetween_TakesTheNextLargerImage()
+        {
+            Assert.Equal(20, Greenshot.Base.Wpf.AppIcon.ForPixels(18).PixelWidth);
+            Assert.Equal(256, Greenshot.Base.Wpf.AppIcon.ForPixels(1000).PixelWidth);
+        }
+
+        [Fact]
+        public void ApplicationIcon_InAMenu_IsNotReduced()
+        {
+            Exception threadEx = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    var icon = (System.Windows.Controls.Image)Greenshot.Base.Wpf.ThemedMenu.CreateIcon(Greenshot.Base.Wpf.AppIcon.Small);
+                    double pixels = icon.Width * System.Windows.Media.VisualTreeHelper.GetDpi(icon).DpiScaleX;
+                    Assert.Same(Greenshot.Base.Wpf.AppIcon.ForPixels(pixels), icon.Source);
+                }
+                catch (Exception ex)
+                {
+                    threadEx = ex;
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+
+            Assert.Null(threadEx);
+        }
+
         [Fact]
         public void ColorPickerWindow_CanBeInstantiatedAndSetColor()
         {

@@ -93,7 +93,7 @@ public partial class CollageWindow : Window
         InitializeComponent();
         try
         {
-            Icon = GreenshotResources.GetGreenshotIcon().ToBitmapSource();
+            Icon = AppIcon.CreateWindowIcon();
         }
         catch (Exception ex)
         {

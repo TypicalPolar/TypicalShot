@@ -66,28 +66,28 @@ function Test-Lit([int]$row, [int]$column, [int]$columns) {
     $columns -eq 8 ? (($row -lt 2 -and $column -gt 0 -and $column -lt 7) -or $column -in 3, 4) : ($row -lt 2 -or $column -in 2, 3)
 }
 
+# The corners of a capture as round lines $w thick, along the box which is given. $l is the length, half of it is the bend
+function Draw-RoundCorners($g, $brush, [double]$left, [double]$top, [double]$right, [double]$bottom, [double]$w, [double]$l) {
+    $pen = [Drawing.Pen]::new($brush, $w)
+    $pen.StartCap = $pen.EndCap = 'Round'
+    $r = $l / 2
+    $c = $r * 0.4477
+    foreach ($corner in @($left, $top, 1, 1), @($right, $top, -1, 1), @($right, $bottom, -1, -1), @($left, $bottom, 1, -1)) {
+        $x, $y, $dx, $dy = $corner
+        $path = [Drawing.Drawing2D.GraphicsPath]::new()
+        $path.AddLine([single]$x, [single]($y + $l * $dy), [single]$x, [single]($y + $r * $dy))
+        $path.AddBezier([single]$x, [single]($y + $r * $dy), [single]$x, [single]($y + $c * $dy), [single]($x + $c * $dx), [single]$y, [single]($x + $r * $dx), [single]$y)
+        $path.AddLine([single]($x + $r * $dx), [single]$y, [single]($x + $l * $dx), [single]$y)
+        $g.DrawPath($pen, $path)
+    }
+}
+
 # The full design in a box of 128 x 128
 function Draw-Full($g, [double]$size) {
     $state = $g.Save()
     $g.ScaleTransform($size / 128, $size / 128)
     Draw-Tile $g 128
-    $pen = [Drawing.Pen]::new((New-Gradient 15 113 113), 3.6)
-    $pen.StartCap = $pen.EndCap = 'Round'
-    foreach ($corner in @(14.8, 14.8, 180), @(97.2, 14.8, 270), @(97.2, 97.2, 0), @(14.8, 97.2, 90)) {
-        $path = [Drawing.Drawing2D.GraphicsPath]::new()
-        # The arc of a corner with a straight line at both ends
-        $left = $corner[0] -lt 64; $top = $corner[1] -lt 64
-        $x = $left ? 14.8 : 113.2; $y = $top ? 14.8 : 113.2
-        $dx = $left ? 1 : -1; $dy = $top ? 1 : -1
-        $points = [Drawing.PointF[]]@(
-            [Drawing.PointF]::new($x, $y + 16 * $dy), [Drawing.PointF]::new($x, $y + 8 * $dy),
-            [Drawing.PointF]::new($x, $y + 3.58 * $dy), [Drawing.PointF]::new($x + 3.58 * $dx, $y),
-            [Drawing.PointF]::new($x + 8 * $dx, $y), [Drawing.PointF]::new($x + 16 * $dx, $y))
-        $path.AddLine($points[0], $points[1])
-        $path.AddBezier($points[1], $points[2], $points[3], $points[4])
-        $path.AddLine($points[4], $points[5])
-        $g.DrawPath($pen, $path)
-    }
+    Draw-RoundCorners $g (New-Gradient 15 113 113) 14.8 14.8 113.2 113.2 3.6 16
     foreach ($row in 0..6) {
         foreach ($column in 0..7) {
             $x = 64 + ($column - 3.5) * 10.8; $y = 64 + ($row - 3) * 11.2
@@ -115,6 +115,7 @@ $grids = @{
     32 = 31, 8, 2, 3, 4, 2, 29, 1, 6
     40 = 39, 8, 2, 3, 8, 4, 35, 2, 8
     48 = 47, 8, 3, 4, 8, 4, 43, 2, 8
+    58 = 57, 8, 4, 5, 9, 4, 53, 2, 9
     64 = 63, 8, 4, 5, 12, 6, 57, 2, 10
 }
 
@@ -238,33 +239,39 @@ $label</svg>
     [IO.File]::WriteAllText($path, $svg.Replace("`r", '') + "`n")
 }
 
-# The left pane of the installer: the pane is the capture area, with the T lit in dots which fade towards its ends
-function Save-InstallerPane([int]$scale, [string]$path) {
-    $bitmap, $g = New-Canvas (164 * $scale) (314 * $scale) 'Format24bppRgb'
-    $g.ScaleTransform($scale, $scale)
-    $g.FillRectangle([Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.PointF]::new(0, 0), [Drawing.PointF]::new(164, 314), $tileFrom, $tileTo), 0, 0, 164, 314)
+# The left pane of the installer: the pane is the capture area, with the T lit in dots which fade towards its ends.
+# The dots are on whole pixels, their size and distance are chosen so the grid is exactly in the middle.
+function Save-InstallerPane([int]$width, [int]$height, [string]$path) {
+    # Drawn four times as large and reduced: smoother round edges than the ones of GDI+
+    $n = 4
+    $large, $g = New-Canvas ($width * $n) ($height * $n) 'Format24bppRgb'
+    $g.ScaleTransform($n, $n)
+    $g.FillRectangle([Drawing.Drawing2D.LinearGradientBrush]::new([Drawing.PointF]::new(0, 0), [Drawing.PointF]::new($width, $height), $tileFrom, $tileTo), 0, 0, $width, $height)
+
+    $scale = $width / 164
+    $pitch = [int][Math]::Round(13.2 * $scale)
+    if (($pitch + $width + $height) % 2) { $pitch++ }
+    $dot = [int][Math]::Round($pitch * 0.72)
+    if (($dot + $height) % 2) { $dot++ }
+    $left = ($width - 9 * $pitch - $dot) / 2
+    $top = ($height - 20 * $pitch - $dot) / 2
     foreach ($row in 0..20) {
         foreach ($column in 0..9) {
-            $x = 14 + $column * 14; $y = 12 + $row * 14
             $isLit = $row -in 7..13 -and $column -in 1..8 -and (Test-Lit ($row - 7) ($column - 1) 8)
             $fade = [int](255 * [Math]::Max(0.25, 1 - [Math]::Max(0, [Math]::Abs($row - 10) - 3) * 0.12))
             $color = $isLit ? (Get-Mix (($row - 7 + $column - 2) / 11)) : [Drawing.Color]::FromArgb($fade, $dim)
-            $g.FillEllipse([Drawing.SolidBrush]::new($color), $x, $y, 10, 10)
+            $g.FillEllipse([Drawing.SolidBrush]::new($color), [single]($left + $column * $pitch), [single]($top + $row * $pitch), $dot, $dot)
         }
     }
-    Draw-Corners $g (New-Gradient 5 159 309) 5 5 159 309 3 24
+    $edge = 8 * $scale
+    Draw-RoundCorners $g (New-Gradient $edge ($width - $edge) ($height - $edge)) $edge $edge ($width - $edge) ($height - $edge) (3 * $scale) (22 * $scale)
     $g.Dispose()
-    $bitmap.Save($path, [Drawing.Imaging.ImageFormat]::Bmp)
-}
 
-# The small image at the top right of the installer, on the white of its header
-function Save-InstallerSmall([int]$width, [int]$height, [int]$size, [string]$path) {
     $bitmap, $g = New-Canvas $width $height 'Format24bppRgb'
-    $g.Clear([Drawing.Color]::White)
-    $g.TranslateTransform([Math]::Floor(($width - $size + 1) / 2), [Math]::Floor(($height - $size + 1) / 2))
-    Draw-Mark $g $size
+    $g.InterpolationMode = 'HighQualityBilinear'
+    $g.DrawImage($large, [Drawing.Rectangle]::new(0, 0, $width, $height), 0, 0, $width * $n, $height * $n, 'Pixel')
     $g.Dispose()
-    $bitmap.Save($path, [Drawing.Imaging.ImageFormat]::Bmp)
+    $bitmap.Save($path, [Drawing.Imaging.ImageFormat]::Png)
 }
 
 foreach ($name in $badges.Keys) {
@@ -285,8 +292,11 @@ $extension = "$root/src/Greenshot.BrowserExtension/icons"
 foreach ($size in 16, 32, 48, 128) { (New-IconBitmap $size $null).Save("$extension/icon-$size.png", [Drawing.Imaging.ImageFormat]::Png) }
 Copy-Item "$here/Greenshot.svg" "$extension/g.svg"
 
-$installer = "$root/src/Greenshot-Installer"
-Save-InstallerPane 1 "$installer/installer-large.bmp"
-Save-InstallerPane 2 "$installer/installer-large-200.bmp"
-Save-InstallerSmall 55 58 48 "$installer/installer-small.bmp"
-Save-InstallerSmall 110 116 100 "$installer/installer-small-200.bmp"
+# The images of the installer, one for each scaling of Windows from 100% to 250%: Inno Setup takes the one with the size it needs,
+# another size would be stretched and blurred. The sizes are the ones in its help (WizardImageFile, WizardSmallImageFile).
+$wizard = "$root/src/Greenshot-Installer/wizard"
+New-Item -ItemType Directory -Force $wizard | Out-Null
+foreach ($size in @(202, 386), @(269, 515), @(336, 643), @(403, 772), @(430, 824), @(498, 953), @(534, 1022)) {
+    Save-InstallerPane $size[0] $size[1] "$wizard/pane-$($size[0]).png"
+}
+foreach ($size in 58, 77, 97, 116, 124, 143, 159) { (New-IconBitmap $size $null).Save("$wizard/small-$size.png", [Drawing.Imaging.ImageFormat]::Png) }

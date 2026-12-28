@@ -22,7 +22,8 @@ What they do share is the keyboard: only one of two running programs gets a hotk
 The "Dot Matrix T": a T of dots between the corners of a capture. `src/Greenshot/icons/applicationIcon/Make-Icons.ps1` draws it into every
 file which shows it: the icons of the programs, the portable version and the browser extension, and the images of the installer. Change it
 there, run it and commit the files. The animated one of the about and the welcome window is drawn in `Views/AnimatedLogo.xaml(.cs)`.
-The files keep their Greenshot names.
+The files keep their Greenshot names. The small sizes are drawn on their own: show the icon with `AppIcon` (WPF) or
+`GreenshotResources.GetGreenshotIcon(pixelSize)`, so it isn't reduced from a larger one.
 
 ## Kept from Greenshot
 

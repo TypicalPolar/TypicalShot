@@ -317,6 +317,11 @@ namespace Greenshot.Base.Wpf
                 Height = IconSize,
                 Stretch = Stretch.Uniform
             };
+            if (AppIcon.IsAppIcon(source))
+            {
+                AppIcon.Attach(image);
+                source = image.Source;
+            }
             // Our icons are pixel art, mostly 16 px: enlarged they keep hard edges (sharp at 24 px too, where a smooth
             // scaling mixes every other pixel), only bigger pictures are scaled smoothly
             bool enlarged = source is BitmapSource bitmap && Math.Max(bitmap.PixelWidth, bitmap.PixelHeight) <= IconSize;

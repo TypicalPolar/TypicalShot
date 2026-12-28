@@ -38,9 +38,28 @@ namespace Greenshot.Base.Core
             return EmbeddedResources.GetIcon(typeof(GreenshotResources), imageName);
         }
 
+        /// <summary>
+        /// The name of the icon of the application
+        /// </summary>
+        internal const string ApplicationIcon = "Greenshot.Icon";
+
+        /// <summary>
+        /// The icon of the application with 32 pixels, the caller owns (disposes) it. In WPF use <see cref="Greenshot.Base.Wpf.AppIcon"/>.
+        /// </summary>
         public static Icon GetGreenshotIcon()
         {
-            return GetIcon("Greenshot.Icon");
+            return GetIcon(ApplicationIcon);
+        }
+
+        /// <summary>
+        /// The icon of the application in the size, or the closest one it has; the caller owns (disposes) it.
+        /// The small sizes are drawn on their own: the one with 32 pixels reduced to 16 is a blur.
+        /// </summary>
+        /// <param name="pixelSize">int with the size in pixels</param>
+        public static Icon GetGreenshotIcon(int pixelSize)
+        {
+            using var icon = GetGreenshotIcon();
+            return new Icon(icon, pixelSize, pixelSize);
         }
     }
 }

@@ -60,7 +60,7 @@ public partial class JiraUploadWindow : Window
         InitializeComponent();
         try
         {
-            Icon = GreenshotResources.GetGreenshotIcon().ToBitmapSource();
+            Icon = AppIcon.CreateWindowIcon();
         }
         catch (Exception ex)
         {

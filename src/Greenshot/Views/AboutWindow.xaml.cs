@@ -102,18 +102,10 @@ namespace Greenshot.Views
         {
             InitializeComponent();
 
-            // Load window "G" icon
             try
             {
-                using var gIcon = GreenshotResources.GetGreenshotIcon();
-                if (gIcon != null)
-                {
-                    WindowIconSource = Imaging.CreateBitmapSourceFromHIcon(
-                        gIcon.Handle,
-                        Int32Rect.Empty,
-                        BitmapSizeOptions.FromEmptyOptions());
-                    Icon = WindowIconSource;
-                }
+                WindowIconSource = AppIcon.CreateWindowIcon();
+                Icon = WindowIconSource;
             }
             catch (Exception ex)
             {
