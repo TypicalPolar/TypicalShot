@@ -64,7 +64,7 @@ namespace Greenshot.Base.Core
     }
 
     /// <summary>
-    /// Sort order of destinations: priority, then display name (was IComparable on the destination).
+    /// Sort order of destinations: the order of the user (<see cref="ICoreConfiguration.DestinationOrder"/>), then priority and display name.
     /// </summary>
     public sealed class DestinationComparer : IComparer<IDestination>
     {
@@ -75,8 +75,21 @@ namespace Greenshot.Base.Core
             if (ReferenceEquals(x, y)) return 0;
             if (x == null) return 1;
             if (y == null) return -1;
+            var order = IniConfigRegistry.GetSection<ICoreConfiguration>()?.DestinationOrder;
+            if (order is { Count: > 0 })
+            {
+                int byUser = PositionIn(order, x.Designation).CompareTo(PositionIn(order, y.Designation));
+                if (byUser != 0) return byUser;
+            }
+
             int byPriority = (x.Descriptor?.Priority ?? 10).CompareTo(y.Descriptor?.Priority ?? 10);
             return byPriority != 0 ? byPriority : string.Compare(x.Descriptor?.DisplayName, y.Descriptor?.DisplayName, StringComparison.Ordinal);
+        }
+
+        private static int PositionIn(List<string> order, string designation)
+        {
+            int index = order.FindIndex(name => string.Equals(name?.Trim(), designation, StringComparison.OrdinalIgnoreCase));
+            return index < 0 ? int.MaxValue : index;
         }
     }
 }

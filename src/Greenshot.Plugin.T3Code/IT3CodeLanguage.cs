@@ -131,6 +131,11 @@ namespace Greenshot.Plugin.T3Code
         string ImageMenuItem { get; }
 
         /// <summary>
+        /// Send to T3 Code as image, last thread
+        /// </summary>
+        string LastThreadMenuItem { get; }
+
+        /// <summary>
         /// Send the image to T3 Code
         /// </summary>
         string ImageTitle { get; }

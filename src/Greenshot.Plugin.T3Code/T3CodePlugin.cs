@@ -37,11 +37,6 @@ namespace Greenshot.Plugin.T3Code;
 /// </summary>
 public sealed class T3CodePlugin : IGreenshotPlugin
 {
-    /// <summary>
-    /// The icons in the resources of the plugin
-    /// </summary>
-    public static ResourceIconProvider Icons { get; } = new ResourceIconProvider("t3code", typeof(T3CodePlugin));
-
     public string Name => "T3 Code";
 
     public ValueTask DisposeAsync() => default;
@@ -51,11 +46,11 @@ public sealed class T3CodePlugin : IGreenshotPlugin
         Texts.Register<IT3CodeLanguage>(new T3CodeLanguageImpl());
         var configuration = new T3CodeConfigurationImpl();
         services.AddConfiguration(configuration);
-        services.AddService<IIconProvider>(Icons);
         var computers = new T3Computers(configuration);
         var client = new T3CodeClient(null, computers);
-        services.AddService<IDestination>(new T3CodeDestination(false, client, configuration, computers));
-        services.AddService<IDestination>(new T3CodeDestination(true, client, configuration, computers));
+        services.AddService<IDestination>(new T3CodeDestination(T3SendMode.Image, client, configuration, computers));
+        services.AddService<IDestination>(new T3CodeDestination(T3SendMode.ImageToLastThread, client, configuration, computers));
+        services.AddService<IDestination>(new T3CodeDestination(T3SendMode.Text, client, configuration, computers));
     }
 
     public Task StartAsync(IServiceProvider services, CancellationToken cancellationToken)

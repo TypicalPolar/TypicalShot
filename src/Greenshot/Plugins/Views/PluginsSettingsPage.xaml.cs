@@ -19,8 +19,12 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
+using System;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
+using System.Windows.Threading;
+using Greenshot.Plugins.ViewModels;
 using Greenshot.Settings.ViewModels;
 using Greenshot.Settings.Views;
 
@@ -35,6 +39,33 @@ namespace Greenshot.Plugins.Views
         {
             InitializeComponent();
         }
+
+        private void ShowOptions_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is SettingsViewModel viewModel && (sender as FrameworkElement)?.DataContext is PluginViewModel plugin)
+            {
+                viewModel.SelectedPlugin = plugin;
+                FocusLater(AllPluginsButton);
+            }
+        }
+
+        private void ShowAllPlugins_Click(object sender, RoutedEventArgs e)
+        {
+            if (DataContext is SettingsViewModel viewModel)
+            {
+                viewModel.SelectedPlugin = null;
+                MoveFocusLater();
+            }
+        }
+
+        /// <summary>
+        /// The button which was clicked is hidden now: the keyboard goes on in what is shown instead, once it is laid out
+        /// </summary>
+        private void FocusLater(UIElement element) =>
+            _ = Dispatcher.BeginInvoke(new Action(() => element.Focus()), DispatcherPriority.Input);
+
+        private void MoveFocusLater() =>
+            _ = Dispatcher.BeginInvoke(new Action(() => MoveFocus(new TraversalRequest(FocusNavigationDirection.First))), DispatcherPriority.Input);
 
         private void Restart_Click(object sender, RoutedEventArgs e)
         {

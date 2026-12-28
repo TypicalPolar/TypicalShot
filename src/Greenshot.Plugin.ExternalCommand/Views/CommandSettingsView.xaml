@@ -14,36 +14,38 @@
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <StackPanel Margin="8">
-        <TextBlock Text="{wpf:Text ExternalCommand.SettingsDescription}" TextWrapping="Wrap" Margin="0,0,0,12"/>
+    <Border Style="{StaticResource CardStyle}">
+        <StackPanel>
+            <TextBlock Text="{wpf:Text ExternalCommand.SettingsDescription}" TextWrapping="Wrap" Margin="0,0,0,12"/>
 
-        <views:DefinitionListView Title="{wpf:Text ExternalCommand.LabelCommands}" EmptyText="{wpf:Text ExternalCommand.NoCommands}"
-                                  Items="{Binding Commands}" SelectedItem="{Binding SelectedCommand, Mode=TwoWay}"
-                                  MouseDoubleClick="List_MouseDoubleClick"/>
-        <WrapPanel Orientation="Horizontal" Margin="0,6,0,0">
-            <Button Content="{wpf:Text ExternalCommand.SettingsNew}" Click="Add_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,6,6"/>
-            <Button Content="{wpf:Text ExternalCommand.SettingsImport}" Click="Import_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
-            <Button Content="{wpf:Text ExternalCommand.SettingsApprove}" Click="Approve_Click" IsEnabled="{Binding CanApproveSelected}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
-            <Button Content="{wpf:Text ExternalCommand.SettingsEdit}" Click="Edit_Click" IsEnabled="{Binding CanEditSelected}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
-            <Button Content="{wpf:Text ExternalCommand.SettingsExport}" Click="Export_Click" IsEnabled="{Binding CanExportSelected}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
-            <Button Content="{wpf:Text ExternalCommand.SettingsDelete}" Click="Remove_Click" IsEnabled="{Binding CanRemoveSelected}" Style="{StaticResource LightErrorButtonStyle}" Margin="0,0,0,6"/>
-        </WrapPanel>
-        <!-- Edit and Remove are off: the command comes with Greenshot -->
-        <TextBlock Text="{Binding BuiltInHint}" TextWrapping="Wrap" Margin="0,0,0,6" wpf:LiveRegion.Mode="Polite"
-                   Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
-            <TextBlock.Style>
-                <Style TargetType="TextBlock">
-                    <Style.Triggers>
-                        <DataTrigger Binding="{Binding BuiltInHint}" Value="{x:Null}">
-                            <Setter Property="Visibility" Value="Collapsed"/>
-                        </DataTrigger>
-                    </Style.Triggers>
-                </Style>
-            </TextBlock.Style>
-        </TextBlock>
-        <TextBlock Text="{wpf:Text ExternalCommand.ApprovalHint}" TextWrapping="Wrap" Margin="0,6,0,0"
-                   Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-        <TextBlock Text="{wpf:Text ExternalCommand.RestartHint}" TextWrapping="Wrap" Margin="0,6,0,0"
-                   Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-    </StackPanel>
+            <views:DefinitionListView Title="{wpf:Text ExternalCommand.LabelCommands}" EmptyText="{wpf:Text ExternalCommand.NoCommands}"
+                                      Items="{Binding Commands}" SelectedItem="{Binding SelectedCommand, Mode=TwoWay}"
+                                      MouseDoubleClick="List_MouseDoubleClick"/>
+            <WrapPanel Orientation="Horizontal" Margin="0,6,0,0">
+                <Button Content="{wpf:Text ExternalCommand.SettingsNew}" Click="Add_Click" Style="{StaticResource PrimaryButtonStyle}" Margin="0,0,6,6"/>
+                <Button Content="{wpf:Text ExternalCommand.SettingsImport}" Click="Import_Click" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
+                <Button Content="{wpf:Text ExternalCommand.SettingsApprove}" Click="Approve_Click" IsEnabled="{Binding CanApproveSelected}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
+                <Button Content="{wpf:Text ExternalCommand.SettingsEdit}" Click="Edit_Click" IsEnabled="{Binding CanEditSelected}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
+                <Button Content="{wpf:Text ExternalCommand.SettingsExport}" Click="Export_Click" IsEnabled="{Binding CanExportSelected}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,6,6"/>
+                <Button Content="{wpf:Text ExternalCommand.SettingsDelete}" Click="Remove_Click" IsEnabled="{Binding CanRemoveSelected}" Style="{StaticResource LightErrorButtonStyle}" Margin="0,0,0,6"/>
+            </WrapPanel>
+            <!-- Edit and Remove are off: the command comes with Greenshot -->
+            <TextBlock Text="{Binding BuiltInHint}" TextWrapping="Wrap" Margin="0,0,0,6" wpf:LiveRegion.Mode="Polite"
+                       Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock">
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding BuiltInHint}" Value="{x:Null}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <TextBlock Text="{wpf:Text ExternalCommand.ApprovalHint}" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+            <TextBlock Text="{wpf:Text ExternalCommand.RestartHint}" TextWrapping="Wrap" Margin="0,6,0,0"
+                       Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+        </StackPanel>
+    </Border>
 </UserControl>

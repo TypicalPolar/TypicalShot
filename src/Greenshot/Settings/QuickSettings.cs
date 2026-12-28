@@ -95,7 +95,11 @@ namespace Greenshot.Settings
             AddSwitch(printOptions, conf, "OutputPrintGrayscale", Texts.Core.PrintoptionsPrintgrayscale, () => conf.OutputPrintGrayscale, v => conf.OutputPrintGrayscale = v);
             AddSwitch(printOptions, conf, "OutputPrintMonochrome", Texts.Core.PrintoptionsPrintmonochrome, () => conf.OutputPrintMonochrome, v => conf.OutputPrintMonochrome = v);
             AddSwitch(printOptions, conf, "OutputPrintFooter", Texts.Core.PrintoptionsTimestamp, () => conf.OutputPrintFooter, v => conf.OutputPrintFooter = v);
-            AddGroup(groups, Texts.Settings.Printoptions, printOptions);
+            // The Print plugin can be switched off
+            if (DestinationHelper.GetDestination(nameof(WellKnownDestinations.Printer)) != null)
+            {
+                AddGroup(groups, Texts.Settings.Printoptions, printOptions);
+            }
 
             var effects = new List<QuickSetting>();
             AddSwitch(effects, conf, "PlayCameraSound", Texts.Settings.Playsound, () => conf.PlayCameraSound, v => conf.PlayCameraSound = v);

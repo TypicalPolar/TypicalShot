@@ -47,8 +47,7 @@ namespace Greenshot.Editor.Views
         private static readonly IEditorConfiguration EditorConfig = IniConfigHelper.EnsureSection<IEditorConfiguration>(() => new EditorConfigurationImpl());
 
         private System.Windows.Input.Cursor _pipetteCursor;
-        private MovableShowColorWindow _movableShowColorWindow;
-        private bool _isDraggingPipette;
+        private readonly PipetteDrag _pipette;
         private bool _isUpdating;
         private Color _selectedColor;
 
@@ -66,6 +65,7 @@ namespace Greenshot.Editor.Views
 
         public ColorPickerWindow()
         {
+            _pipette = new PipetteDrag(this, () => _pipetteCursor, color => PreviewColor(color));
             InitializeComponent();
 
             try
@@ -118,15 +118,14 @@ namespace Greenshot.Editor.Views
             base.OnSourceInitialized(e);
 
             var source = (HwndSource)PresentationSource.FromVisual(this);
-            source?.AddHook(HwndHook);
+            source?.AddHook(_pipette.Hook);
 
             PositionWindow();
         }
 
         protected override void OnClosed(EventArgs e)
         {
-            _movableShowColorWindow?.Close();
-            _movableShowColorWindow = null;
+            _pipette.Close();
             base.OnClosed(e);
         }
 
@@ -518,76 +517,8 @@ namespace Greenshot.Editor.Views
 
         private void BtnPipette_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            var helper = new WindowInteropHelper(this);
-            User32Api.SetCapture(helper.Handle);
-            _isDraggingPipette = true;
-
-            if (_pipetteCursor != null)
-            {
-                Mouse.OverrideCursor = _pipetteCursor;
-            }
-
-            _movableShowColorWindow ??= new MovableShowColorWindow();
-            _movableShowColorWindow.Show();
-
-            var screenPt = System.Windows.Forms.Cursor.Position;
-            _movableShowColorWindow.MoveTo(new NativePoint(screenPt.X, screenPt.Y));
-
+            _pipette.Start();
             e.Handled = true;
-        }
-
-        private IntPtr HwndHook(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)
-        {
-            if (!_isDraggingPipette)
-            {
-                return IntPtr.Zero;
-            }
-
-            if (msg == (int)WindowsMessages.WM_MOUSEMOVE)
-            {
-                var screenPt = System.Windows.Forms.Cursor.Position;
-                _movableShowColorWindow?.MoveTo(new NativePoint(screenPt.X, screenPt.Y));
-                handled = true;
-            }
-            else if (msg == (int)WindowsMessages.WM_LBUTTONUP)
-            {
-                User32Api.ReleaseCapture();
-                _isDraggingPipette = false;
-                Mouse.OverrideCursor = null;
-
-                if (_movableShowColorWindow != null)
-                {
-                    _movableShowColorWindow.Hide();
-                    PreviewColor(_movableShowColorWindow.Color);
-                }
-
-                handled = true;
-            }
-            else if (msg == (int)WindowsMessages.WM_KEYDOWN && (int)wParam == 27) // Escape key
-            {
-                User32Api.ReleaseCapture();
-                _isDraggingPipette = false;
-                Mouse.OverrideCursor = null;
-
-                if (_movableShowColorWindow != null)
-                {
-                    _movableShowColorWindow.Hide();
-                }
-
-                handled = true;
-            }
-            else if (msg == (int)WindowsMessages.WM_CAPTURECHANGED)
-            {
-                _isDraggingPipette = false;
-                Mouse.OverrideCursor = null;
-
-                if (_movableShowColorWindow != null)
-                {
-                    _movableShowColorWindow.Hide();
-                }
-            }
-
-            return IntPtr.Zero;
         }
 
         #endregion

@@ -25,7 +25,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
-using Greenshot.Base.Recipes.Pipeline;
+using Greenshot.Base.Recipes.Pipeline;
 using Greenshot.Base.Languages;
 
 namespace Greenshot.Plugin.Box.Destinations;
@@ -54,7 +54,7 @@ public class BoxDestination : DestinationBase, IRequiresRecipeAuthorization
         yield return new RecipeGatedAction(RecipeGateType.NetworkAccess, "Box (box.com)");
     }
 
-    public override DestinationDescriptor Descriptor => new DestinationDescriptor(Texts.Get<IBoxLanguage>().UploadMenuItem, iconKey: Icons.KeyFor("Box"));
+    public override DestinationDescriptor Descriptor => new DestinationDescriptor(Texts.Get<IBoxLanguage>().UploadMenuItem, iconKey: DestinationIcons.Symbol("PackageFilled"));
 
     public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
     {

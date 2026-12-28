@@ -22,8 +22,10 @@
 using System;
 using System.Linq;
 using System.Threading;
+using Greenshot.Base.Interfaces;
 using Greenshot.Ai.Views;
 using Greenshot.Base.Core;
+using Greenshot.Base.Core.Enums;
 using Greenshot.Base.Wpf;
 using Greenshot.Plugins.Views;
 using Greenshot.Settings.ViewModels;
@@ -39,7 +41,18 @@ namespace Greenshot.Tests.Forms
 {
     public class SettingsWindowTests
     {
+        private static readonly string PreviewFolder = Environment.GetEnvironmentVariable("GREENSHOT_SETTINGS_PREVIEW");
+
         private readonly ITestOutputHelper _output;
+
+        static SettingsWindowTests()
+        {
+            if (!string.IsNullOrEmpty(PreviewFolder))
+            {
+                // WPF draws nothing while the session of Windows is disconnected, unless this is set before it starts
+                AppContext.SetSwitch("Switch.System.Windows.Media.ShouldRenderEvenWhenNoDisplayDevicesAreAvailable", true);
+            }
+        }
 
         public SettingsWindowTests(ITestOutputHelper output)
         {
@@ -245,17 +258,6 @@ namespace Greenshot.Tests.Forms
                     checkBox.IsChecked = true;
                     Assert.True(configuration.CaptureHelpVisible);
 
-                    string file = Environment.GetEnvironmentVariable("GREENSHOT_SETTINGS_PREVIEW");
-                    if (!string.IsNullOrEmpty(file))
-                    {
-                        window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-                        var picture = new System.Windows.Media.Imaging.RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
-                        picture.Render(window);
-                        var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder { Frames = { System.Windows.Media.Imaging.BitmapFrame.Create(picture) } };
-                        using var stream = System.IO.File.Create(file);
-                        encoder.Save(stream);
-                    }
-
                     window.Close();
                 }
                 catch (Exception ex)
@@ -268,6 +270,219 @@ namespace Greenshot.Tests.Forms
             thread.Join();
 
             Assert.Null(threadEx);
+        }
+
+        /// <summary>
+        /// Every page is laid out once, with the switches and rows of the shared style. With the environment variable GREENSHOT_SETTINGS_PREVIEW
+        /// the pages are saved as pictures into that folder, in the dark and the light theme, to look at a change of the style.
+        /// </summary>
+        [Fact]
+        public void SettingsWindow_EveryPage_IsShown()
+        {
+            Exception threadEx = null;
+            var thread = new Thread(() =>
+            {
+                try
+                {
+                    if (string.IsNullOrEmpty(PreviewFolder))
+                    {
+                        ShowPages(null, null);
+                        return;
+                    }
+
+                    var theme = ThemeManager.Instance.Theme;
+                    try
+                    {
+                        ThemeManager.Instance.Theme = UiTheme.Dark;
+                        ShowPages(PreviewFolder, "dark");
+                        SavePluginOptions(PreviewFolder, "dark");
+                        SaveOtherWindows(PreviewFolder, "dark");
+                        ThemeManager.Instance.Theme = UiTheme.Light;
+                        ShowPages(PreviewFolder, "light");
+                        SavePluginOptions(PreviewFolder, "light");
+                        SaveOtherWindows(PreviewFolder, "light");
+                    }
+                    finally
+                    {
+                        ThemeManager.Instance.Theme = theme;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    threadEx = ex;
+                }
+            });
+            thread.SetApartmentState(ApartmentState.STA);
+            thread.Start();
+            thread.Join();
+
+            Assert.Null(threadEx);
+        }
+
+        private static void ShowPages(string folder, string name)
+        {
+            var window = new SettingsWindow { ShowActivated = false };
+            var viewModel = (SettingsViewModel)window.DataContext;
+            foreach (string pluginName in Greenshot.Plugins.PluginCatalog.PluginNames)
+            {
+                viewModel.AddPluginName(pluginName, pluginName != "Box" && pluginName != "Dropbox" && pluginName != "Atlassian");
+            }
+
+            // The tests have no destinations of the program
+            foreach (string destination in new[] { "Editor", "Clipboard", "Save as", "Save directly", "Printer", "E-Mail" })
+            {
+                viewModel.AddDestinationName("Test " + destination, destination != "Printer");
+            }
+
+            // With their icons: the ones of TypicalShot, and the picture of a program
+            string[] icons = { DestinationIcons.Greenshot, DestinationIcons.Symbol("ClipboardFilled"), DestinationIcons.Symbol("SaveFilled"), DestinationIcons.Symbol("PhotoAiFilled"), DestinationIcons.Symbol("PrintFilled"),
+                DestinationIcons.Symbol("DraftsFilled") };
+            var named = viewModel.Destinations.Where(item => item.Designation?.StartsWith("Test ") == true).ToList();
+            foreach (var item in named)
+            {
+                item.Destination = new IconDestination(item.Designation, icons[named.IndexOf(item) % icons.Length]);
+                item.IconSource = item.IconSymbol == null ? AppIcon.Small : null;
+            }
+
+            window.Show();
+            foreach (System.Windows.Controls.TabItem page in window.SettingsTabControl.Items)
+            {
+                window.SettingsTabControl.SelectedItem = page;
+                window.UpdateLayout();
+                window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                Assert.False(string.IsNullOrEmpty(PageList.GetSymbol(page)), $"{page.Header} has no icon");
+                if (page == window.PluginsTabItem)
+                {
+                    Assert.Equal(viewModel.Plugins.Count, viewModel.EnabledPlugins.Count + viewModel.DisabledPlugins.Count);
+                }
+
+                if (page == window.DestinationsTabItem)
+                {
+                    MoveWithTheButton(window, viewModel);
+                }
+
+                if (folder != null)
+                {
+                    SavePicture(window, System.IO.Path.Combine(folder, $"{name}-{window.SettingsTabControl.SelectedIndex:00}.png"));
+                    // The part of a long page below
+                    var scroll = FindAll<System.Windows.Controls.ScrollViewer>(window).OrderByDescending(viewer => viewer.ScrollableHeight).First();
+                    for (int part = 1; scroll.VerticalOffset < scroll.ScrollableHeight && part < 6; part++)
+                    {
+                        scroll.ScrollToVerticalOffset(scroll.VerticalOffset + scroll.ViewportHeight - 40);
+                        window.UpdateLayout();
+                        SavePicture(window, System.IO.Path.Combine(folder, $"{name}-{window.SettingsTabControl.SelectedIndex:00}-{part}.png"));
+                    }
+                }
+            }
+
+            window.Close();
+        }
+
+        /// <summary>
+        /// The options of the plugins, only for the pictures
+        /// </summary>
+        private static void SavePluginOptions(string folder, string name)
+        {
+            IniConfigHelper.EnsureSection<Greenshot.Plugin.Atlassian.Jira.IJiraConfiguration>(() => new Greenshot.Plugin.Atlassian.Jira.JiraConfigurationImpl());
+            IniConfigHelper.EnsureSection<Greenshot.Plugin.Atlassian.Confluence.IConfluenceConfiguration>(() => new Greenshot.Plugin.Atlassian.Confluence.ConfluenceConfigurationImpl());
+            IniConfigHelper.EnsureSection<IOfficeConfiguration>(() => new OfficeConfigurationImpl());
+            // The folders of the plugins are next to the settings, which are only in memory here
+            var configuration = Dapplo.Ini.IniConfigRegistry.Get();
+            configuration.GetType().GetProperty(nameof(configuration.LoadedFromPath)).SetValue(configuration, System.IO.Path.Combine(folder, "greenshot.ini"));
+
+            var plugins = new Greenshot.Base.Interfaces.Plugin.IGreenshotPlugin[]
+            {
+                new BoxPlugin(), new OfficePlugin(), new Greenshot.Plugin.Atlassian.AtlassianPlugin(), new Greenshot.Plugin.Collage.CollagePlugin(),
+                new Greenshot.Plugin.CustomUploader.CustomUploaderPlugin(), new Greenshot.Plugin.ExternalCommand.ExternalCommandPlugin(),
+                new Greenshot.Plugin.GreenBoard.GreenBoardPlugin(), new Greenshot.Plugin.Pdf.PdfPlugin(), new Greenshot.Plugin.RapidOcr.RapidOcrPlugin(),
+                new Greenshot.Plugin.RecipeEditor.RecipeEditorPlugin(), new Greenshot.Plugin.Zxing.ZxingPlugin()
+            };
+            foreach (var plugin in plugins)
+            {
+                string file = System.IO.Path.Combine(folder, $"{name}-options-{plugin.GetType().Name}");
+                try
+                {
+                    var services = new Greenshot.Tests.Plugins.TestPluginServices();
+                    plugin.ConfigureServices(services);
+                    var view = (System.Windows.UIElement)services.CreateSettingsView(((Greenshot.Base.Interfaces.Plugin.IConfigurablePlugin)plugin).CreateSettingsViewModel(null));
+                    var window = new System.Windows.Window
+                    {
+                        Width = 660, SizeToContent = System.Windows.SizeToContent.Height, WindowStyle = System.Windows.WindowStyle.None, ShowActivated = false,
+                        Background = ThemeManager.Instance.BackgroundBrush, Content = new System.Windows.Controls.Border { Padding = new System.Windows.Thickness(22), Child = view }
+                    };
+                    window.Show();
+                    window.UpdateLayout();
+                    foreach (var expander in FindAll<System.Windows.Controls.Expander>(window).ToList())
+                    {
+                        expander.IsExpanded = true;
+                    }
+
+                    window.UpdateLayout();
+                    SavePicture(window, file + ".png");
+                    window.Close();
+                }
+                catch (Exception ex)
+                {
+                    // A plugin which needs more than the tests have has no picture, the others still do
+                    System.IO.File.WriteAllText(file + ".txt", ex.ToString());
+                }
+            }
+        }
+
+        private sealed class IconDestination : DestinationBase
+        {
+            public IconDestination(string name, string iconKey)
+            {
+                Designation = name;
+                Descriptor = new DestinationDescriptor(name, iconKey: iconKey);
+            }
+
+            public override string Designation { get; }
+            public override DestinationDescriptor Descriptor { get; }
+            public override System.Threading.Tasks.Task<ExportResult> ExportAsync(ExportRequest request, System.Threading.CancellationToken cancellationToken) => throw new NotSupportedException();
+        }
+
+        private static void MoveWithTheButton(SettingsWindow window, SettingsViewModel viewModel)
+        {
+            var row = viewModel.Destinations.First(item => item.Designation == "Test Clipboard");
+            int index = viewModel.Destinations.IndexOf(row);
+            var button = FindAll<System.Windows.Controls.Button>(window).Single(item => item.Name == "MoveUp" && item.DataContext == row);
+            button.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Primitives.ButtonBase.ClickEvent));
+            Assert.Equal(index - 1, viewModel.Destinations.IndexOf(row));
+            window.UpdateLayout();
+            // Visible as if the mouse was there
+            var buttons = (System.Windows.Controls.StackPanel)System.Windows.Media.VisualTreeHelper.GetParent(FindAll<System.Windows.Controls.Button>(window).Single(item => item.Name == "MoveUp" && item.DataContext == row));
+            buttons.Opacity = 1;
+        }
+
+        /// <summary>
+        /// Other windows with groups, only for the pictures
+        /// </summary>
+        private static void SaveOtherWindows(string folder, string name)
+        {
+            var windows = new System.Windows.Window[]
+            {
+                new Greenshot.Plugin.Print.PrintOptionsWindow(), new Greenshot.Editor.Views.TextObfuscationWindow(),
+                new System.Windows.Window { Title = "HotkeyEditor", SizeToContent = System.Windows.SizeToContent.WidthAndHeight, Content = new Greenshot.Base.Wpf.Views.HotkeyEditorView { DataContext = new Greenshot.Base.Wpf.ViewModels.HotkeyEditorViewModel(), Visibility = System.Windows.Visibility.Visible } }
+            };
+            for (int index = 0; index < windows.Length; index++)
+            {
+                windows[index].ShowActivated = false;
+                windows[index].Show();
+                windows[index].UpdateLayout();
+                SavePicture(windows[index], System.IO.Path.Combine(folder, $"{name}-window-{index}.png"));
+                windows[index].Close();
+            }
+        }
+
+        private static void SavePicture(System.Windows.Window window, string file)
+        {
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            var picture = new System.Windows.Media.Imaging.RenderTargetBitmap((int)window.ActualWidth, (int)window.ActualHeight, 96, 96, System.Windows.Media.PixelFormats.Pbgra32);
+            picture.Render(window);
+            var encoder = new System.Windows.Media.Imaging.PngBitmapEncoder { Frames = { System.Windows.Media.Imaging.BitmapFrame.Create(picture) } };
+            using var stream = System.IO.File.Create(file);
+            encoder.Save(stream);
         }
 
         private static System.Collections.Generic.IEnumerable<T> FindAll<T>(System.Windows.DependencyObject parent) where T : System.Windows.DependencyObject
@@ -342,11 +557,11 @@ namespace Greenshot.Tests.Forms
                 try
                 {
                     var window = new SettingsWindow();
-                    // The shared GroupBox style (GroupBoxStyles.xaml) is the one the settings groups and the AI tab use
+                    // The shared GroupBox style (SettingsStyles.xaml) is the one the settings groups and the AI tab use
                     var style = Assert.IsType<System.Windows.Style>(window.FindResource(typeof(System.Windows.Controls.GroupBox)));
                     var padding = Assert.Single(style.Setters, s => s is System.Windows.Setter st && st.Property == System.Windows.Controls.Control.PaddingProperty) as System.Windows.Setter;
                     Assert.NotNull(padding);
-                    Assert.Equal(new System.Windows.Thickness(12, 8, 12, 8), padding.Value);
+                    Assert.Equal(new System.Windows.Thickness(14, 0, 14, 0), padding.Value);
                 }
                 catch (Exception ex)
                 {

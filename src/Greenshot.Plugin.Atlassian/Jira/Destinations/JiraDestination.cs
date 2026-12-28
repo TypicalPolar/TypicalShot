@@ -165,7 +165,7 @@ public class JiraDestination : DestinationBase, IRequiresRecipeAuthorization
         {
             if (_jiraIssue?.Fields?.Summary == null)
             {
-                return new DestinationDescriptor(Texts.Get<IJiraLanguage>().UploadMenuItem, iconKey: JiraIconProvider.Default, hasDynamicDestinations: true);
+                return new DestinationDescriptor(Texts.Get<IJiraLanguage>().UploadMenuItem, iconKey: DestinationIcons.Symbol("TicketFilled"), hasDynamicDestinations: true);
             }
 
             // Format the title of this destination

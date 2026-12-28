@@ -30,14 +30,17 @@ namespace Greenshot.Base.Wpf
     public sealed class ThemePalette
     {
         /// <summary>
-        /// The accent of the light theme when Windows doesn't tell us the user's accent color: the one of the default Windows blue
+        /// The accent of the light theme: TypicalShot's own green, dark enough for text on a card
         /// </summary>
-        public static readonly Color DefaultLightAccent = Color.FromRgb(0, 90, 158);
+        public static readonly Color DefaultLightAccent = Color.FromRgb(11, 125, 103);
 
         /// <summary>
-        /// The accent of the dark theme when Windows doesn't tell us the user's accent color: the one of the default Windows blue
+        /// The accent of the dark theme: TypicalShot's own green
         /// </summary>
-        public static readonly Color DefaultDarkAccent = Color.FromRgb(153, 235, 255);
+        public static readonly Color DefaultDarkAccent = Color.FromRgb(79, 208, 164);
+
+        // Softer than black on the green of the dark theme, with the same good contrast
+        private static readonly Color OnDarkAccent = Color.FromRgb(15, 38, 32);
 
         public static ThemePalette Light { get; } = Create(false, DefaultLightAccent);
         public static ThemePalette Dark { get; } = Create(true, DefaultDarkAccent);
@@ -55,30 +58,32 @@ namespace Greenshot.Base.Wpf
             {
                 IsDark = isDarkTheme,
                 AccentBrush = Brush(accent),
-                AccentForegroundBrush = Brush(ReadableForeground(accent)),
-                BackgroundBrush = Brush(isDarkTheme, 32, 32, 32, 245, 245, 245),
-                BadgeBackground = Brush(isDarkTheme, 58, 58, 60, 235, 235, 237),
-                BorderBrush = Brush(isDarkTheme, 70, 70, 70, 200, 200, 200),
-                ButtonBackgroundBrush = Brush(isDarkTheme, 55, 55, 55, 230, 230, 230),
-                ButtonHoverBrush = Brush(isDarkTheme, 70, 70, 70, 210, 210, 210),
-                ButtonPressedBrush = Brush(isDarkTheme, 45, 45, 45, 190, 190, 190),
-                CardBackground = Brush(isDarkTheme, 44, 44, 46, 255, 255, 255),
-                CardBorder = Brush(isDarkTheme, 58, 58, 60, 229, 229, 234),
-                ControlBackgroundBrush = Brush(isDarkTheme, 36, 36, 36, 250, 250, 250),
-                ControlBorderBrush = Brush(isDarkTheme, 70, 70, 70, 180, 180, 180),
-                ScrollBarTrackBrush = Brush(isDarkTheme, 44, 44, 44, 232, 232, 232),
-                ScrollBarThumbBrush = Brush(isDarkTheme, 75, 75, 75, 190, 190, 190),
-                ScrollBarThumbHoverBrush = Brush(isDarkTheme, 90, 90, 90, 160, 160, 160),
-                ScrollBarThumbPressedBrush = Brush(isDarkTheme, 120, 120, 120, 135, 135, 135),
+                AccentForegroundBrush = Brush(accent == DefaultDarkAccent ? OnDarkAccent : ReadableForeground(accent)),
+                BackgroundBrush = Brush(isDarkTheme, 27, 35, 43, 238, 242, 244),
+                BadgeBackground = Brush(isDarkTheme, 51, 64, 76, 230, 236, 239),
+                BorderBrush = Brush(isDarkTheme, 69, 84, 98, 207, 216, 222),
+                ButtonBackgroundBrush = Brush(isDarkTheme, 38, 48, 58, 252, 253, 253),
+                ButtonHoverBrush = Brush(isDarkTheme, 51, 64, 76, 230, 236, 239),
+                ButtonPressedBrush = Brush(isDarkTheme, 43, 55, 66, 217, 225, 230),
+                CardBackground = Brush(isDarkTheme, 42, 53, 64, 255, 255, 255),
+                CardBorder = Brush(isDarkTheme, 57, 71, 84, 227, 233, 237),
+                ControlBackgroundBrush = Brush(isDarkTheme, 34, 44, 53, 246, 249, 250),
+                ControlBorderBrush = Brush(isDarkTheme, 74, 90, 104, 185, 197, 205),
+                ScrollBarTrackBrush = Brush(isDarkTheme, 34, 44, 53, 230, 236, 239),
+                ScrollBarThumbBrush = Brush(isDarkTheme, 70, 85, 99, 183, 195, 203),
+                ScrollBarThumbHoverBrush = Brush(isDarkTheme, 86, 103, 117, 154, 168, 178),
+                ScrollBarThumbPressedBrush = Brush(isDarkTheme, 107, 124, 139, 130, 145, 156),
+                DividerBrush = Brush(isDarkTheme, 57, 71, 84, 227, 233, 237),
+                TintBrush = Brush(isDarkTheme, 35, 69, 63, 220, 241, 234),
                 ErrorBackground = Brush(isDarkTheme, 59, 24, 24, 253, 237, 237),
                 ErrorBorder = Brush(isDarkTheme, 127, 42, 42, 245, 194, 199),
                 ErrorBrush = Brush(isDarkTheme, 255, 107, 107, 132, 32, 41),
-                ForegroundBrush = Brush(isDarkTheme, 230, 230, 230, 40, 40, 40),
-                GroupBoxBrush = Brush(isDarkTheme, 42, 42, 42, 255, 255, 255),
-                MutedBrush = Brush(isDarkTheme, 175, 175, 175, 100, 100, 100),
-                TabItemBackgroundBrush = Brush(isDarkTheme, 50, 50, 50, 220, 220, 220),
-                TextBoxBackgroundBrush = Brush(isDarkTheme, 24, 24, 24, 255, 255, 255),
-                TitleBarBrush = Brush(isDarkTheme, 24, 24, 24, 240, 240, 240),
+                ForegroundBrush = Brush(isDarkTheme, 221, 228, 234, 37, 48, 58),
+                GroupBoxBrush = Brush(isDarkTheme, 42, 53, 64, 255, 255, 255),
+                MutedBrush = Brush(isDarkTheme, 158, 172, 184, 92, 106, 119),
+                TabItemBackgroundBrush = Brush(isDarkTheme, 34, 44, 53, 223, 230, 234),
+                TextBoxBackgroundBrush = Brush(isDarkTheme, 27, 35, 43, 246, 249, 250),
+                TitleBarBrush = Brush(isDarkTheme, 38, 48, 58, 252, 253, 253),
                 WarningBackground = Brush(isDarkTheme, 56, 36, 5, 255, 243, 205),
                 WarningBorder = Brush(isDarkTheme, 102, 66, 10, 255, 230, 156),
                 WarningBrush = Brush(isDarkTheme, 255, 186, 66, 102, 77, 3),
@@ -129,6 +134,8 @@ namespace Greenshot.Base.Wpf
                 ErrorBorder = windowText,
                 ErrorBrush = windowText,
                 ForegroundBrush = windowText,
+                DividerBrush = windowText,
+                TintBrush = window,
                 GroupBoxBrush = window,
                 MutedBrush = Brush(SystemColor(System.Drawing.SystemColors.GrayText)),
                 TabItemBackgroundBrush = buttonFace,
@@ -201,6 +208,16 @@ namespace Greenshot.Base.Wpf
         public SolidColorBrush ScrollBarThumbHoverBrush { get; private set; }
 
         public SolidColorBrush ScrollBarThumbPressedBrush { get; private set; }
+
+        /// <summary>
+        /// The thin lines between the rows of a group and between the parts of a window
+        /// </summary>
+        public SolidColorBrush DividerBrush { get; private set; }
+
+        /// <summary>
+        /// A light touch of the accent: the selected page of a list and the tile behind an icon, with the normal text or the accent on it
+        /// </summary>
+        public SolidColorBrush TintBrush { get; private set; }
 
         public SolidColorBrush ErrorBackground { get; private set; }
 

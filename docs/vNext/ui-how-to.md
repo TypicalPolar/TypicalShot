@@ -66,6 +66,8 @@ The Jira upload window (`Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.
 - **`ThemeManager.Instance`** has the brushes of the current theme (`BackgroundBrush`, `ForegroundBrush`, `MutedBrush`, `BorderBrush`,
   `ControlBackgroundBrush`, `TextBoxBackgroundBrush`, `AccentBrush`, `WarningBrush`, `ErrorBrush`, ...) and raises `PropertyChanged` when the
   theme changes. Bind to them, never write a color into the XAML, or the window breaks in the dark theme.
+- **The colors are TypicalShot's own** (`ThemePalette`): navy with a teal accent, not the accent color of Windows. `DividerBrush` is the line
+  between rows, `TintBrush` the background of the selected entry. `ThemePaletteTests` checks that the texts stay readable.
 - **`ThemeScope.Theme`** is what the shared styles bind to: an inherited value, `ThemeManager.Instance` unless an element above sets a
   `ThemePalette` (the panel area of the editor sets the editor palette). Both have the same brush names, so
   `{Binding Path=(wpf:ThemeScope.Theme).ForegroundBrush, RelativeSource={RelativeSource Self}}` gives the right color in a window
@@ -73,8 +75,8 @@ The Jira upload window (`Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.
 - **`WindowFrameTheme`** colors the frame of Windows to match the theme. WPF windows get it on their own, a WinForms form calls
   `WindowFrameTheme.Attach(handle)` when its handle is created.
 - **The editor (WinForms)** has its own setting on the Editor tab of the settings, `Editor.EditorTheme` (Light by default, Dark,
-  Same as Windows), so it can stay light in a dark Greenshot. `EditorTheme.Current` has its colors (system colors in light and high
-  contrast, the dark palette in dark) and `EditorTheme.Changed` is raised when they change. Editor controls take their colors from there,
+  Same as Windows), so it can stay light in a dark Greenshot. `EditorTheme.Current` has its colors (the light or dark palette,
+  in high contrast the system colors) and `EditorTheme.Changed` is raised when they change. Editor controls take their colors from there,
   never from `SystemColors` directly. The capture and its elements are never themed. The title bar follows the editor setting too: a `GreenshotForm` with its own
   theme overrides `IsDarkTitleBar` and calls `WindowFrameTheme.Update(handle)` when it changes.
 - **Resources:** with an explicit `<ResourceDictionary>` (to merge `GreenshotStyles.xaml`) every own style or template goes inside it,
@@ -84,6 +86,22 @@ The Jira upload window (`Greenshot.Plugin.Atlassian/Jira/Views/JiraUploadWindow.
   (e.g. dragging over a big background) takes `HardwareRendering.Use()` when it opens and disposes it when it closes: the whole
   process draws with the graphics card while at least one such window is open, then goes back to the setting.
 - **Message boxes:** use `ThemedMessageBox.Show` (or `ShowChoice` with own button texts) instead of `MessageBox.Show`, so the message box has the theme too.
+
+### The layout of the editor window
+
+`ImageEditorForm.Layout.cs` puts the tool strips of the designer in their places:
+
+- `EditorTitleBar` is the first row: the icon, the menu, the actions and the window buttons. The window keeps the frame of Windows,
+  only its title bar is taken away (`WM_NCCALCSIZE`). `WM_NCHITTEST` tells Windows what is in the row, so moving, a double click, the
+  system menu and the snap layouts are those of Windows. The controls in the row let the mouse through where they have nothing
+  (`ToolStripMouse.TryPassThrough`).
+- The tools are docked on the left, from the row to the bottom. The options, the tabs, the canvas and the status bar are next to them.
+- A new option of a tool goes into `propertiesToolStrip` behind the buttons of the select tool: color, fill, thickness, then what
+  only some tools have, the shadow last. `UpdateOptionSeparators` hides the separators which have nothing between them. A drop down
+  shows the selected item with its text (`BindableToolStripDropDownButton.Label`), a field gets its frame from the bar.
+- A new destination needs nothing here: `UpdateDestinationButtons` makes a button for each one the user has switched on, in the order of
+  the settings, and the File menu is filled when it opens. A destination without an icon gets a general one, so give it its own.
+- `ToolStripColorButton` opens `ColorPopup`. `ColorChoices` has the pinned, standard and recent colors, for all colors of the editor.
 
 ## Reuse the shared styles
 
@@ -99,6 +117,7 @@ looks the same and a change of the design is made in one place. Merge the dictio
 | `ScrollBarStyles.xaml`, `GroupBoxStyles.xaml`, `TabStyles.xaml`, `SliderStyles.xaml`, `FocusStyles.xaml` | The default look of scroll bars (also the corner of a `ScrollViewer`), group boxes, tabs and sliders; `GreenshotFocusVisual` for a focus frame. |
 | `ButtonStyles.xaml` | `PrimaryButtonStyle` (the main action, e.g. OK), `SecondaryButtonStyle` (the other actions, e.g. Cancel), `WarnButtonStyle`, `ErrorButtonStyle` (strong red, destructive), `LightErrorButtonStyle` (a lighter delete), text-only buttons `PrimaryTextButtonStyle`, `SecondaryTextButtonStyle`, `LinkTextButtonStyle`, `ToolboxButtonStyle`, `PaletteSwatchStyle`, `DefaultRadioButtonStyle`, `FilterChipRadioButtonStyle`, and the caption buttons `TitleBarButtonStyle`, `TitleCloseButtonStyle`. |
 | `ComboBoxStyles.xaml` | `DefaultComboBoxStyle`, the default style of every `ComboBox` in a window which merges it; with `IsEditable="True"` the box takes typing and the list offers values. |
+| `SettingsStyles.xaml` | The look of a settings page, merged after `GreenshotStyles.xaml` and only there: a `CheckBox` is a row with a switch, `GroupBox` a surface for rows, and `PageListTabControlStyle` a list of pages on the left. |
 | `CheckBoxStyles.xaml` | `GreenshotCheckBoxStyle`, also the default style of every `CheckBox` in a window which merges it. |
 | `ExpanderStyles.xaml` | `ExpanderStyle`: a header with an arrow which turns when the content is shown (settings groups, error details). |
 | `ListViewStyles.xaml` | `ThemeListView`, `ThemeListViewItem`, `ThemeGridViewColumnHeader`; `ThemeListBox` and `ThemeListBoxItem` for a list without columns, e.g. tiles in a `WrapPanel`. |
@@ -202,6 +221,23 @@ The settings window is `Greenshot/Settings/Views/SettingsWindow.xaml` with `Sett
 <ComboBox IsEnabled="{Binding CoreConfiguration, Converter={StaticResource FixedToEnabledConverter}, ConverterParameter=Language}"/>
 ```
 
+A page is a `StackPanel` with `SettingsPageStyle`. Each group is a `GroupBox` with a `wpf:RowsPanel`, which draws the lines between its rows:
+
+```xaml
+<GroupBox Header="{wpf:Text Settings.Editor}">
+    <wpf:RowsPanel>
+        <wpf:SettingRow Header="{wpf:Text Settings.Language}"><ComboBox .../></wpf:SettingRow>
+        <CheckBox Content="{wpf:Text Settings.CheckForUpdates}" .../>
+        <!-- depends on the row above: indented, the line too -->
+        <wpf:SettingRow Margin="18,0,0,0" Header="{wpf:Text Settings.CheckInterval}"><TextBox .../></wpf:SettingRow>
+    </wpf:RowsPanel>
+</GroupBox>
+```
+
+`SettingRow` gives its control the header as name for a screen reader. A tab gets its icon with `wpf:PageList.Symbol` (see
+[icons.md](icons.md)). To look at a change, set `GREENSHOT_SETTINGS_PREVIEW` to a folder and run
+`SettingsWindowTests.SettingsWindow_EveryPage_IsShown`: it saves every page as a picture, dark and light.
+
 - `FixedToEnabledConverter` (in `IniValueConverter.cs`) disables a control whose value is fixed; the parameter is the property name.
 - The expert settings on the Expert tab are only enabled with `ExpertModeEnabled` (the check box above them). `ExpertVisibilityConverter` hides a single control
   outside the expert mode, `InverseBooleanConverter` inverts a boolean.
@@ -230,9 +266,9 @@ public void ConfigureServices(IPluginServices services)
 }
 ```
 
-The settings window shows the view (a `UserControl`, e.g. `JiraConfigurationView`) on the plugins page, bound to the view model
+The settings window shows the view (a `UserControl`, e.g. `JiraConfigurationView`) on the plugins page behind *Options* on the card of the plugin, bound to the view model
 `CreateSettingsViewModel` returns, here the configuration section itself. Returned sections are swapped for their drafts, so OK
-applies them and Cancel drops them. A view model of its own takes its sections through `services.SettingsSection(section)`
+applies them and Cancel drops them. The name, description and icon on the card come from `PluginCatalog`, so a plugin which is switched off has them too. A view model of its own takes its sections through `services.SettingsSection(section)`
 (e.g. `AtlassianPlugin`), else it would change the live sections.
 
 ## Files of a plugin
@@ -272,6 +308,7 @@ Images come first: an extension an image format can load is never given to a plu
 ## Images
 
 - WPF images are `Resource` items, referenced with pack URIs.
+- The icons of the editor are vector outlines: `EditorIcons.Bind(item, "Save")`, see [icons.md](icons.md)
 - WinForms images, icons and sounds are embedded files loaded with `EmbeddedResources`, never put into a .resx with the designer
   (see "Adding images" in the README).
 - Icons are drawn by the Greenshot team, don't replace or redraw them in a UI change.

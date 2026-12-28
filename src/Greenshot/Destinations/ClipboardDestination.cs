@@ -25,7 +25,7 @@ using Greenshot.Base;
 using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Plugin;
-using Greenshot.Base.Core.FileFormat;
+using Greenshot.Base.Core.FileFormat;
 using Greenshot.Base.Languages;
 
 namespace Greenshot.Destinations
@@ -38,7 +38,7 @@ namespace Greenshot.Destinations
         public override string Designation => nameof(WellKnownDestinations.Clipboard);
 
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(
-            Texts.Settings.DestinationClipboard, 2, DestinationIcons.Resource("Clipboard.Image"), "Ctrl+Shift+C");
+            Texts.Settings.DestinationClipboard, 2, DestinationIcons.Symbol("ClipboardFilled"), "Ctrl+Shift+C");
 
         public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
         {

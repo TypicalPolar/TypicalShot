@@ -1,132 +1,186 @@
-<!-- The plugins tab of the settings. Not in Greenshot Light, see Greenshot.csproj -->
+<!-- The plugins page of the settings: a card per plugin, or the options of one of them. Not in Greenshot Light, see Greenshot.csproj -->
 <UserControl x:Class="Greenshot.Plugins.Views.PluginsSettingsPage"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-             xmlns:wpf="clr-namespace:Greenshot.Base.Wpf;assembly=Greenshot.Base">
+             xmlns:wpf="clr-namespace:Greenshot.Base.Wpf;assembly=Greenshot.Base"
+             Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}">
     <UserControl.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/SettingsStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-            <wpf:InverseBooleanConverter x:Key="InverseBooleanConverter"/>
             <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
-        </ResourceDictionary>
-    </UserControl.Resources>
-    <Grid Margin="8">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="200"/>
-            <ColumnDefinition Width="12"/>
-            <ColumnDefinition Width="*"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
 
-        <!-- Which plugins are loaded at the next start, greenshot-fixed.ini makes it a restriction -->
-        <DockPanel Grid.Row="1" Grid.ColumnSpan="3" Margin="0,8,0,0" LastChildFill="False">
-            <Button DockPanel.Dock="Right" Content="{wpf:Text Settings.BlockPlugins}" Style="{StaticResource SecondaryButtonStyle}" Click="AdministratorSettings_Click"/>
-            <!-- Only while a check box differs from what runs -->
-            <Button x:Name="RestartButton" DockPanel.Dock="Right" Content="{wpf:Text Settings.RestartNow}" Margin="0,0,8,0"
-                    Style="{StaticResource PrimaryButtonStyle}" Click="Restart_Click"
-                    Visibility="{Binding IsPluginRestartNeeded, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-            <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
-                <TextBlock Text="{wpf:Text Settings.PluginsRestart}" TextWrapping="Wrap"
-                           Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                <TextBlock Text="{wpf:Text Settings.SetByAdministrator}" TextWrapping="Wrap"
-                           Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"
-                           Visibility="{Binding ArePluginExclusionsFixed, Converter={StaticResource BooleanToVisibilityConverter}}"/>
-            </StackPanel>
-        </DockPanel>
+            <Style x:Key="SectionTitleStyle" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+            </Style>
 
-        <!-- Compact Plugins List -->
-        <Border Grid.Column="0"
-                BorderBrush="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BorderBrush}"
-                BorderThickness="1"
-                CornerRadius="4"
-                Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=TextBoxBackgroundBrush}">
-            <ListBox ItemsSource="{Binding Plugins}" 
-                     SelectedItem="{Binding SelectedPlugin, Mode=TwoWay}"
-                     Background="Transparent"
-                     BorderThickness="0"
-                     ScrollViewer.VerticalScrollBarVisibility="Auto"
-                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                     AutomationProperties.Name="{wpf:Text Settings.Plugins}">
-                <!-- Every plugin in a light frame, the selected one in an accent frame; the plugin's name for a screen reader, the item is a view model without ToString -->
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="ListBoxItem" BasedOn="{StaticResource CardListBoxItem}">
-                        <Setter Property="AutomationProperties.Name" Value="{Binding Name, TargetNullValue=''}"/>
-                    </Style>
-                </ListBox.ItemContainerStyle>
-                <ListBox.ItemTemplate>
-                    <DataTemplate>
-                        <Grid Margin="4,2">
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                                <RowDefinition Height="Auto"/>
-                            </Grid.RowDefinitions>
+            <!-- Two cards next to each other, as high as the highest one -->
+            <ItemsPanelTemplate x:Key="CardsItemsPanel">
+                <UniformGrid Columns="2" Margin="0,0,-10,0"/>
+            </ItemsPanelTemplate>
+
+            <DataTemplate x:Key="PluginCardTemplate">
+                <Border Style="{StaticResource CardStyle}" Padding="12,12,12,8" Margin="0,0,10,10">
+                    <DockPanel>
+                        <Grid DockPanel.Dock="Top">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>
                                 <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
+                            <Border x:Name="Tile" Width="34" Height="34" CornerRadius="8" Margin="0,0,10,0"
+                                    Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=TintBrush}">
+                                <wpf:SymbolIcon x:Name="TileIcon" Symbol="{Binding Symbol}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                                Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=AccentBrush}"/>
+                            </Border>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                <TextBlock x:Name="NameText" Text="{Binding DisplayName}" FontSize="{wpf:FontSize 13.5}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock Text="{Binding Version}" FontSize="{wpf:FontSize 11.5}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Version}"
+                                           Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+                            </StackPanel>
                             <!-- Loaded at the next start -->
-                            <CheckBox Grid.RowSpan="3" VerticalAlignment="Center" Margin="0,0,6,0"
+                            <CheckBox Grid.Column="2" Style="{StaticResource SwitchStyle}" VerticalAlignment="Top" Margin="8,2,0,0"
                                       IsChecked="{Binding IsAllowed, Mode=TwoWay}"
-                                      AutomationProperties.Name="{Binding Name, TargetNullValue=''}"
+                                      AutomationProperties.Name="{Binding DisplayName, TargetNullValue=''}"
                                       IsEnabled="{Binding CanChangeAllowed}"/>
-                            <TextBlock Grid.Row="0" Grid.Column="1"
-                                       Text="{Binding Name}"
-                                       FontWeight="SemiBold"
-                                       Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
-                            <TextBlock Grid.Row="1" Grid.Column="1"
-                                       Text="{Binding Version}"
-                                       FontSize="{wpf:FontSize 11}"
-                                       Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                            <!-- Who signed the file: green with a check mark when it is the certificate of TypicalShot.exe -->
-                            <TextBlock Grid.Row="2" Grid.Column="1" FontSize="{wpf:FontSize 11}" TextWrapping="Wrap">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Text" Value="{Binding Signature}"/>
-                                        <Setter Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Signature}" Value="{x:Null}">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                            </DataTrigger>
-                                            <DataTrigger Binding="{Binding IsSignedLikeGreenshot}" Value="True">
-                                                <Setter Property="Text" Value="{Binding Signature, StringFormat='✔ {0}'}"/>
-                                                <Setter Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=CurrentPalette.SuccessBrush}"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
                         </Grid>
-                    </DataTemplate>
-                </ListBox.ItemTemplate>
-            </ListBox>
+                        <Border x:Name="Footer" DockPanel.Dock="Bottom" BorderThickness="0,1,0,0" Padding="0,5,0,0" Margin="0,8,0,0" MinHeight="32"
+                                BorderBrush="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=DividerBrush}">
+                            <DockPanel>
+                                <Button DockPanel.Dock="Right" Style="{StaticResource PrimaryTextButtonStyle}" Margin="8,0,-4,0" Click="ShowOptions_Click"
+                                        VerticalAlignment="Center"
+                                        AutomationProperties.Name="{Binding OptionsText, TargetNullValue=''}"
+                                        Visibility="{Binding CanShowOptions, Converter={StaticResource BooleanToVisibilityConverter}}">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="{wpf:Text Settings.PluginsOptions}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                        <wpf:SymbolIcon Symbol="ChevronRight" Width="16" Height="16" Margin="2,1,0,0"/>
+                                    </StackPanel>
+                                </Button>
+                                <!-- Who signed the file: green with a check mark when it is the certificate of TypicalShot.exe -->
+                                <TextBlock FontSize="{wpf:FontSize 11.5}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" ToolTip="{Binding Signature}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Text" Value="{Binding Signature}"/>
+                                            <Setter Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Signature}" Value="{x:Null}">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                                <DataTrigger Binding="{Binding IsSignedLikeGreenshot}" Value="True">
+                                                    <Setter Property="Text" Value="{Binding Signature, StringFormat='✔ {0}'}"/>
+                                                    <Setter Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=CurrentPalette.SuccessBrush}"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </DockPanel>
+                        </Border>
+                        <TextBlock Text="{Binding Description}" Style="{StaticResource MutedTextStyle}" Margin="0,8,0,0"/>
+                    </DockPanel>
+                </Border>
+                <DataTemplate.Triggers>
+                    <!-- Nothing to show below the line -->
+                    <MultiDataTrigger>
+                        <MultiDataTrigger.Conditions>
+                            <Condition Binding="{Binding CanShowOptions}" Value="False"/>
+                            <Condition Binding="{Binding Signature}" Value="{x:Null}"/>
+                        </MultiDataTrigger.Conditions>
+                        <Setter TargetName="Footer" Property="Visibility" Value="Collapsed"/>
+                    </MultiDataTrigger>
+                    <DataTrigger Binding="{Binding IsAllowed}" Value="False">
+                        <Setter TargetName="Tile" Property="Background" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BackgroundBrush}"/>
+                        <Setter TargetName="TileIcon" Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+                        <Setter TargetName="NameText" Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>
+                    </DataTrigger>
+                </DataTemplate.Triggers>
+            </DataTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Only while a switch differs from what runs -->
+        <Border CornerRadius="8" Padding="14,8,8,8" Margin="22,0,18,14"
+                Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=TintBrush}"
+                Visibility="{Binding IsPluginRestartNeeded, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <DockPanel>
+                <Button x:Name="RestartButton" DockPanel.Dock="Right" Content="{wpf:Text Settings.RestartNow}" Margin="10,0,0,0"
+                        Style="{StaticResource PrimaryButtonStyle}" Click="Restart_Click"/>
+                <TextBlock Text="{wpf:Text Settings.PluginsRestart}" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </DockPanel>
         </Border>
 
-        <!-- Plugin Configuration Component Host -->
-        <Border Grid.Column="2"
-                BorderBrush="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BorderBrush}"
-                BorderThickness="1"
-                CornerRadius="4"
-                Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ControlBackgroundBrush}"
-                Padding="8">
+        <!-- The cards -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ScrollViewer.Style>
+                <Style TargetType="ScrollViewer" BasedOn="{StaticResource ThemedScrollViewer}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasSelectedPlugin}" Value="True">
+                            <Setter Property="Visibility" Value="Collapsed"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </ScrollViewer.Style>
+            <StackPanel Style="{StaticResource SettingsPageStyle}">
+                <DockPanel Margin="2,0,0,8" Visibility="{Binding HasEnabledPlugins, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{Binding EnabledPluginsTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                    <Border Height="1" Margin="12,1,0,0" Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=DividerBrush}"/>
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding EnabledPlugins}" ItemsPanel="{StaticResource CardsItemsPanel}" ItemTemplate="{StaticResource PluginCardTemplate}" Focusable="False"
+                              AutomationProperties.Name="{Binding EnabledPluginsTitle, TargetNullValue=''}"/>
+                <DockPanel Margin="2,10,0,8" Visibility="{Binding HasDisabledPlugins, Converter={StaticResource BooleanToVisibilityConverter}}">
+                    <TextBlock Text="{Binding DisabledPluginsTitle}" Style="{StaticResource SectionTitleStyle}"/>
+                    <Border Height="1" Margin="12,1,0,0" Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=DividerBrush}"/>
+                </DockPanel>
+                <ItemsControl ItemsSource="{Binding DisabledPlugins}" ItemsPanel="{StaticResource CardsItemsPanel}" ItemTemplate="{StaticResource PluginCardTemplate}" Focusable="False"
+                              AutomationProperties.Name="{Binding DisabledPluginsTitle, TargetNullValue=''}"/>
+                <!-- Which plugins are loaded, greenshot-fixed.ini makes it a restriction -->
+                <DockPanel Margin="0,4,0,14" LastChildFill="False">
+                    <Button DockPanel.Dock="Right" Content="{wpf:Text Settings.BlockPlugins}" Style="{StaticResource SecondaryButtonStyle}" Click="AdministratorSettings_Click"/>
+                    <TextBlock DockPanel.Dock="Left" Text="{wpf:Text Settings.SetByAdministrator}" Style="{StaticResource MutedTextStyle}" VerticalAlignment="Center"
+                               Visibility="{Binding ArePluginExclusionsFixed, Converter={StaticResource BooleanToVisibilityConverter}}"/>
+                </DockPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- The options of one plugin -->
+        <DockPanel Grid.Row="1" Visibility="{Binding HasSelectedPlugin, Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Button x:Name="AllPluginsButton" DockPanel.Dock="Top" Style="{StaticResource PrimaryTextButtonStyle}" HorizontalAlignment="Left" Margin="16,0,0,10" Click="ShowAllPlugins_Click">
+                <StackPanel Orientation="Horizontal">
+                    <wpf:SymbolIcon Symbol="ArrowLeft" Width="17" Height="17" Margin="0,1,6,0"/>
+                    <TextBlock Text="{wpf:Text Settings.PluginsAll}" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                </StackPanel>
+            </Button>
+            <DockPanel DockPanel.Dock="Top" Margin="22,0,18,14">
+                <Border Width="34" Height="34" CornerRadius="8" Margin="0,0,10,0"
+                        Background="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=TintBrush}">
+                    <wpf:SymbolIcon Symbol="{Binding SelectedPlugin.Symbol}" Width="20" Height="20" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                    Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=AccentBrush}"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{Binding SelectedPlugin.DisplayName}" FontSize="{wpf:FontSize 15}" FontWeight="SemiBold"/>
+                    <TextBlock Text="{Binding SelectedPlugin.Description}" Style="{StaticResource MutedTextStyle}"/>
+                </StackPanel>
+            </DockPanel>
             <Grid>
-                <TextBlock Text="{wpf:Text Core.PluginsNoOptions}"
-                           Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"
-                           HorizontalAlignment="Center"
-                           VerticalAlignment="Center"
+                <TextBlock Text="{wpf:Text Core.PluginsNoOptions}" Margin="22,0,18,0" Style="{StaticResource MutedTextStyle}"
                            Visibility="{Binding NoSelectedPluginControlVisibility}"/>
-                <ScrollViewer Style="{DynamicResource ThemedScrollViewer}"
-                              VerticalScrollBarVisibility="Auto" 
+                <ScrollViewer Style="{StaticResource ThemedScrollViewer}"
+                              VerticalScrollBarVisibility="Auto"
                               HorizontalScrollBarVisibility="Disabled"
                               Visibility="{Binding SelectedPluginControlVisibility}">
-                    <ContentControl Content="{Binding SelectedPluginControl}"/>
+                    <ContentControl Content="{Binding SelectedPluginControl}" Focusable="False" Margin="22,0,18,6"/>
                 </ScrollViewer>
             </Grid>
-        </Border>
+        </DockPanel>
     </Grid>
 </UserControl>

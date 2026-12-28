@@ -21,6 +21,7 @@
 
 using System;
 using System.ComponentModel;
+using System.Drawing;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
@@ -38,6 +39,44 @@ namespace Greenshot.Editor.Controls
         }
 
         public NumericUpDown NumericUpDown => Control as NumericUpDown;
+
+        /// <summary>
+        /// Without the frame of Windows (the tool strip draws one around it) and with arrows in the colors of the editor
+        /// </summary>
+        public void UseThemedButtons()
+        {
+            NumericUpDown.BorderStyle = BorderStyle.None;
+            var buttons = NumericUpDown.Controls[0];
+            buttons.Paint += (_, e) => PaintButtons(buttons, e.Graphics);
+            // They are painted by Windows too, on every move of the mouse
+            buttons.MouseLeave += (_, _) => buttons.Invalidate();
+        }
+
+        private void PaintButtons(Control buttons, Graphics graphics)
+        {
+            var theme = EditorTheme.Current;
+            if (theme.IsHighContrast)
+            {
+                return;
+            }
+
+            graphics.Clear(theme.Window);
+            float unit = buttons.DeviceDpi / 96f;
+            var mouse = buttons.PointToClient(Cursor.Position);
+            int half = buttons.Height / 2;
+            using var hover = new SolidBrush(theme.Hover);
+            foreach (bool isUp in new[] { true, false })
+            {
+                var part = new Rectangle(0, isUp ? 0 : half, buttons.Width, isUp ? half : buttons.Height - half);
+                if (part.Contains(mouse))
+                {
+                    graphics.FillRectangle(hover, part);
+                }
+
+                CustomToolStripProfessionalRenderer.DrawChevron(graphics, new PointF(part.Width / 2f, part.Top + part.Height / 2f), 2.5f * unit,
+                    NumericUpDown.Enabled ? theme.Foreground : theme.Muted, isUp ? ArrowDirection.Up : ArrowDirection.Down);
+            }
+        }
 
         public decimal Value
         {

@@ -44,6 +44,7 @@
     <ProjectReference Include="..\Greenshot.Plugin.Dropbox\Greenshot.Plugin.Dropbox.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.Office\Greenshot.Plugin.Office.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.Pdf\Greenshot.Plugin.Pdf.csproj" />
+    <ProjectReference Include="..\Greenshot.Plugin.Print\Greenshot.Plugin.Print.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.T3Code\Greenshot.Plugin.T3Code.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.RecipeEditor\Greenshot.Plugin.RecipeEditor.csproj" />
     <ProjectReference Include="..\Greenshot.Plugin.Stamps\Greenshot.Plugin.Stamps.csproj" />

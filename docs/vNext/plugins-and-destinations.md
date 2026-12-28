@@ -63,6 +63,19 @@ still apply as an administrator restriction; in greenshot.ini Greenshot moves th
 once. An `ExcludeDestinations` list in an existing greenshot-fixed.ini keeps blocking those destinations, and stops users from
 switching off others.
 
+## Order of the destinations
+
+`DestinationOrder` in `greenshot.ini` (*Settings → Destination*) is the order in the menus, the destination window and the editor, e.g.
+`DestinationOrder=Editor,Clipboard`. The ones which aren't listed come after them, in the order of TypicalShot.
+
+## Printing
+
+Everything which talks to Windows about printers is in the plugin `Print`. Switched off, its file isn't loaded: TypicalShot never asks the
+print spooler, a driver or a printer for something, the *Printer* page of the settings is gone, and a recipe which prints skips that
+destination. Switched on, the printers are listed only when the user opens the menu of *Send to printer*
+(`DestinationDescriptor.LoadDynamicsWhenOpened`), not each time a menu with destinations is shown. The Light edition has no plugins, so it
+can't print. A new use of `System.Drawing.Printing` belongs into the plugin, `PrintPluginTests` checks that.
+
 ## Known names
 
 A plugin's name is the part of its file name after `Greenshot.Plugin.`: `Box` for `Greenshot.Plugin.Box.dll`. A destination of a
@@ -70,7 +83,7 @@ plugin is only available while the plugin is loaded, blocking the plugin blocks 
 
 | Plugin | Destinations |
 |---|---|
-| (Greenshot itself) | `Editor`, `FileNoDialog` (save directly), `FileDialog` (save as), `Clipboard`, `Printer`, `EMail`, `Picker` (ask every time), `DestinationWindow` (ask every time, in a window), `Windows10Share`, `Windows10OCR`, `Viewer`, `ImageSearch` (beta, not in Light: searches the web for the capture with Bing or Yandex, see [image-search.md](image-search.md)) |
+| (Greenshot itself) | `Editor`, `FileNoDialog` (save directly), `FileDialog` (save as), `Clipboard`, `EMail`, `Picker` (ask every time), `DestinationWindow` (ask every time, in a window), `Windows10Share`, `Windows10OCR`, `Viewer`, `ImageSearch` (beta, not in Light: searches the web for the capture with Bing or Yandex, see [image-search.md](image-search.md)) |
 | `Atlassian` | `Jira`, `Confluence` |
 | `Box` | `Box` |
 | `CustomUploader` | `CustomUploader`, and `CustomUploader:<name>` per uploader file |
@@ -78,8 +91,9 @@ plugin is only available while the plugin is loaded, blocking the plugin blocks 
 | `ExternalCommand` | `External <name>` per command, e.g. `External MS Paint` |
 | `Office` | `Outlook`, `Word`, `Excel`, `Powerpoint`, `OneNote` |
 | `Pdf` | `Pdf` |
+| `Print` | `Printer` |
 | `RecipeEditor` | none |
-| `T3Code` | `T3CodeImage`, `T3CodeText` |
+| `T3Code` | `T3CodeImage`, `T3CodeLastThread`, `T3CodeText` |
 | `Zxing` | `ZxingQrDestination` |
 
 Jira and Confluence were two plugins until 1.4 and are one now, `Atlassian`. In the plugin lists their old names still work and

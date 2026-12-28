@@ -330,6 +330,10 @@ namespace Greenshot.Base.Core
         [PolicyCategory(PolicyCategories.Common)]
         List<string> ExcludeDestinations { get; set; }
 
+        [Description("The order of the destinations in the menus and the editor, e.g. Editor, Clipboard. The ones which aren't listed come after them, empty is the order of TypicalShot.")]
+        [PolicyCategory(PolicyCategories.Common)]
+        List<string> DestinationOrder { get; set; }
+
         [Description("Destinations the administrator blocked. For greenshot-fixed.ini.")]
         [PolicyCategory(PolicyCategories.Common)]
         [NotChangeableByLink]

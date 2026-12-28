@@ -14,13 +14,8 @@
             VerticalAlignment="Center">
         <Border.Style>
             <Style TargetType="Border">
-                <Setter Property="Background" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ControlBackgroundBrush}"/>
+                <Setter Property="Background" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BackgroundBrush}"/>
                 <Setter Property="BorderBrush" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=BorderBrush}"/>
-                <Setter Property="Effect">
-                    <Setter.Value>
-                        <DropShadowEffect BlurRadius="2" ShadowDepth="1" Direction="270" Opacity="0.25"/>
-                    </Setter.Value>
-                </Setter>
             </Style>
         </Border.Style>
         <TextBlock x:Name="KeyCapText"

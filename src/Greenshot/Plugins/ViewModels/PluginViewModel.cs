@@ -24,6 +24,7 @@ using System.ComponentModel;
 using System.Windows;
 using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces.Plugin;
+using Greenshot.Base.Languages;
 
 namespace Greenshot.Plugins.ViewModels
 {
@@ -46,12 +47,37 @@ namespace Greenshot.Plugins.ViewModels
         public string Name { get; set; }
 
         /// <summary>
+        /// The name on the plugin's card
+        /// </summary>
+        public string DisplayName => PluginCatalog.GetDisplayName(PluginName, Name);
+
+        /// <summary>
+        /// What the plugin does, null when it isn't known
+        /// </summary>
+        public string Description => PluginCatalog.GetDescription(PluginName);
+
+        /// <summary>
+        /// The icon on the card, a name of <see cref="Base.Wpf.UiIcons"/>
+        /// </summary>
+        public string Symbol => PluginCatalog.GetSymbol(PluginName);
+
+        /// <summary>
         /// The version, or why the plugin isn't loaded
         /// </summary>
         public string Version { get; set; }
         public string Company { get; set; }
         public string Location { get; set; }
         public bool IsConfigurable => Plugin is IConfigurablePlugin;
+
+        /// <summary>
+        /// The card has a link to the options: the plugin has some and is switched on
+        /// </summary>
+        public bool CanShowOptions => IsConfigurable && IsAllowed;
+
+        /// <summary>
+        /// The link as a screen reader says it: the word alone is the same on every card
+        /// </summary>
+        public string OptionsText => string.Format(Texts.Settings.PluginsOptionsOf, DisplayName);
 
         /// <summary>
         /// The plugin is loaded at the next start, unchecked it is in ExcludePluginNames
@@ -65,6 +91,7 @@ namespace Greenshot.Plugins.ViewModels
                 {
                     _isAllowed = value;
                     PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(IsAllowed)));
+                    PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(CanShowOptions)));
                 }
             }
         }

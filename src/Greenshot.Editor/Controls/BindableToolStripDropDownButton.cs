@@ -34,6 +34,22 @@ namespace Greenshot.Editor.Controls
     {
         public event PropertyChangedEventHandler PropertyChanged;
 
+        private string _label;
+
+        /// <summary>
+        /// The name of the option. With it the button shows the text of the selected item, the name is the tool tip.
+        /// Set it after the texts of the items.
+        /// </summary>
+        public string Label
+        {
+            get => _label;
+            set
+            {
+                _label = value;
+                AdoptFromTag(SelectedTag);
+            }
+        }
+
         public object SelectedTag
         {
             get
@@ -65,6 +81,13 @@ namespace Greenshot.Editor.Controls
             if (!IconBinder.BindLike(this, item))
             {
                 Image = item.Image;
+            }
+
+            if (_label != null)
+            {
+                Text = item.Text;
+                ToolTipText = _label;
+                AccessibleName = _label + ": " + item.Text;
             }
         }
 

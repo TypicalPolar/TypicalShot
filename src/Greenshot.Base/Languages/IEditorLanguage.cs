@@ -1139,6 +1139,81 @@ namespace Greenshot.Base.Languages
         string ColorTransparent { get; }
 
         /// <summary>
+        /// More colors
+        /// </summary>
+        string MoreColors { get; }
+
+        /// <summary>
+        /// Pin this color
+        /// </summary>
+        string PinThisColor { get; }
+
+        /// <summary>
+        /// Pin
+        /// </summary>
+        string PinColor { get; }
+
+        /// <summary>
+        /// Unpin
+        /// </summary>
+        string UnpinColor { get; }
+
+        /// <summary>
+        /// Remove
+        /// </summary>
+        string RemoveColor { get; }
+
+        /// <summary>
+        /// Copy {0}
+        /// </summary>
+        string CopyColor { get; }
+
+        /// <summary>
+        /// Pinned
+        /// </summary>
+        string PinnedColors { get; }
+
+        /// <summary>
+        /// Right-click a color to pin it here
+        /// </summary>
+        string PinnedColorsHint { get; }
+
+        /// <summary>
+        /// Standard
+        /// </summary>
+        string StandardColors { get; }
+
+        /// <summary>
+        /// Recent
+        /// </summary>
+        string RecentColors { get; }
+
+        /// <summary>
+        /// The colors you use show up here
+        /// </summary>
+        string RecentColorsHint { get; }
+
+        /// <summary>
+        /// Opacity in percent
+        /// </summary>
+        string ColorOpacity { get; }
+
+        /// <summary>
+        /// Color
+        /// </summary>
+        string ColorLine { get; }
+
+        /// <summary>
+        /// Fill
+        /// </summary>
+        string ColorFill { get; }
+
+        /// <summary>
+        /// Alignment of the text
+        /// </summary>
+        string Alignment { get; }
+
+        /// <summary>
         /// Canvas
         /// </summary>
         string Canvas { get; }

@@ -104,7 +104,7 @@ namespace Greenshot.Destinations
         public override string Designation => nameof(WellKnownDestinations.FileNoDialog);
 
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(
-            Texts.Core.QuicksettingsDestinationFile, 0, DestinationIcons.Resource("Save.Image"), "Ctrl+S");
+            Texts.Core.QuicksettingsDestinationFile, 0, DestinationIcons.Symbol("SaveFilled"), "Ctrl+S");
 
         public override async Task<ExportResult> ExportAsync(ExportRequest request, CancellationToken cancellationToken)
         {

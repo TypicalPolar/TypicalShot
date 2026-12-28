@@ -45,6 +45,11 @@ namespace Greenshot.Editor.Configuration
         [NotAdministrable]
         List<Color> RecentColors { get; set; }
 
+        [Description("Colors which are pinned in the color picker of the editor")]
+        [IniValue(ListDelimiter = '|')]
+        [NotAdministrable]
+        List<Color> PinnedColors { get; set; }
+
         [DataMember(Name = "LastFieldValue")]
         [IniValue(ListDelimiter = '|', WriteComments = IniBooleanOption.Disabled)]
         [Description("Field values, make sure the last used settings are reused")]
@@ -83,6 +88,10 @@ namespace Greenshot.Editor.Configuration
         [Description("The colors of the editor window: Light, Dark or System (follow the Windows app mode). The capture is never changed. A high contrast theme of Windows always wins.")]
         [DefaultValue("Light")]
         UiTheme EditorTheme { get; set; }
+
+        [Description("Show the name of the capture in the first row of the editor, where the menu leaves space")]
+        [DefaultValue(true)]
+        bool ShowCaptureTitle { get; set; }
 
         [Description("Show the captures of an editor window as tabs, when false every capture gets its own window")]
         [DefaultValue(true)]

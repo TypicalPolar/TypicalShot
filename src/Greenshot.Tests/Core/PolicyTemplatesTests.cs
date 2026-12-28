@@ -75,6 +75,7 @@ namespace Greenshot.Tests.Core
         [InlineData("OutputFileIncrementingNumber")]
         [InlineData("PluginVerifiedHashes")]
         [InlineData("RecentColors")]
+        [InlineData("PinnedColors")]
         [InlineData("WindowNormalPosition")]
         public void Templates_LeaveOut_WhatGreenshotKeepsForItself(string key)
         {

@@ -179,7 +179,8 @@ namespace Greenshot.Recipes.Steps
                         Grayscale = string.Equals(colorMode, "Grayscale", StringComparison.OrdinalIgnoreCase) ? true : (string.Equals(colorMode, "Color", StringComparison.OrdinalIgnoreCase) ? false : (bool?)null),
                         Monochrome = string.Equals(colorMode, "Monochrome", StringComparison.OrdinalIgnoreCase) ? true : (string.Equals(colorMode, "Color", StringComparison.OrdinalIgnoreCase) ? false : (bool?)null),
                     };
-                    dest = new PrinterDestination(printerName, printOptions, showPrinterDialog);
+                    // Without the Print plugin there is no printing
+                    dest = SimpleServiceProvider.Current.GetInstance<IPrinterDestinationFactory>(isOptional: true)?.Create(printerName, printOptions, showPrinterDialog);
                 }
                 else
                 {

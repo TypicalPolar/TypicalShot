@@ -118,6 +118,42 @@ namespace Greenshot.Tests.Plugins
         }
 
         [Fact]
+        public async Task LastThread_IsTheOneOfTheLastImage_NotOfATextOrANewThread()
+        {
+            var configuration = new T3CodeConfigurationImpl();
+            var targets = new T3TargetList(T3Target.Parse(Snapshot, "env"));
+            Assert.Null(T3CodeDestination.FindLastThread(targets, configuration.LastImageThread));
+
+            await Choose("t2", null);
+            Assert.Equal("Older", T3CodeDestination.FindLastThread(targets, configuration.LastImageThread).Title);
+            await Choose("t3", "Some text");
+            Assert.Equal("t2", configuration.LastImageThread);
+
+            // The thread doesn't exist before its first message is sent: the next time the user is asked, and not an older one taken
+            await Choose("project:p1", null);
+            Assert.Null(T3CodeDestination.FindLastThread(targets, configuration.LastImageThread));
+            // Archived since then
+            Assert.Null(T3CodeDestination.FindLastThread(targets, "t5"));
+
+            async Task Choose(string key, string text)
+            {
+                var viewModel = NewViewModel(configuration, text);
+                await viewModel.LoadAsync(CancellationToken.None);
+                viewModel.Selected = viewModel.Items.Single(item => item.Target.Key == key);
+                viewModel.Accept();
+            }
+        }
+
+        [Fact]
+        public void Destinations_HaveTheirOwnNamesAndIcons()
+        {
+            var destinations = new[] { T3SendMode.Image, T3SendMode.ImageToLastThread, T3SendMode.Text }.Select(mode => new T3CodeDestination(mode, null, null, null)).ToList();
+            Assert.Equal(new[] { "T3CodeImage", "T3CodeLastThread", "T3CodeText" }, destinations.Select(destination => destination.Designation));
+            Assert.Equal(3, destinations.Select(destination => destination.Descriptor.DisplayName).Distinct().Count());
+            Assert.Equal(3, destinations.Select(destination => destination.Descriptor.IconKey).Distinct().Count());
+        }
+
+        [Fact]
         public async Task ViewModel_FirstTime_SelectsARealThread_EmptyTextCantBeSent()
         {
             var viewModel = NewViewModel(new T3CodeConfigurationImpl(), "Text");

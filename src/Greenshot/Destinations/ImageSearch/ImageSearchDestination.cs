@@ -58,8 +58,8 @@ namespace Greenshot.Destinations.ImageSearch
         public override string Designation => "ImageSearch";
 
         public override DestinationDescriptor Descriptor => _engine == null
-            ? new DestinationDescriptor(Texts.Settings.DestinationImageSearch, 5, DestinationIcons.Stock(StockIconId.Find), hasDynamicDestinations: true, useDynamicsOnly: true)
-            : new DestinationDescriptor(_engine.Name, 5, DestinationIcons.Stock(StockIconId.Find));
+            ? new DestinationDescriptor(Texts.Settings.DestinationImageSearch, 5, DestinationIcons.Symbol("SearchFilled"), hasDynamicDestinations: true, useDynamicsOnly: true)
+            : new DestinationDescriptor(_engine.Name, 5, DestinationIcons.Symbol("SearchFilled"));
 
         public override bool IsAvailableFor(ICaptureDetails metadata) => base.IsAvailableFor(metadata) && CoreConfiguration?.IsBetaTester == true;
 

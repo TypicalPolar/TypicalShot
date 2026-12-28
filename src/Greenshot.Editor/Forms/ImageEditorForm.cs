@@ -324,13 +324,8 @@ namespace Greenshot.Editor.Forms
                 }
             });
 
-            propertiesToolStrip.MinimumSize = new Size(150, pixelSize + 10);
+            ApplyLayoutDpi(pixelSize);
             ApplyPanelDockSize();
-            if (pixelSize != _emojiButtonSize)
-            {
-                AssignEmojiButtonImageAsync(pixelSize).FireAndLog("Render the emoji button image", Log);
-            }
-
             foreach (var tab in Tabs)
             {
                 tab.Surface.AdjustToDpi(dpi);
@@ -366,8 +361,8 @@ namespace Greenshot.Editor.Forms
             _matchSizeToCapture = matchSizeToCapture;
             Initialize(useStoredPlacement: true);
             AddTab(surface, outputMade, fitWindow: true);
-            // Workaround: As the cursor is (mostly) selected on the surface a funny artifact is visible, this fixes it.
-            HideToolstripItems();
+            // Only the options which fit the tool, from the start
+            RefreshFieldControls();
         }
 
         /// <summary>
@@ -383,8 +378,8 @@ namespace Greenshot.Editor.Forms
         }
 
         /// <summary>
-        /// The colors of the window from the editor theme setting (see <see cref="EditorTheme"/>): light and high contrast keep the
-        /// system colors, dark uses the dark palette. The capture and the elements are not changed.
+        /// The colors of the window from the editor theme setting (see <see cref="EditorTheme"/>): light and dark use the
+        /// palettes of the other windows, high contrast keeps the system colors. The capture and the elements are not changed.
         /// </summary>
         private void ApplyTheme()
         {
@@ -395,7 +390,7 @@ namespace Greenshot.Editor.Forms
                      {
                          topToolStripContainer.TopToolStripPanel, topToolStripContainer.LeftToolStripPanel, topToolStripContainer.BottomToolStripPanel,
                          topToolStripContainer.ContentPanel, tableLayoutPanel1, toolsToolStrip, menuStrip1, destinationsToolStrip, propertiesToolStrip,
-                         statusStrip1, tabStrip
+                         statusStrip1, tabStrip, _titleBar
                      })
             {
                 control.BackColor = theme.Background;
@@ -426,6 +421,14 @@ namespace Greenshot.Editor.Forms
                 }
             }
 
+            WithLayoutSuspended(() =>
+            {
+                foreach (var toolStrip in EditorToolStrips)
+                {
+                    EditorIcons.Recolor(toolStrip);
+                }
+            });
+
             statusLabel.ForeColor = theme.Foreground;
             ApplyPanelDockTheme();
             if (IsHandleCreated)
@@ -442,9 +445,9 @@ namespace Greenshot.Editor.Forms
         protected override Func<bool> IsDarkTitleBar => () => EditorTheme.Current.IsDark;
 
         /// <summary>
-        /// The images of the controls, embedded as plain files (see EmbeddedResources). They are assigned here and not in the
-        /// designer: the designer would put them into the .resx as binary data, which needs System.Resources.Extensions.
-        /// Never set an Image in the designer, add the file to Resources and a line here.
+        /// The icons of the controls, by their name in UiIcons (see EditorIcons). They are assigned here and not in the designer:
+        /// the designer would put them into the .resx as binary data, which needs System.Resources.Extensions.
+        /// Never set an Image in the designer, add a line here.
         /// </summary>
         private void ApplyImages() => WithLayoutSuspended(BindImages);
 
@@ -505,95 +508,80 @@ namespace Greenshot.Editor.Forms
 
         private void BindImages()
         {
-            IconBinder.Bind(btnCursor, IconSource.FromResource(typeof(ImageEditorForm), "btnCursor.Image"));
-            IconBinder.Bind(btnRect, IconSource.FromResource(typeof(ImageEditorForm), "btnRect.Image"));
-            IconBinder.Bind(btnEllipse, IconSource.FromResource(typeof(ImageEditorForm), "btnEllipse.Image"));
-            IconBinder.Bind(btnLine, IconSource.FromResource(typeof(ImageEditorForm), "btnLine.Image"));
-            IconBinder.Bind(btnArrow, IconSource.FromResource(typeof(ImageEditorForm), "btnArrow.Image"));
-            IconBinder.Bind(btnFreehand, IconSource.FromResource(typeof(ImageEditorForm), "btnFreehand.Image"));
-            IconBinder.Bind(btnText, IconSource.FromResource(typeof(ImageEditorForm), "btnText.Image"));
-            IconBinder.Bind(btnSpeechBubble, IconSource.FromResource(typeof(ImageEditorForm), "btnSpeechBubble.Image"));
-            IconBinder.Bind(btnStepLabel, IconSource.FromResource(typeof(ImageEditorForm), "btnStepLabel01.Image"));
-            IconBinder.Bind(btnHighlight, IconSource.FromResource(typeof(ImageEditorForm), "btnHighlight.Image"));
-            IconBinder.Bind(btnObfuscate, IconSource.FromResource(typeof(ImageEditorForm), "btnObfuscate.Image"));
-            IconBinder.Bind(toolStripSplitButton1, IconSource.FromResource(typeof(ImageEditorForm), "toolStripSplitButton1.Image"));
-            IconBinder.Bind(btnResize, IconSource.FromResource(typeof(ImageEditorForm), "btnResize.Image"));
-            IconBinder.Bind(btnCrop, IconSource.FromResource(typeof(ImageEditorForm), "btnCrop.Image"));
-            IconBinder.Bind(rotateCwToolstripButton, IconSource.FromResource(typeof(ImageEditorForm), "rotateCwToolstripButton.Image"));
-            IconBinder.Bind(rotateCcwToolstripButton, IconSource.FromResource(typeof(ImageEditorForm), "rotateCcwToolstripButton.Image"));
-            IconBinder.Bind(undoToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "undoToolStripMenuItem.Image"));
-            IconBinder.Bind(redoToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "redoToolStripMenuItem.Image"));
-            IconBinder.Bind(cutToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "cutToolStripMenuItem.Image"));
-            IconBinder.Bind(copyToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "copyToolStripMenuItem.Image"));
-            IconBinder.Bind(pasteToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "pasteToolStripMenuItem.Image"));
-            IconBinder.Bind(preferencesToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "preferencesToolStripMenuItem.Image"));
-            IconBinder.Bind(addRectangleToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "addRectangleToolStripMenuItem.Image"));
-            IconBinder.Bind(addEllipseToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "addEllipseToolStripMenuItem.Image"));
-            IconBinder.Bind(drawLineToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "drawLineToolStripMenuItem.Image"));
-            IconBinder.Bind(drawArrowToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "drawArrowToolStripMenuItem.Image"));
-            IconBinder.Bind(drawFreehandToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "drawFreehandToolStripMenuItem.Image"));
-            IconBinder.Bind(addTextBoxToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "addTextBoxToolStripMenuItem.Image"));
-            IconBinder.Bind(addSpeechBubbleToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnSpeechBubble.Image"));
-            IconBinder.Bind(addCounterToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnStepLabel01.Image"));
-            IconBinder.Bind(removeObjectToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "removeObjectToolStripMenuItem.Image"));
-            IconBinder.Bind(helpToolStripMenuItem1, IconSource.FromResource(typeof(ImageEditorForm), "helpToolStripMenuItem1.Image"));
-            IconBinder.Bind(btnSave, IconSource.FromResource(typeof(ImageEditorForm), "btnSave.Image"));
-            IconBinder.Bind(btnClipboard, IconSource.FromResource(typeof(ImageEditorForm), "btnClipboard.Image"));
-            IconBinder.Bind(btnPrint, IconSource.FromResource(typeof(ImageEditorForm), "btnPrint.Image"));
-            IconBinder.Bind(btnDelete, IconSource.FromResource(typeof(ImageEditorForm), "btnDelete.Image"));
-            IconBinder.Bind(btnCut, IconSource.FromResource(typeof(ImageEditorForm), "btnCut.Image"));
-            IconBinder.Bind(btnCopy, IconSource.FromResource(typeof(ImageEditorForm), "btnCopy.Image"));
-            IconBinder.Bind(btnPaste, IconSource.FromResource(typeof(ImageEditorForm), "btnPaste.Image"));
-            IconBinder.Bind(btnUndo, IconSource.FromResource(typeof(ImageEditorForm), "btnUndo.Image"));
-            IconBinder.Bind(btnRedo, IconSource.FromResource(typeof(ImageEditorForm), "btnRedo.Image"));
-            IconBinder.Bind(btnSettings, IconSource.FromResource(typeof(ImageEditorForm), "btnSettings.Image"));
-            IconBinder.Bind(btnHelp, IconSource.FromResource(typeof(ImageEditorForm), "btnHelp.Image"));
-            IconBinder.Bind(obfuscateModeButton, IconSource.FromResource(typeof(ImageEditorForm), "obfuscateModeButton.Image"));
-            IconBinder.Bind(pixelizeToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "pixelizeToolStripMenuItem.Image"));
-            IconBinder.Bind(blurToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "blurToolStripMenuItem.Image"));
-            IconBinder.Bind(btnCropDefault, IconSource.FromResource(typeof(ImageEditorForm), "btnCrop.Image"));
-            IconBinder.Bind(btnCropVertical, IconSource.FromResource(typeof(ImageEditorForm), "CropVertical.Image"));
-            IconBinder.Bind(btnCropHorizontal, IconSource.FromResource(typeof(ImageEditorForm), "CropHorizontal.Image"));
-            IconBinder.Bind(btnCropAuto, IconSource.FromResource(typeof(ImageEditorForm), "AutoCrop.Image"));
+            EditorIcons.BindTool(btnCursor, "SelectFilled");
+            EditorIcons.BindTool(btnRect, "RectangleFilled");
+            EditorIcons.BindTool(btnEllipse, "EllipseFilled");
+            EditorIcons.BindTool(btnLine, "Line");
+            EditorIcons.BindTool(btnArrow, "Arrow");
+            EditorIcons.BindTool(btnFreehand, "FreehandFilled");
+            EditorIcons.BindTool(btnText, "Text");
+            EditorIcons.BindTool(btnSpeechBubble, "BubbleFilled");
+            EditorIcons.BindTool(btnEmoji, "EmojiFilled");
+            EditorIcons.BindTool(btnHighlight, "HighlightFilled");
+            EditorIcons.BindTool(btnObfuscate, "ObfuscateFilled");
+            EditorIcons.BindTool(toolStripSplitButton1, "EffectsFilled");
+            EditorIcons.BindTool(btnResize, "Resize");
+            EditorIcons.BindTool(btnCrop, "Crop");
+            EditorIcons.BindTool(rotateCwToolstripButton, "RotateRightFilled");
+            EditorIcons.BindTool(rotateCcwToolstripButton, "RotateLeftFilled");
+            EditorIcons.Bind(undoToolStripMenuItem, "Undo");
+            EditorIcons.Bind(redoToolStripMenuItem, "Redo");
+            EditorIcons.Bind(cutToolStripMenuItem, "Cut");
+            EditorIcons.Bind(copyToolStripMenuItem, "Copy");
+            EditorIcons.Bind(pasteToolStripMenuItem, "Paste");
+            EditorIcons.Bind(preferencesToolStripMenuItem, "Settings");
+            EditorIcons.Bind(selectAllToolStripMenuItem, "SelectAll");
+            EditorIcons.Bind(removeObjectToolStripMenuItem, "Delete");
+            EditorIcons.Bind(upToTopButton, "MoveToTop");
+            EditorIcons.Bind(upOneLevelButton, "MoveUp");
+            EditorIcons.Bind(downOneLevelButton, "MoveDown");
+            EditorIcons.Bind(downToBottomButton, "MoveToBottom");
+            EditorIcons.Bind(saveElementsButton, "PackageExport");
+            EditorIcons.Bind(loadElementsButton, "PackageImport");
+            EditorIcons.Bind(helpToolStripMenuItem1, "Help");
+            EditorIcons.Bind(btnClipboard, "ClipboardFilled");
+            EditorIcons.Bind(lineThicknessButton, "LineWeight");
+            textAlignmentButton.BindIcons();
+            EditorIcons.Bind(btnUndo, "Undo");
+            EditorIcons.Bind(btnRedo, "Redo");
+            EditorIcons.Bind(obfuscateModeButton, "Pixelize");
+            EditorIcons.Bind(pixelizeToolStripMenuItem, "Pixelize");
+            EditorIcons.Bind(blurToolStripMenuItem, "Blur");
+            EditorIcons.Bind(btnCropDefault, "Crop");
+            EditorIcons.Bind(btnCropVertical, "CropVertical");
+            EditorIcons.Bind(btnCropHorizontal, "CropHorizontal");
+            EditorIcons.Bind(btnCropAuto, "CropAuto");
             foreach (ToolStripItem cutMarkItem in cutMarkStyleButton.DropDownItems)
             {
                 cutMarkItem.Image = CreateCutMarkPreview((CutMarkStyle)cutMarkItem.Tag);
                 // The pictures fill the whole item, this keeps them apart
                 cutMarkItem.Padding = new Padding(0, 3, 0, 3);
             }
-            IconBinder.Bind(highlightModeButton, IconSource.FromResource(typeof(ImageEditorForm), "highlightModeButton.Image"));
-            IconBinder.Bind(textHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "textHighlightMenuItem.Image"));
-            IconBinder.Bind(areaHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "areaHighlightMenuItem.Image"));
-            IconBinder.Bind(grayscaleHighlightMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "grayscaleHighlightMenuItem.Image"));
-            IconBinder.Bind(magnifyMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "magnifyMenuItem.Image"));
-            IconBinder.Bind(btnFillColor, IconSource.FromResource(typeof(ImageEditorForm), "btnFillColor.Image"));
-            IconBinder.Bind(btnLineColor, IconSource.FromResource(typeof(ImageEditorForm), "btnLineColor.Image"));
-            IconBinder.Bind(fontBoldButton, IconSource.FromResource(typeof(ImageEditorForm), "fontBoldButton.Image"));
-            IconBinder.Bind(fontItalicButton, IconSource.FromResource(typeof(ImageEditorForm), "fontItalicButton.Image"));
-            IconBinder.Bind(textVerticalAlignmentButton, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignMiddle.Image"));
-            IconBinder.Bind(alignTopToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignTop.Image"));
-            IconBinder.Bind(alignMiddleToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignMiddle.Image"));
-            IconBinder.Bind(alignBottomToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignBottom.Image"));
-            IconBinder.Bind(arrowHeadsDropDownButton, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadsDropDownButton.Image"));
-            IconBinder.Bind(arrowHeadStartMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadStartMenuItem.Image"));
-            IconBinder.Bind(arrowHeadEndMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadEndMenuItem.Image"));
-            IconBinder.Bind(arrowHeadBothMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadBothMenuItem.Image"));
-            IconBinder.Bind(arrowHeadNoneMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "arrowHeadNoneMenuItem.Image"));
-            IconBinder.Bind(shadowButton, IconSource.FromResource(typeof(ImageEditorForm), "shadowButton.Image"));
-            IconBinder.Bind(btnConfirm, IconSource.FromResource(typeof(ImageEditorForm), "btnConfirm.Image"));
-            IconBinder.Bind(btnApplyToImage, IconSource.FromResource(typeof(ImageEditorForm), "btnConfirm.Image"));
-            IconBinder.Bind(btnCancel, IconSource.FromResource(typeof(ImageEditorForm), "btnCancel.Image"));
-            IconBinder.Bind(closeAllToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "closeToolStripMenuItem.Image"));
-            IconBinder.Bind(closeToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "closeToolStripMenuItem.Image"));
-            IconBinder.Bind(textHorizontalAlignmentButton, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignCenter.Image"));
-            IconBinder.Bind(alignLeftToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignLeft.Image"));
-            IconBinder.Bind(alignCenterToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignCenter.Image"));
-            IconBinder.Bind(alignRightToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "btnAlignRight.Image"));
-            IconBinder.Bind(zoomInMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomInMenuItem.Image"));
-            IconBinder.Bind(zoomOutMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomOutMenuItem.Image"));
-            IconBinder.Bind(zoomBestFitMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomBestFitMenuItem.Image"));
-            IconBinder.Bind(zoomActualSizeMenuItem, IconSource.FromResource(typeof(ImageEditorForm), "zoomActualSizeMenuItem.Image"));
-            IconBinder.Bind(zoomStatusDropDownBtn, IconSource.FromResource(typeof(ImageEditorForm), "zoomStatusDropDownBtn.Image"));
+            EditorIcons.Bind(highlightModeButton, "HighlightText");
+            EditorIcons.Bind(textHighlightMenuItem, "HighlightText");
+            EditorIcons.Bind(areaHighlightMenuItem, "SelectAll");
+            EditorIcons.Bind(grayscaleHighlightMenuItem, "HighlightGrayscale");
+            EditorIcons.Bind(magnifyMenuItem, "Search");
+            EditorIcons.Bind(fontBoldButton, "Bold");
+            EditorIcons.Bind(fontItalicButton, "Italic");
+            EditorIcons.Bind(arrowHeadsDropDownButton, "ArrowHeads");
+            EditorIcons.Bind(arrowHeadStartMenuItem, "ArrowLeft");
+            EditorIcons.Bind(arrowHeadEndMenuItem, "ArrowRight");
+            EditorIcons.Bind(arrowHeadBothMenuItem, "ArrowsHorizontal");
+            EditorIcons.Bind(arrowHeadNoneMenuItem, "Minus");
+            EditorIcons.Bind(shadowButton, "Shadow");
+            EditorIcons.Bind(btnConfirm, "Confirm");
+            EditorIcons.Bind(btnApplyToImage, "Confirm");
+            EditorIcons.Bind(btnCancel, "Cancel");
+            EditorIcons.Bind(closeAllToolStripMenuItem, "Close");
+            EditorIcons.Bind(closeToolStripMenuItem, "Close");
+            EditorIcons.Bind(zoomInMenuItem, "ZoomIn");
+            EditorIcons.Bind(zoomOutMenuItem, "ZoomOut");
+            EditorIcons.Bind(zoomBestFitMenuItem, "ZoomFit");
+            EditorIcons.Bind(zoomActualSizeMenuItem, "ZoomActual");
+            EditorIcons.Bind(zoomStatusDropDownBtn, "Search");
+            // The icon in the status bar is smaller, the ones in its menu aren't. After the binder, which gives them the size of the bar
+            zoomStatusDropDownBtn.DropDownOpening += (_, _) => IconBinder.Apply(zoomMenuStrip, menuStrip1.ImageScalingSize.Height);
         }
 
         private void Initialize(bool useStoredPlacement)
@@ -605,6 +593,7 @@ namespace Greenshot.Editor.Forms
             // The InitializeComponent() call is required for Windows Forms designer support.
             //
             InitializeComponent();
+            CreateLayout();
             timing.Mark("InitializeComponent");
             ApplyImages();
             timing.Mark("Images");
@@ -637,11 +626,9 @@ namespace Greenshot.Editor.Forms
             timing.Mark("Theme");
             InitializeLanguage();
             timing.Mark("InitializeLanguage");
-            // Add the destinations after the form is loaded, this is needed for the dynamic destinations which need the handle of the form
             Load += (s, eventArgs) =>
             {
-                AddDestinations();
-                UpdateRecipesMenu();
+                UpdateRecipeMenuItems();
             };
 
             EventHandler recipesChangedHandler = (s, e) =>
@@ -651,7 +638,7 @@ namespace Greenshot.Editor.Forms
                 ui.InvokeAsync(() =>
                 {
                     if (IsDisposed || Disposing) return;
-                    UpdateRecipesMenu();
+                    UpdateRecipeMenuItems();
                 }).FireAndLog("Update the editor recipes menu", Log);
             };
 
@@ -733,6 +720,8 @@ namespace Greenshot.Editor.Forms
                 OpenWindowList.Add(this);
             }
 
+            UpdateTabRows();
+
             timing.Mark("Rest");
             Log.Debug("Editor constructed: " + timing);
         }
@@ -753,28 +742,6 @@ namespace Greenshot.Editor.Forms
                 WindowState = FormWindowState.Maximized;
             }
         }
-
-        /// <summary>
-        /// The emoji button image is rendered with ImageSharp, which takes long the first time (loading and JIT-compiling
-        /// ImageSharp, parsing the Twemoji font). It's rendered in the background once and shared by all editors,
-        /// the button gets it when it's available.
-        /// </summary>
-        private async Task AssignEmojiButtonImageAsync(int pixelSize)
-        {
-            _emojiButtonSize = pixelSize;
-            var image = await EmojiRenderer.GetSharedBitmapAsync(EmojiRenderer.EmojiButtonEmoji, pixelSize).ConfigureAwait(true);
-            // Another size can be wanted in the meantime (the editor moved to another display)
-            if (image == null || IsDisposed || Disposing || _emojiButtonSize != pixelSize)
-            {
-                return;
-            }
-
-            // Rendered in the size of the icons, the tool strip mustn't scale it
-            btnEmoji.ImageScaling = ToolStripItemImageScaling.None;
-            btnEmoji.Image = image;
-        }
-
-        private int _emojiButtonSize;
 
         /// <summary>
         /// Measures the phases of the editor startup, for the log
@@ -836,16 +803,8 @@ namespace Greenshot.Editor.Forms
 
             tab.Window = this;
             tab.Changed += TabChanged;
-            UpdateTabStripVisibility();
+            UpdateTabRows();
             SelectTab(tab);
-        }
-
-        /// <summary>
-        /// Without tabs in the settings the tabs are hidden, unless the window has more than one (e.g. the setting was just changed)
-        /// </summary>
-        private void UpdateTabStripVisibility()
-        {
-            tabStrip.Visible = EditorConfiguration.EditorTabs || Tabs.Count > 1;
         }
 
         /// <summary>
@@ -866,7 +825,7 @@ namespace Greenshot.Editor.Forms
                 tabStrip.Remove(tab);
             }
 
-            UpdateTabStripVisibility();
+            UpdateTabRows();
             if (Tabs.Count > 0 && SelectedTab == null)
             {
                 SelectTab(Tabs[Math.Min(index, Tabs.Count - 1)]);
@@ -1205,6 +1164,8 @@ namespace Greenshot.Editor.Forms
             {
                 _lastActiveWindow = null;
             }
+
+            UpdateTabRows();
         }
 
         /// <summary>
@@ -1259,10 +1220,10 @@ namespace Greenshot.Editor.Forms
             panel1.AutoScrollPosition = tab.ScrollPosition;
 
             ShowDrawingMode(_surface.DrawingMode);
-            UpdateDestinationButtons();
             ShowTabState(tab, announce: false);
             RefreshEditorControls();
             ShowSurfaceInPanels();
+            UpdateDestinationButtons();
         }
 
         /// <summary>
@@ -1401,8 +1362,6 @@ namespace Greenshot.Editor.Forms
             // Disable access to the settings, for feature #3521446
             preferencesToolStripMenuItem.Visible = !coreConfiguration.DisableSettings;
             toolStripSeparator12.Visible = !coreConfiguration.DisableSettings;
-            toolStripSeparator11.Visible = !coreConfiguration.DisableSettings;
-            btnSettings.Visible = !coreConfiguration.DisableSettings;
 
             // Text obfuscation is only available for beta testers
             obfuscateTextToolStripMenuItem.Visible = CoreConfiguration.IsBetaTester;
@@ -1422,82 +1381,41 @@ namespace Greenshot.Editor.Forms
             //toolbarDropDownButtons = new ToolStripDropDownButton[]{btnBlur, btnPixeliate, btnTextHighlighter, btnAreaHighlighter, btnMagnifier};
 
             AddPanelMenuItems(pluginToolStripMenuItem);
-            pluginToolStripMenuItem.Visible = pluginToolStripMenuItem.DropDownItems.Count > 0;
+            UpdatePluginMenuVisibility();
         }
 
         /// <summary>
-        /// Workaround for having a border around the dropdown
-        /// See: https://stackoverflow.com/questions/9560812/change-border-of-toolstripcombobox-with-flat-style
+        /// The fields have no frame of their own (a flat combo box can't have one), the bar draws them with rounded corners
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
         private void PropertiesToolStrip_Paint(object sender, PaintEventArgs e)
         {
-            using Pen cbBorderPen = new Pen(EditorTheme.Current.IsDark ? EditorTheme.Current.Border : SystemColors.ActiveBorder);
-            // Loop over all items in the propertiesToolStrip
-            foreach (ToolStripItem item in propertiesToolStrip.Items)
+            var theme = EditorTheme.Current;
+            using var pen = new Pen(theme.IsHighContrast ? SystemColors.ActiveBorder : theme.Border);
+            using var brush = new SolidBrush(theme.Window);
+            var state = e.Graphics.Save();
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
+            foreach (var host in propertiesToolStrip.Items.OfType<ToolStripControlHost>())
             {
-                // Only ToolStripComboBox that are visible
-                if (item is not ToolStripComboBox { Visible: true } cb)
+                if (!host.Visible || host.Placement != ToolStripItemPlacement.Main || host.Control == null)
                 {
                     continue;
                 }
 
-                if (cb.ComboBox == null) continue;
-
-                // Calculate the rectangle
-                var r = new NativeRect(cb.ComboBox.Location.X - 1, cb.ComboBox.Location.Y - 1, cb.ComboBox.Size.Width + 1, cb.ComboBox.Size.Height + 1);
-
-                // Draw the rectangle
-                e.Graphics.DrawRectangle(cbBorderPen, r);
-            }
-        }
-
-        /// <summary>
-        /// Get all the destinations and display them in the file menu and the buttons
-        /// </summary>
-        private void AddDestinations()
-        {
-            // Create export buttons
-            foreach (IDestination destination in DestinationHelper.GetAllDestinations())
-            {
-                var descriptor = destination.Descriptor;
-                if (descriptor.Priority <= 2)
-                {
-                    continue;
-                }
-
-                if (descriptor.IconKey == null)
-                {
-                    continue;
-                }
-
-                try
-                {
-                    AddDestinationButton(destination);
-                }
-                catch (Exception addingException)
-                {
-                    Log.WarnFormat("Problem adding destination {0}", destination.Designation);
-                    Log.Warn("Exception: ", addingException);
-                }
+                var field = host.Control.Bounds;
+                int height = Math.Max(Scaled(FieldHeight), field.Height + 2), side = Scaled(host is ToolStripComboBox ? 1 : 4);
+                var frame = new Rectangle(field.Left - side, field.Top + (field.Height - height) / 2 - Scaled(host is ToolStripComboBox ? 0 : 1), field.Width + 2 * side - 1, height - 1);
+                int corner = Scaled(8);
+                using var path = new GraphicsPath();
+                path.AddArc(frame.Left, frame.Top, corner, corner, 180, 90);
+                path.AddArc(frame.Right - corner, frame.Top, corner, corner, 270, 90);
+                path.AddArc(frame.Right - corner, frame.Bottom - corner, corner, corner, 0, 90);
+                path.AddArc(frame.Left, frame.Bottom - corner, corner, corner, 90, 90);
+                path.CloseFigure();
+                e.Graphics.FillPath(brush, path);
+                e.Graphics.DrawPath(pen, path);
             }
 
-            UpdateDestinationButtons();
-        }
-
-        /// <summary>
-        /// Show the destination buttons which are available for the capture of the selected tab
-        /// </summary>
-        private void UpdateDestinationButtons()
-        {
-            foreach (ToolStripItem item in destinationsToolStrip.Items)
-            {
-                if (item.Tag is IDestination destination)
-                {
-                    item.Visible = destination.IsAvailableFor(_surface.CaptureDetails);
-                }
-            }
+            e.Graphics.Restore(state);
         }
 
         /// <summary>
@@ -1506,80 +1424,6 @@ namespace Greenshot.Editor.Forms
         private void ExportTo(IDestination destination)
         {
             DestinationExporter.StartExport(destination, _surface);
-        }
-
-        private void AddDestinationButton(IDestination toolstripDestination)
-        {
-            var descriptor = toolstripDestination.Descriptor;
-            if (descriptor.HasDynamicDestinations)
-            {
-                ToolStripSplitButton destinationButton = new()
-                {
-                    DisplayStyle = ToolStripItemDisplayStyle.Image,
-                    Size = new Size(23, 22),
-                    Text = descriptor.DisplayName,
-                    Tag = toolstripDestination,
-                };
-                DestinationMenuBuilder.AssignIcon(destinationButton, descriptor.IconKey);
-
-                // The ButtonClick, this is for the icon, exports to the destination itself
-                destinationButton.ButtonClick += delegate { ExportTo(toolstripDestination); };
-
-                // Generate the entries for the drop down: the destination itself and its dynamic destinations
-                int generation = 0;
-                bool reopening = false;
-                destinationButton.DropDownOpening += delegate
-                {
-                    if (reopening)
-                    {
-                        // Shown again after the dynamic destinations were added, the items are complete
-                        reopening = false;
-                        return;
-                    }
-
-                    ClearItems(destinationButton.DropDownItems);
-                    destinationButton.DropDownItems.Add(DestinationMenuBuilder.CreateMenuItem(toolstripDestination, _surface.CaptureDetails, ExportTo, addDynamics: false));
-                    // Only the latest opening adds its items (a slow COM server could answer after the next opening)
-                    int currentGeneration = ++generation;
-                    AddDynamicDestinationItemsAsync(destinationButton, toolstripDestination, () => currentGeneration == generation, () => reopening = true)
-                        .FireAndLog($"Dynamic destinations of {toolstripDestination.Designation}", Log);
-                };
-
-                destinationsToolStrip.Items.Insert(destinationsToolStrip.Items.IndexOf(toolStripSeparator16), destinationButton);
-            }
-            else
-            {
-                ToolStripButton destinationButton = new ToolStripButton();
-                destinationsToolStrip.Items.Insert(destinationsToolStrip.Items.IndexOf(toolStripSeparator16), destinationButton);
-                destinationButton.DisplayStyle = ToolStripItemDisplayStyle.Image;
-                destinationButton.Size = new Size(23, 22);
-                destinationButton.Text = descriptor.DisplayName;
-                destinationButton.Tag = toolstripDestination;
-                destinationButton.Click += delegate { ExportTo(toolstripDestination); };
-                DestinationMenuBuilder.AssignIcon(destinationButton, descriptor.IconKey);
-            }
-        }
-
-        /// <summary>
-        /// Add the dynamic destinations to the drop down when they arrive (the destination may have to ask a COM server).
-        /// </summary>
-        private async Task AddDynamicDestinationItemsAsync(ToolStripSplitButton destinationButton, IDestination destination, Func<bool> isCurrent, Action beforeReopen)
-        {
-            // Loaded on the thread pool, the continuation is back on the UI thread
-            var subDestinations = await DestinationMenuBuilder.LoadDynamicDestinationsAsync(destination, _surface.CaptureDetails).ConfigureAwait(true);
-            if (destinationButton.IsDisposed || !isCurrent())
-            {
-                return;
-            }
-
-            // The drop down is shown already, it must be hidden while its items change
-            DestinationMenuBuilder.UpdateDropDownItems(destinationButton, () =>
-            {
-                foreach (var subDestination in subDestinations.Where(d => d != null).OrderBy(d => d, DestinationComparer.Instance))
-                {
-                    destinationButton.DropDownItems.Add(DestinationMenuBuilder.CreateMenuItem(subDestination, _surface.CaptureDetails, ExportTo, addDynamics: false));
-                }
-            }, beforeReopen);
         }
 
         /// <summary>
@@ -1604,23 +1448,10 @@ namespace Greenshot.Editor.Forms
         {
             ClearItems(fileStripMenuItem.DropDownItems);
 
-            // Add the destinations
-            foreach (IDestination destination in DestinationHelper.GetAllDestinations())
-            {
-                if (IgnoreDestinations.Contains(destination.Designation))
-                {
-                    continue;
-                }
-
-                if (!destination.IsAvailableFor(_surface.CaptureDetails))
-                {
-                    continue;
-                }
-
-                ToolStripMenuItem item = DestinationMenuBuilder.CreateMenuItem(destination, _surface.CaptureDetails, ExportTo);
-                item.ShortcutKeys = DestinationMenuBuilder.ToKeys(destination.Descriptor.Shortcut);
-                fileStripMenuItem.DropDownItems.Add(item);
-            }
+            // Also here: the tabs with their "+" are only shown for more than one capture
+            fileStripMenuItem.DropDownItems.Add(_newImageMenuItem);
+            fileStripMenuItem.DropDownItems.Add(_newImageSeparator);
+            AddDestinationItems(fileStripMenuItem.DropDownItems);
 
             // add the elements after the destinations
             fileStripMenuItem.DropDownItems.Add(toolStripSeparator9);
@@ -1896,12 +1727,6 @@ namespace Greenshot.Editor.Forms
             DestinationHelper.StartExport(WellKnownDestinations.Clipboard, _surface);
         }
 
-        private void BtnPrintClick(object sender, EventArgs e)
-        {
-            // The BeginInvoke is a solution for the printdialog not having focus
-            BeginInvoke((MethodInvoker)delegate { DestinationHelper.StartExport(WellKnownDestinations.Printer, _surface); });
-        }
-
         private void CloseToolStripMenuItemClick(object sender, EventArgs e)
         {
             CloseEditor(closeAllOpenEditors: false);
@@ -2031,54 +1856,9 @@ namespace Greenshot.Editor.Forms
             }
         }
 
-        private void AddRectangleToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnRectClick(sender, e);
-        }
-
-        private void DrawFreehandToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnFreehandClick(sender, e);
-        }
-
-        private void AddEllipseToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnEllipseClick(sender, e);
-        }
-
-        private void AddTextBoxToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnTextClick(sender, e);
-        }
-
-        private void AddSpeechBubbleToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnSpeechBubbleClick(sender, e);
-        }
-
-        private void AddCounterToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnStepLabelClick(sender, e);
-        }
-
-        private void DrawLineToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnLineClick(sender, e);
-        }
-
-        private void DrawArrowToolStripMenuItemClick(object sender, EventArgs e)
-        {
-            BtnArrowClick(sender, e);
-        }
-
         private void RemoveObjectToolStripMenuItemClick(object sender, EventArgs e)
         {
             _surface.RemoveSelectedElements();
-        }
-
-        private void BtnDeleteClick(object sender, EventArgs e)
-        {
-            RemoveObjectToolStripMenuItemClick(sender, e);
         }
 
         private void CutToolStripMenuItemClick(object sender, EventArgs e)
@@ -2087,31 +1867,16 @@ namespace Greenshot.Editor.Forms
             UpdateClipboardSurfaceDependencies();
         }
 
-        private void BtnCutClick(object sender, EventArgs e)
-        {
-            CutToolStripMenuItemClick(sender, e);
-        }
-
         private void CopyToolStripMenuItemClick(object sender, EventArgs e)
         {
             _surface.CopySelectedElements();
             UpdateClipboardSurfaceDependencies();
         }
 
-        private void BtnCopyClick(object sender, EventArgs e)
-        {
-            CopyToolStripMenuItemClick(sender, e);
-        }
-
         private void PasteToolStripMenuItemClick(object sender, EventArgs e)
         {
             _surface.PasteElementFromClipboard();
             UpdateClipboardSurfaceDependencies();
-        }
-
-        private void BtnPasteClick(object sender, EventArgs e)
-        {
-            PasteToolStripMenuItemClick(sender, e);
         }
 
         private void UndoToolStripMenuItemClick(object sender, EventArgs e)
@@ -2145,22 +1910,22 @@ namespace Greenshot.Editor.Forms
             UpdateClipboardSurfaceDependencies();
         }
 
-        private void UpOneLevelToolStripMenuItemClick(object sender, EventArgs e)
+        private void UpOneLevelButtonClick(object sender, EventArgs e)
         {
             _surface.PullElementsUp();
         }
 
-        private void DownOneLevelToolStripMenuItemClick(object sender, EventArgs e)
+        private void DownOneLevelButtonClick(object sender, EventArgs e)
         {
             _surface.PushElementsDown();
         }
 
-        private void UpToTopToolStripMenuItemClick(object sender, EventArgs e)
+        private void UpToTopButtonClick(object sender, EventArgs e)
         {
             _surface.PullElementsToTop();
         }
 
-        private void DownToBottomToolStripMenuItemClick(object sender, EventArgs e)
+        private void DownToBottomButtonClick(object sender, EventArgs e)
         {
             _surface.PushElementsToBottom();
         }
@@ -2181,16 +1946,6 @@ namespace Greenshot.Editor.Forms
         {
             var shell = SimpleServiceProvider.Current.GetInstance<IGreenshotShell>();
             shell.ShowSetting();
-        }
-
-        private void BtnSettingsClick(object sender, EventArgs e)
-        {
-            PreferencesToolStripMenuItemClick(sender, e);
-        }
-
-        private void BtnHelpClick(object sender, EventArgs e)
-        {
-            HelpToolStripMenuItem1Click(sender, e);
         }
 
         private void ImageEditorFormActivated(object sender, EventArgs e)
@@ -2679,12 +2434,6 @@ namespace Greenshot.Editor.Forms
             bool hasItems = _surface.HasSelectedElements;
             bool actionAllowedForSelection = hasItems && !_controlsDisabledDueToConfirmable;
 
-            // buttons
-            btnCut.Enabled = actionAllowedForSelection;
-            btnCopy.Enabled = actionAllowedForSelection;
-            btnDelete.Enabled = actionAllowedForSelection;
-
-            // menus
             removeObjectToolStripMenuItem.Enabled = actionAllowedForSelection;
             copyToolStripMenuItem.Enabled = actionAllowedForSelection;
             cutToolStripMenuItem.Enabled = actionAllowedForSelection;
@@ -2733,7 +2482,6 @@ namespace Greenshot.Editor.Forms
 
         private void SetPasteEnabled(bool hasClipboard)
         {
-            btnPaste.Enabled = hasClipboard && !_controlsDisabledDueToConfirmable;
             pasteToolStripMenuItem.Enabled = hasClipboard && !_controlsDisabledDueToConfirmable;
         }
 
@@ -2808,9 +2556,9 @@ namespace Greenshot.Editor.Forms
                 NotNullValidator.GetInstance());
             Bind(fontBoldButton, "Checked", _surface.FieldAggregator.GetField(FieldType.FONT_BOLD), "Value", NotNullValidator.GetInstance());
             Bind(fontItalicButton, "Checked", _surface.FieldAggregator.GetField(FieldType.FONT_ITALIC), "Value", NotNullValidator.GetInstance());
-            Bind(textHorizontalAlignmentButton, "SelectedTag", _surface.FieldAggregator.GetField(FieldType.TEXT_HORIZONTAL_ALIGNMENT), "Value",
+            Bind(textAlignmentButton, nameof(ToolStripAlignmentButton.HorizontalAlignment), _surface.FieldAggregator.GetField(FieldType.TEXT_HORIZONTAL_ALIGNMENT), "Value",
                 NotNullValidator.GetInstance());
-            Bind(textVerticalAlignmentButton, "SelectedTag", _surface.FieldAggregator.GetField(FieldType.TEXT_VERTICAL_ALIGNMENT), "Value",
+            Bind(textAlignmentButton, nameof(ToolStripAlignmentButton.VerticalAlignment), _surface.FieldAggregator.GetField(FieldType.TEXT_VERTICAL_ALIGNMENT), "Value",
                 NotNullValidator.GetInstance());
             Bind(shadowButton, "Checked", _surface.FieldAggregator.GetField(FieldType.SHADOW), "Value", NotNullValidator.GetInstance());
             Bind(obfuscateModeButton, "SelectedTag", _surface.FieldAggregator.GetField(FieldType.PREPARED_FILTER_OBFUSCATE), "Value");
@@ -2853,7 +2601,7 @@ namespace Greenshot.Editor.Forms
                 var props = (FieldAggregator)_surface.FieldAggregator;
                 btnFillColor.Visible = props.HasFieldValue(FieldType.FILL_COLOR);
                 btnLineColor.Visible = props.HasFieldValue(FieldType.LINE_COLOR);
-                lineThicknessLabel.Visible = lineThicknessUpDown.Visible = props.HasFieldValue(FieldType.LINE_THICKNESS);
+                lineThicknessButton.Visible = lineThicknessUpDown.Visible = props.HasFieldValue(FieldType.LINE_THICKNESS);
                 toothHeightLabel.Visible = toothHeightUpDown.Visible = props.HasFieldValue(FieldType.TOOTH_HEIGHT);
                 toothRangeLabel.Visible = toothRangeUpDown.Visible = props.HasFieldValue(FieldType.TOOTH_RANGE);
                 btnApplyToImage.Visible = _surface.SelectedElements?.Any(element => element is CutMarkContainer or TornEdgeContainer) == true;
@@ -2861,17 +2609,16 @@ namespace Greenshot.Editor.Forms
                 magnificationFactorLabel.Visible = magnificationFactorUpDown.Visible = props.HasFieldValue(FieldType.MAGNIFICATION_FACTOR);
                 pixelSizeLabel.Visible = pixelSizeUpDown.Visible = props.HasFieldValue(FieldType.PIXEL_SIZE);
                 brightnessLabel.Visible = brightnessUpDown.Visible = props.HasFieldValue(FieldType.BRIGHTNESS);
-                arrowHeadsLabel.Visible = arrowHeadsDropDownButton.Visible = props.HasFieldValue(FieldType.ARROWHEADS);
+                arrowHeadsDropDownButton.Visible = props.HasFieldValue(FieldType.ARROWHEADS);
                 if (props.HasFieldValue(FieldType.ARROWHEADS))
                 {
                     SyncArrowHeadControls((ArrowContainer.ArrowHeadCombination)props.GetFieldValue(FieldType.ARROWHEADS));
                 }
                 fontFamilyComboBox.Visible = props.HasFieldValue(FieldType.FONT_FAMILY);
-                fontSizeLabel.Visible = fontSizeUpDown.Visible = props.HasFieldValue(FieldType.FONT_SIZE);
+                fontSizeUpDown.Visible = props.HasFieldValue(FieldType.FONT_SIZE);
                 fontBoldButton.Visible = props.HasFieldValue(FieldType.FONT_BOLD);
                 fontItalicButton.Visible = props.HasFieldValue(FieldType.FONT_ITALIC);
-                textHorizontalAlignmentButton.Visible = props.HasFieldValue(FieldType.TEXT_HORIZONTAL_ALIGNMENT);
-                textVerticalAlignmentButton.Visible = props.HasFieldValue(FieldType.TEXT_VERTICAL_ALIGNMENT);
+                textAlignmentButton.Visible = props.HasFieldValue(FieldType.TEXT_HORIZONTAL_ALIGNMENT) || props.HasFieldValue(FieldType.TEXT_VERTICAL_ALIGNMENT);
                 shadowButton.Visible = props.HasFieldValue(FieldType.SHADOW);
                 counterLabel.Visible = counterUpDown.Visible = props.HasFieldValue(FieldType.FLAGS) && ((FieldFlag)props.GetFieldValue(FieldType.FLAGS)).HasFlag(FieldFlag.COUNTER);
 
@@ -2896,6 +2643,15 @@ namespace Greenshot.Editor.Forms
                 HideToolstripItems();
             }
 
+            // What the select tool does with the elements. Always there with it, also when nothing is selected: so the bar and the buttons
+            // stay where they are when the selection changes. Not while an element must be confirmed
+            bool isSelecting = _surface.DrawingMode == DrawingModes.None && !btnConfirm.Available;
+            foreach (var button in new[] { upToTopButton, upOneLevelButton, downOneLevelButton, downToBottomButton, saveElementsButton, loadElementsButton })
+            {
+                button.Visible = isSelecting;
+            }
+
+            UpdateOptionSeparators();
             propertiesToolStrip.ResumeLayout();
             UpdatePropertiesBarVisibility();
         }
@@ -2924,14 +2680,6 @@ namespace Greenshot.Editor.Forms
 
             _propertiesBarHidden = !needed;
             propertiesToolStrip.Visible = needed;
-            if (needed)
-            {
-                // The panel forgets the row of a hidden tool strip and shows it above the others: put the rows in their order again
-                var topPanel = topToolStripContainer.TopToolStripPanel;
-                topPanel.Join(menuStrip1, 0);
-                topPanel.Join(destinationsToolStrip, 1);
-                topPanel.Join(propertiesToolStrip, 2);
-            }
 
             AlignCanvasPositionAfterResize();
         }
@@ -2953,11 +2701,9 @@ namespace Greenshot.Editor.Forms
         {
             if (IsDisposed || Disposing) return;
             int stepLabels = _surface.CountStepLabels(null);
-            // There are icons for 1 to 20 and 20+, a counter which starts at 0 shows the icon of 1 (BUG-2173)
-            string stepLabelIcon = stepLabels <= 20 ? $"btnStepLabel{Math.Max(1, stepLabels):00}.Image" : "btnStepLabel20+.Image";
-            // Binding the same icon again does nothing, so this is cheap when the count didn't change
-            IconBinder.Bind(btnStepLabel, IconSource.FromResource(typeof(ImageEditorForm), stepLabelIcon));
-            IconBinder.Bind(addCounterToolStripMenuItem, IconSource.FromResource(typeof(ImageEditorForm), stepLabelIcon));
+            // The number of the next counter. Binding the same icon again does nothing, so this is cheap when the count didn't change
+            string counterIcon = SymbolBitmap.NumberPrefix + Math.Max(0, stepLabels).ToString(System.Globalization.CultureInfo.InvariantCulture);
+            EditorIcons.BindTool(btnStepLabel, counterIcon);
 
             FieldAggregator props = (FieldAggregator)_surface.FieldAggregator;
             // if a confirmable element is selected, we must disable most of the controls
@@ -2997,21 +2743,25 @@ namespace Greenshot.Editor.Forms
                 removeTransparencyToolStripMenuItem.Visible = Image.IsAlphaPixelFormat(_surface.Image.PixelFormat);
             }
 
-            // en/disablearrage controls depending on hierarchy of selected elements
-            bool actionAllowedForSelection = _surface.HasSelectedElements && !_controlsDisabledDueToConfirmable;
-            bool push = actionAllowedForSelection && _surface.CanPushSelectionDown();
-            bool pull = actionAllowedForSelection && _surface.CanPullSelectionUp();
-            arrangeToolStripMenuItem.Enabled = push || pull;
-            if (arrangeToolStripMenuItem.Enabled)
-            {
-                upToTopToolStripMenuItem.Enabled = pull;
-                upOneLevelToolStripMenuItem.Enabled = pull;
-                downToBottomToolStripMenuItem.Enabled = push;
-                downOneLevelToolStripMenuItem.Enabled = push;
-            }
+            UpdateElementButtons();
 
             // finally show/hide field controls depending on the fields of selected elements
             RefreshFieldControls();
+        }
+
+        /// <summary>
+        /// The buttons of the select tool, which depend on the selection and on what is above and below it
+        /// </summary>
+        private void UpdateElementButtons()
+        {
+            bool actionAllowedForSelection = _surface.HasSelectedElements && !_controlsDisabledDueToConfirmable;
+            bool push = actionAllowedForSelection && _surface.CanPushSelectionDown();
+            bool pull = actionAllowedForSelection && _surface.CanPullSelectionUp();
+            upToTopButton.Enabled = pull;
+            upOneLevelButton.Enabled = pull;
+            downToBottomButton.Enabled = push;
+            downOneLevelButton.Enabled = push;
+            saveElementsButton.Enabled = actionAllowedForSelection;
         }
 
 
@@ -3133,7 +2883,7 @@ namespace Greenshot.Editor.Forms
             _toolBarFieldFocused = false;
         }
 
-        private void SaveElementsToolStripMenuItemClick(object sender, EventArgs e)
+        private void SaveElementsButtonClick(object sender, EventArgs e)
         {
             string path = FileDialogs.PickFileToSave(Handle, "TypicalShot templates (*.gst)|*.gst", Path.GetFileName(OutputTemplates.PreviewFileName(_surface.CaptureDetails)));
             if (path != null)
@@ -3143,7 +2893,7 @@ namespace Greenshot.Editor.Forms
             }
         }
 
-        private void LoadElementsToolStripMenuItemClick(object sender, EventArgs e)
+        private void LoadElementsButtonClick(object sender, EventArgs e)
         {
             string path = FileDialogs.PickFileToOpen(Handle, "TypicalShot templates (*.gst)|*.gst");
             if (path != null)
@@ -3783,6 +3533,11 @@ namespace Greenshot.Editor.Forms
                 return;
             }
 
+            if (TryHandleFrameMessage(ref m))
+            {
+                return;
+            }
+
             if (!WndProcDefaults.TryHandleMessage(ref m))
             {
                 base.WndProc(ref m);
@@ -3874,39 +3629,20 @@ namespace Greenshot.Editor.Forms
             this.preferencesToolStripMenuItem.Text = Texts.Core.ContextmenuSettings;
             this.insert_window_toolstripmenuitem.Text = Texts.Editor.Insertwindow;
             this.obfuscateTextToolStripMenuItem.Text = Texts.Editor.ObfuscateText;
-            this.objectToolStripMenuItem.Text = Texts.Editor.Object;
-            this.addRectangleToolStripMenuItem.Text = Texts.Editor.Drawrectangle;
-            this.addEllipseToolStripMenuItem.Text = Texts.Editor.Drawellipse;
-            this.drawLineToolStripMenuItem.Text = Texts.Editor.Drawline;
-            this.drawArrowToolStripMenuItem.Text = Texts.Editor.Drawarrow;
-            this.drawFreehandToolStripMenuItem.Text = Texts.Editor.Drawfreehand;
-            this.addTextBoxToolStripMenuItem.Text = Texts.Editor.Drawtextbox;
-            this.addSpeechBubbleToolStripMenuItem.Text = Texts.Editor.Speechbubble;
-            this.addCounterToolStripMenuItem.Text = Texts.Editor.Counter;
             this.selectAllToolStripMenuItem.Text = Texts.Editor.Selectall;
             this.removeObjectToolStripMenuItem.Text = Texts.Editor.Deleteelement;
-            this.arrangeToolStripMenuItem.Text = Texts.Editor.Arrange;
-            this.upToTopToolStripMenuItem.Text = Texts.Editor.Uptotop;
-            this.upOneLevelToolStripMenuItem.Text = Texts.Editor.Uponelevel;
-            this.downOneLevelToolStripMenuItem.Text = Texts.Editor.Downonelevel;
-            this.downToBottomToolStripMenuItem.Text = Texts.Editor.Downtobottom;
-            this.saveElementsToolStripMenuItem.Text = Texts.Editor.SaveObjects;
-            this.loadElementsToolStripMenuItem.Text = Texts.Editor.LoadObjects;
-            this.recipesToolStripMenuItem.Text = Texts.Core.ContextmenuRecipes ?? "Recipes";
+            this.upToTopButton.Text = $"{Texts.Editor.Uptotop} (Home)";
+            this.upOneLevelButton.Text = $"{Texts.Editor.Uponelevel} (PgUp)";
+            this.downOneLevelButton.Text = $"{Texts.Editor.Downonelevel} (PgDn)";
+            this.downToBottomButton.Text = $"{Texts.Editor.Downtobottom} (End)";
+            this.saveElementsButton.Text = Texts.Editor.SaveObjects;
+            this.loadElementsButton.Text = Texts.Editor.LoadObjects;
             this.pluginToolStripMenuItem.Text = Texts.Settings.Plugins;
             this.helpToolStripMenuItem.Text = Texts.Core.ContextmenuHelp;
             this.helpToolStripMenuItem1.Text = Texts.Core.ContextmenuHelp;
             this.aboutToolStripMenuItem.Text = Texts.Core.ContextmenuAbout;
             this.btnSave.Text = Texts.Editor.Save;
             this.btnClipboard.Text = Texts.Editor.Copyimagetoclipboard;
-            this.btnPrint.Text = Texts.Editor.Print;
-            this.btnDelete.Text = Texts.Editor.Deleteelement;
-            this.btnCut.Text = Texts.Editor.Cuttoclipboard;
-            this.btnCopy.Text = Texts.Editor.Copytoclipboard;
-            this.btnPaste.Text = Texts.Editor.Pastefromclipboard;
-            this.btnSettings.Text = Texts.Core.ContextmenuSettings;
-            this.btnHelp.Text = Texts.Core.ContextmenuHelp;
-            this.obfuscateModeButton.Text = Texts.Editor.ObfuscateMode;
             this.pixelizeToolStripMenuItem.Text = Texts.Editor.ObfuscatePixelize;
             this.blurToolStripMenuItem.Text = Texts.Editor.ObfuscateBlur;
             this.btnCropDefault.Text = Texts.Editor.CropmodeDefault;
@@ -3924,7 +3660,6 @@ namespace Greenshot.Editor.Forms
             this.cutMarkTornMenuItem.Text = Texts.Editor.CutMarkTorn;
             // The button shows the picture of the selected style
             this.cutMarkStyleButton.SelectedTag = this.cutMarkStyleButton.SelectedTag;
-            this.highlightModeButton.Text = Texts.Editor.HighlightMode;
             this.textHighlightMenuItem.Text = Texts.Editor.HighlightText;
             this.areaHighlightMenuItem.Text = Texts.Editor.HighlightArea;
             this.grayscaleHighlightMenuItem.Text = Texts.Editor.HighlightGrayscale;
@@ -3932,22 +3667,14 @@ namespace Greenshot.Editor.Forms
             this.btnFillColor.Text = Texts.Editor.Backcolor;
             this.btnLineColor.Text = Texts.Editor.Forecolor;
             this.counterLabel.Text = Texts.Editor.CounterStartvalue;
-            this.lineThicknessLabel.Text = Texts.Editor.Thickness;
             this.toothHeightLabel.Text = Texts.Editor.TornedgeToothsize;
             this.toothRangeLabel.Text = Texts.Editor.CutMarkToothRange;
-            this.fontSizeLabel.Text = Texts.Editor.Fontsize;
             this.fontBoldButton.Text = Texts.Editor.Bold;
             this.fontItalicButton.Text = Texts.Editor.Italic;
-            this.textVerticalAlignmentButton.Text = Texts.Editor.AlignVertical;
-            this.alignTopToolStripMenuItem.Text = Texts.Editor.AlignTop;
-            this.alignMiddleToolStripMenuItem.Text = Texts.Editor.AlignMiddle;
-            this.alignBottomToolStripMenuItem.Text = Texts.Editor.AlignBottom;
             this.blurRadiusLabel.Text = Texts.Editor.BlurRadius;
             this.brightnessLabel.Text = Texts.Editor.Brightness;
             this.magnificationFactorLabel.Text = Texts.Editor.MagnificationFactor;
             this.pixelSizeLabel.Text = Texts.Editor.PixelSize;
-            this.arrowHeadsLabel.Text = Texts.Editor.Arrowheads;
-            this.arrowHeadsDropDownButton.Text = Texts.Editor.Arrowheads;
             this.arrowHeadStartMenuItem.Text = Texts.Editor.ArrowheadsStart;
             this.arrowHeadEndMenuItem.Text = Texts.Editor.ArrowheadsEnd;
             this.arrowHeadBothMenuItem.Text = Texts.Editor.ArrowheadsBoth;
@@ -3960,10 +3687,6 @@ namespace Greenshot.Editor.Forms
             this.closeToolStripMenuItem.Text = Texts.Editor.Close;
             this.copyPathMenuItem.Text = Texts.Editor.Copypathtoclipboard;
             this.openDirectoryMenuItem.Text = Texts.Editor.Opendirinexplorer;
-            this.textHorizontalAlignmentButton.Text = Texts.Editor.AlignHorizontal;
-            this.alignLeftToolStripMenuItem.Text = Texts.Editor.AlignLeft;
-            this.alignCenterToolStripMenuItem.Text = Texts.Editor.AlignCenter;
-            this.alignRightToolStripMenuItem.Text = Texts.Editor.AlignRight;
             this.closeTabToolStripMenuItem.Text = Texts.Editor.CloseTab;
             tabStrip.NewTabText = Texts.Editor.NewImage;
             tabStrip.AccessibleName = Texts.Editor.TabList;
@@ -3975,14 +3698,13 @@ namespace Greenshot.Editor.Forms
 
             // The fields of the tool bars are named by their labels, which a screen reader doesn't connect to them
             NameByLabel(counterUpDown, counterLabel);
-            NameByLabel(lineThicknessUpDown, lineThicknessLabel);
             NameByLabel(toothHeightUpDown, toothHeightLabel);
             NameByLabel(toothRangeUpDown, toothRangeLabel);
-            NameByLabel(fontSizeUpDown, fontSizeLabel);
             NameByLabel(blurRadiusUpDown, blurRadiusLabel);
             NameByLabel(brightnessUpDown, brightnessLabel);
             NameByLabel(magnificationFactorUpDown, magnificationFactorLabel);
             NameByLabel(pixelSizeUpDown, pixelSizeLabel);
+            ApplyLayoutLanguage();
             this.fontFamilyComboBox.Control.AccessibleName = Texts.Editor.FontFamily;
             this.btnFillColor.AccessibleDescription = ColorDescription.Describe(this.btnFillColor.SelectedColor);
             this.btnLineColor.AccessibleDescription = ColorDescription.Describe(this.btnLineColor.SelectedColor);
@@ -4001,25 +3723,47 @@ namespace Greenshot.Editor.Forms
             field.Control.AccessibleName = label.Text;
         }
 
-        /// <summary>
-        /// Populates the 'Recipes' top-level menu with all registered EditorTrigger entries.
-        /// </summary>
-        private void UpdateRecipesMenu()
-        {
-            if (IsDisposed || Disposing || recipesToolStripMenuItem == null) return;
+        // Of the Plugins menu, with the separator in front of them
+        private readonly List<ToolStripItem> _recipeMenuItems = new();
 
-            recipesToolStripMenuItem.DropDownItems.Clear();
+        /// <summary>
+        /// The recipes for the editor, with the manager and the editor of the recipes, are the last part of the Plugins menu
+        /// </summary>
+        private void UpdateRecipeMenuItems()
+        {
+            if (IsDisposed || Disposing) return;
+
+            foreach (var item in _recipeMenuItems)
+            {
+                pluginToolStripMenuItem.DropDownItems.Remove(item);
+                item.Dispose();
+            }
+
+            _recipeMenuItems.Clear();
+            _recipeMenuItems.AddRange(CreateRecipeMenuItems());
+            if (_recipeMenuItems.Count > 0 && pluginToolStripMenuItem.DropDownItems.Count > 0)
+            {
+                _recipeMenuItems.Insert(0, new ToolStripSeparator());
+            }
+
+            pluginToolStripMenuItem.DropDownItems.AddRange(_recipeMenuItems.ToArray());
+            UpdatePluginMenuVisibility();
+        }
+
+        private void UpdatePluginMenuVisibility() => pluginToolStripMenuItem.Visible = pluginToolStripMenuItem.DropDownItems.Count > 0;
+
+        private List<ToolStripItem> CreateRecipeMenuItems()
+        {
+            var items = new List<ToolStripItem>();
 
             var triggerManager = SimpleServiceProvider.Current.GetInstance<ITriggerManager>(isOptional: true);
             var recipeManager = SimpleServiceProvider.Current.GetInstance<IRecipeManager>(isOptional: true);
 
             if (triggerManager == null || recipeManager == null)
             {
-                recipesToolStripMenuItem.Visible = false;
-                return;
+                return items;
             }
 
-            int count = 0;
             var editorTriggers = triggerManager.GetEditorTriggers();
             var menuGroups = new Dictionary<string, ToolStripMenuItem>(StringComparer.OrdinalIgnoreCase);
             if (editorTriggers != null)
@@ -4044,17 +3788,16 @@ namespace Greenshot.Editor.Forms
                         ? trigger.MenuItemText
                         : (!string.IsNullOrWhiteSpace(trigger.Name) ? trigger.Name : entry.Recipe.Name);
 
-                    ToolStripItemCollection parentItems = recipesToolStripMenuItem.DropDownItems;
+                    ToolStripMenuItem parent = null;
                     string group = entry.Group;
                     if (!string.Equals(group, "Recipes", StringComparison.OrdinalIgnoreCase))
                     {
-                        if (!menuGroups.TryGetValue(group, out var groupItem))
+                        if (!menuGroups.TryGetValue(group, out parent))
                         {
-                            groupItem = new ToolStripMenuItem(group);
-                            menuGroups.Add(group, groupItem);
-                            recipesToolStripMenuItem.DropDownItems.Add(groupItem);
+                            parent = new ToolStripMenuItem(group);
+                            menuGroups.Add(group, parent);
+                            items.Add(parent);
                         }
-                        parentItems = groupItem.DropDownItems;
                     }
 
                     var item = new ToolStripMenuItem(menuText);
@@ -4063,37 +3806,36 @@ namespace Greenshot.Editor.Forms
                         trigger.Fire(SelectedTab);
                     };
 
-                    parentItems.Add(item);
-                    count++;
+                    if (parent == null)
+                    {
+                        items.Add(item);
+                    }
+                    else
+                    {
+                        parent.DropDownItems.Add(item);
+                    }
                 }
             }
 
             var editorService = SimpleServiceProvider.Current.GetInstance<IRecipeEditorService>(isOptional: true);
             if (editorService != null)
             {
-                if (count > 0)
-                {
-                    recipesToolStripMenuItem.DropDownItems.Add(new ToolStripSeparator());
-                }
-
                 var managerItem = new ToolStripMenuItem(Texts.Core.ContextmenuManagerecipes ?? "Recipe Manager...");
                 managerItem.Click += (s, ev) =>
                 {
                     editorService.OpenRecipeManager();
                 };
-                recipesToolStripMenuItem.DropDownItems.Add(managerItem);
+                items.Add(managerItem);
 
                 var editorItem = new ToolStripMenuItem(Texts.Core.ContextmenuRecipeeditor ?? "Recipe Editor...");
                 editorItem.Click += (s, ev) =>
                 {
                     editorService.OpenEditor();
                 };
-                recipesToolStripMenuItem.DropDownItems.Add(editorItem);
-
-                count += 2;
+                items.Add(editorItem);
             }
 
-            recipesToolStripMenuItem.Visible = count > 0;
+            return items;
         }
     }
 }

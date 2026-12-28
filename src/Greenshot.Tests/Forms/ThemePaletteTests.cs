@@ -94,6 +94,27 @@ namespace Greenshot.Tests.Forms
             Assert.True(Contrast(palette.DangerForegroundBrush, palette.DangerPressedBrush) >= 4.5, "text on a pressed danger button");
         }
 
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void TextColors_HaveReadableContrast(bool isDarkTheme)
+        {
+            var palette = isDarkTheme ? ThemePalette.Dark : ThemePalette.Light;
+
+            foreach (var background in new[] { palette.BackgroundBrush, palette.CardBackground, palette.GroupBoxBrush, palette.TitleBarBrush, palette.TintBrush })
+            {
+                Assert.True(Contrast(palette.ForegroundBrush, background) >= 4.5, $"text on {background.Color}");
+                Assert.True(Contrast(palette.AccentBrush, background) >= 3, $"an accent icon on {background.Color}");
+            }
+
+            foreach (var background in new[] { palette.BackgroundBrush, palette.CardBackground, palette.GroupBoxBrush, palette.TitleBarBrush })
+            {
+                Assert.True(Contrast(palette.MutedBrush, background) >= 4.5, $"muted text on {background.Color}");
+            }
+
+            Assert.True(Contrast(palette.AccentForegroundBrush, palette.AccentBrush) >= 4.5, "text on an accent button");
+        }
+
         [Fact]
         public void CreateHighContrast_ShowsStatusInTheSystemColors()
         {

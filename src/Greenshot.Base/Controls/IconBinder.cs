@@ -108,6 +108,11 @@ namespace Greenshot.Base.Controls
         }
 
         /// <summary>
+        /// The icon the item is bound to, null when it isn't bound
+        /// </summary>
+        public static IconSource GetSource(ToolStripItem item) => item != null && Bindings.TryGetValue(item, out var binding) ? binding.Source : null;
+
+        /// <summary>
         /// Show the same icon as another item (e.g. a drop down button which shows the selected item), each item gets its own copy.
         /// </summary>
         /// <param name="target">ToolStripItem which gets the icon</param>

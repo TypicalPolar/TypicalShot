@@ -6,17 +6,22 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/SettingsStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <StackPanel Margin="8">
-        <TextBlock Text="{wpf:Text RapidOcr.Models}" Margin="0,0,0,6"/>
-        <RadioButton x:Name="AccurateButton" GroupName="Models" Content="{wpf:Text RapidOcr.ModelsAccurate}"
-                     Style="{StaticResource DefaultRadioButtonStyle}" Margin="0,0,0,6"/>
-        <RadioButton x:Name="FastButton" GroupName="Models" Content="{wpf:Text RapidOcr.ModelsFast}"
-                     Style="{StaticResource DefaultRadioButtonStyle}" Margin="0,0,0,12"/>
-        <CheckBox IsChecked="{Binding KeepModelsLoaded}"
-                  Content="{wpf:Text RapidOcr.KeepModelsLoaded}"/>
+    <StackPanel>
+        <GroupBox Header="{wpf:Text RapidOcr.Models}">
+            <StackPanel Margin="0,8">
+                <RadioButton x:Name="AccurateButton" GroupName="Models" Content="{wpf:Text RapidOcr.ModelsAccurate}"
+                             Style="{StaticResource DefaultRadioButtonStyle}" Margin="0,4"/>
+                <RadioButton x:Name="FastButton" GroupName="Models" Content="{wpf:Text RapidOcr.ModelsFast}"
+                             Style="{StaticResource DefaultRadioButtonStyle}" Margin="0,4"/>
+            </StackPanel>
+        </GroupBox>
+        <GroupBox>
+            <CheckBox IsChecked="{Binding KeepModelsLoaded}" Content="{wpf:Text RapidOcr.KeepModelsLoaded}"/>
+        </GroupBox>
     </StackPanel>
 </UserControl>

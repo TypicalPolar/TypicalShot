@@ -48,6 +48,9 @@ namespace Greenshot.Base.Wpf
         // DWMNCRP_USEWINDOWSTYLE
         private const uint NcRenderingPolicyUseWindowStyle = 0;
 
+        // DWMWA_COLOR_DEFAULT
+        private const uint DefaultCaptionColor = 0xFFFFFFFF;
+
         private const WindowPos RedrawFrame = WindowPos.SWP_FRAMECHANGED | WindowPos.SWP_NOMOVE | WindowPos.SWP_NOSIZE | WindowPos.SWP_NOZORDER |
                                               WindowPos.SWP_NOACTIVATE | WindowPos.SWP_NOOWNERZORDER;
 
@@ -280,6 +283,21 @@ namespace Greenshot.Base.Wpf
             ApplyTheme(handle);
         }
 
+        /// <summary>
+        /// Windows 11 draws the title bar in the color of TypicalShot's own title bar (as COLORREF: 0x00BBGGRR). A window with its own
+        /// light theme (the editor) and high contrast keep the color of Windows.
+        /// </summary>
+        private static uint CaptionColor(bool isDark, bool hasOwnTheme)
+        {
+            if (ThemeManager.Instance.IsHighContrast || hasOwnTheme && !isDark)
+            {
+                return DefaultCaptionColor;
+            }
+
+            var color = (isDark ? ThemePalette.Dark : ThemePalette.Light).TitleBarBrush.Color;
+            return (uint)(color.R | color.G << 8 | color.B << 16);
+        }
+
         private static void ApplyTheme(IntPtr handle, bool redrawFrame = false)
         {
             if (handle == IntPtr.Zero)
@@ -294,6 +312,12 @@ namespace Greenshot.Base.Wpf
                 if (DwmApi.DwmSetWindowAttribute(handle, DwmWindowAttributes.UseImmersiveDarkMode, ref useDarkMode, sizeof(uint)).Failed())
                 {
                     DwmApi.DwmSetWindowAttribute(handle, UseImmersiveDarkModeBefore20H1, ref useDarkMode, sizeof(uint));
+                }
+
+                if (HasRoundedCorners)
+                {
+                    uint captionColor = CaptionColor(isDark, ownDecision != null);
+                    DwmApi.DwmSetWindowAttribute(handle, DwmWindowAttributes.CaptionColor, ref captionColor, sizeof(uint));
                 }
 
                 if (redrawFrame && !HasRoundedCorners && User32Api.IsWindowVisible(handle))

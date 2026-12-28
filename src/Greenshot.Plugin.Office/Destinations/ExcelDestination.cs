@@ -50,7 +50,7 @@ namespace Greenshot.Plugin.Office.Destinations
         public override string Designation => "Excel";
 
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(_workbookName ?? "Microsoft Excel", 5,
-            IconKeyFor(ExePath, !string.IsNullOrEmpty(_workbookName) ? IconWorkbook : IconApplication), hasDynamicDestinations: _workbookName == null);
+            DestinationIcons.Symbol("FileExcelFilled"), hasDynamicDestinations: _workbookName == null);
 
         public override bool IsAvailableFor(ICaptureDetails metadata) => base.IsAvailableFor(metadata) && ExePath != null;
 

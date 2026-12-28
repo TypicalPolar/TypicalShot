@@ -34,6 +34,9 @@ public interface IT3CodeConfiguration : IIniSection
     [Description("The thread (or the project, for a new thread) the last capture was added to, it is selected the next time")]
     string LastTarget { get; set; }
 
+    [Description("The thread the last image was added to. 'Send to T3 Code as image, last thread' uses it without asking")]
+    string LastImageThread { get; set; }
+
     [Description("Also list the settled threads")]
     [DefaultValue(false)]
     bool ShowSettled { get; set; }

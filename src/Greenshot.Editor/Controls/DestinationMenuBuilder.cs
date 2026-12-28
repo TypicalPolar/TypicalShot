@@ -75,6 +75,13 @@ namespace Greenshot.Editor.Controls
                 return;
             }
 
+            // TypicalShot's own icons look like the others of the editor, those of programs and services keep their colors
+            if (Greenshot.Base.Core.DestinationIcons.SymbolOf(iconKey) is { } symbol)
+            {
+                EditorIcons.Bind(item, symbol);
+                return;
+            }
+
             IconBinder.Bind(item, IconSource.FromKey(iconKey));
         }
 
@@ -108,7 +115,21 @@ namespace Greenshot.Editor.Controls
                 // so they are usually in place before the user reaches the item. Until then a placeholder shows that there is more.
                 var placeholder = new ToolStripMenuItem("…") { Enabled = false };
                 menuItem.DropDownItems.Add(placeholder);
-                AddDynamicDestinationsAsync(menuItem, destination, captureDetails, onClick).FireAndLog($"Dynamic destinations of {destination.Designation}", Log);
+                void LoadDynamics() => AddDynamicDestinationsAsync(menuItem, destination, captureDetails, onClick).FireAndLog($"Dynamic destinations of {destination.Designation}", Log);
+                if (descriptor.LoadDynamicsWhenOpened)
+                {
+                    void OnOpening(object sender, EventArgs args)
+                    {
+                        menuItem.DropDownOpening -= OnOpening;
+                        LoadDynamics();
+                    }
+
+                    menuItem.DropDownOpening += OnOpening;
+                }
+                else
+                {
+                    LoadDynamics();
+                }
             }
 
             return menuItem;

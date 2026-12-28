@@ -22,6 +22,7 @@
 using System;
 using System.Drawing;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Runtime.ExceptionServices;
 using System.Threading;
@@ -34,7 +35,7 @@ using Xunit;
 namespace Greenshot.Tests.Editor
 {
     /// <summary>
-    /// The properties bar only takes a row of the editor window when there is something to show in it
+    /// The properties bar keeps its row of the editor window with the select tool, so the canvas doesn't move
     /// </summary>
     public class PropertiesBarVisibilityTests
     {
@@ -86,33 +87,101 @@ namespace Greenshot.Tests.Editor
         }
 
         [Fact]
-        public void NothingToShow_TheRowIsGone_AToolBringsItBackInItsPlace()
+        public void SelectTool_HasItsButtonsInTheBar_TheCanvasDoesntMoveWithAnotherTool()
         {
             WithEditor((editor, surface) =>
             {
                 var bar = Get<ToolStrip>(editor, "propertiesToolStrip");
-                var destinations = Get<ToolStrip>(editor, "destinationsToolStrip");
-                var content = Get<ToolStripContainer>(editor, "topToolStripContainer").ContentPanel;
-                Assert.False(bar.Visible);
-                Assert.InRange(content.Top - destinations.Bottom, 0, 5);
+                Assert.True(bar.Visible);
+                Assert.Equal(0, bar.Top);
+                AssertElementButtons(editor, true);
+                var location = surface.PointToScreen(Point.Empty);
                 SavePreview(editor, "select");
 
-                for (int i = 0; i < 3; i++)
+                foreach (string tool in new[] { "btnRect", "btnText", "btnCrop" })
                 {
-                    Get<ToolStripButton>(editor, "btnRect").PerformClick();
+                    Get<ToolStripButton>(editor, tool).PerformClick();
                     Application.DoEvents();
                     Assert.True(bar.Visible);
-                    Assert.True(bar.Top >= destinations.Bottom, $"{i}: menu {Get<ToolStrip>(editor, "menuStrip1").Bounds}, destinations {destinations.Bounds}, bar {bar.Bounds}");
-                    Assert.InRange(content.Top - bar.Bottom, 0, 5);
-                    SavePreview(editor, "rectangle");
+                    AssertElementButtons(editor, false);
+                    Assert.Equal(location, surface.PointToScreen(Point.Empty));
+                    SavePreview(editor, tool);
+                    // The tools wait until a crop is confirmed or cancelled
+                    if (tool == "btnCrop")
+                    {
+                        Get<ToolStripButton>(editor, "btnCancel").PerformClick();
+                        Application.DoEvents();
+                    }
 
                     Get<ToolStripButton>(editor, "btnCursor").PerformClick();
                     Application.DoEvents();
-                    Assert.False(bar.Visible);
-                    Assert.InRange(content.Top - destinations.Bottom, 0, 5);
+                    Assert.True(bar.Visible);
+                    AssertElementButtons(editor, true);
+                    Assert.Equal(location, surface.PointToScreen(Point.Empty));
                 }
             });
         }
+
+        [Fact]
+        public void ElementButtons_AreEnabledWhenTheyCanDoSomething()
+        {
+            WithEditor((editor, surface) =>
+            {
+                bool IsEnabled(string name) => Get<ToolStripButton>(editor, name).Enabled;
+                AssertEnabled(false, false, false);
+
+                var bottom = new RectangleContainer(surface) { Left = 50, Top = 50, Width = 100, Height = 80 };
+                var top = new RectangleContainer(surface) { Left = 90, Top = 90, Width = 100, Height = 80 };
+                surface.AddElement(bottom, false);
+                surface.AddElement(top, false);
+                surface.SelectElement(bottom);
+                Application.DoEvents();
+                AssertEnabled(true, false, true);
+
+                Get<ToolStripButton>(editor, "upToTopButton").PerformClick();
+                Application.DoEvents();
+                Assert.Same(bottom, surface.Elements[surface.Elements.Count - 1]);
+                AssertEnabled(false, true, true);
+
+                Get<ToolStripButton>(editor, "downOneLevelButton").PerformClick();
+                Application.DoEvents();
+                Assert.Same(top, surface.Elements[surface.Elements.Count - 1]);
+                AssertEnabled(true, false, true);
+
+                surface.DeselectAllElements();
+                Application.DoEvents();
+                AssertEnabled(false, false, false);
+
+                void AssertEnabled(bool up, bool down, bool save)
+                {
+                    Assert.Equal((up, up, down, down, save, true), (IsEnabled("upToTopButton"), IsEnabled("upOneLevelButton"), IsEnabled("downOneLevelButton"),
+                        IsEnabled("downToBottomButton"), IsEnabled("saveElementsButton"), IsEnabled("loadElementsButton")));
+                }
+            });
+        }
+
+        [Fact]
+        public void EditMenu_HasSelectAllAndDelete()
+        {
+            WithEditor((editor, surface) =>
+            {
+                var items = Get<ToolStripMenuItem>(editor, "editToolStripMenuItem").DropDownItems;
+                Assert.Contains(Get<ToolStripMenuItem>(editor, "selectAllToolStripMenuItem"), items.Cast<ToolStripItem>());
+                Assert.Contains(Get<ToolStripMenuItem>(editor, "removeObjectToolStripMenuItem"), items.Cast<ToolStripItem>());
+                surface.AddElement(new RectangleContainer(surface) { Left = 50, Top = 50, Width = 100, Height = 80 }, false);
+                surface.AddElement(new RectangleContainer(surface) { Left = 90, Top = 90, Width = 100, Height = 80 }, false);
+
+                Get<ToolStripMenuItem>(editor, "selectAllToolStripMenuItem").PerformClick();
+                Application.DoEvents();
+                Assert.Equal(2, surface.SelectedElements.Count);
+                Get<ToolStripMenuItem>(editor, "removeObjectToolStripMenuItem").PerformClick();
+                Assert.Empty(surface.Elements);
+            });
+        }
+
+        private static void AssertElementButtons(ImageEditorForm editor, bool available) => Assert.All(
+            new[] { "upToTopButton", "upOneLevelButton", "downOneLevelButton", "downToBottomButton", "saveElementsButton", "loadElementsButton" },
+            name => Assert.Equal(available, Get<ToolStripButton>(editor, name).Available));
 
         [Fact]
         public void ElementWithProperties_TheRowStays_SoTheCanvasDoesntMoveWhileSelecting()
@@ -135,21 +204,8 @@ namespace Greenshot.Tests.Editor
                 surface.RemoveElement(rectangle, false);
                 surface.OnElementsChanged();
                 Application.DoEvents();
-                Assert.False(bar.Visible);
-            });
-        }
-
-        /// <summary>
-        /// The captured mouse pointer is an icon: it has nothing to show in the bar
-        /// </summary>
-        [Fact]
-        public void CapturedMousePointer_DoesntKeepTheRow()
-        {
-            WithEditor((editor, surface) =>
-            {
-                surface.SelectElement(surface.AddIconContainer(SystemIcons.Information, 10, 10));
-                Application.DoEvents();
-                Assert.False(Get<ToolStrip>(editor, "propertiesToolStrip").Visible);
+                Assert.True(bar.Visible);
+                Assert.Equal(location, surface.PointToScreen(Point.Empty));
             });
         }
 

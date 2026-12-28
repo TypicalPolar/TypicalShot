@@ -101,48 +101,26 @@ namespace Greenshot.Editor.Forms
 			this.toolStripSeparator5 = new System.Windows.Forms.ToolStripSeparator();
 			this.insert_window_toolstripmenuitem = new ToolStripMenuItem();
 			this.obfuscateTextToolStripMenuItem = new ToolStripMenuItem();
-			this.objectToolStripMenuItem = new ToolStripMenuItem();
-			this.addRectangleToolStripMenuItem = new ToolStripMenuItem();
-			this.addEllipseToolStripMenuItem = new ToolStripMenuItem();
-			this.drawLineToolStripMenuItem = new ToolStripMenuItem();
-			this.drawArrowToolStripMenuItem = new ToolStripMenuItem();
-			this.drawFreehandToolStripMenuItem = new ToolStripMenuItem();
-			this.addTextBoxToolStripMenuItem = new ToolStripMenuItem();
-			this.addSpeechBubbleToolStripMenuItem = new ToolStripMenuItem();
-			this.addCounterToolStripMenuItem = new ToolStripMenuItem();
 			this.toolStripSeparator8 = new System.Windows.Forms.ToolStripSeparator();
 			this.selectAllToolStripMenuItem = new ToolStripMenuItem();
 			this.removeObjectToolStripMenuItem = new ToolStripMenuItem();
 			this.toolStripSeparator7 = new System.Windows.Forms.ToolStripSeparator();
-			this.arrangeToolStripMenuItem = new ToolStripMenuItem();
-			this.upToTopToolStripMenuItem = new ToolStripMenuItem();
-			this.upOneLevelToolStripMenuItem = new ToolStripMenuItem();
-			this.downOneLevelToolStripMenuItem = new ToolStripMenuItem();
-			this.downToBottomToolStripMenuItem = new ToolStripMenuItem();
-			this.saveElementsToolStripMenuItem = new ToolStripMenuItem();
-			this.loadElementsToolStripMenuItem = new ToolStripMenuItem();
-			this.recipesToolStripMenuItem = new ToolStripMenuItem();
+			this.upToTopButton = new ToolStripButton();
+			this.upOneLevelButton = new ToolStripButton();
+			this.downOneLevelButton = new ToolStripButton();
+			this.downToBottomButton = new ToolStripButton();
+			this.saveElementsButton = new ToolStripButton();
+			this.loadElementsButton = new ToolStripButton();
 			this.pluginToolStripMenuItem = new ToolStripMenuItem();
 			this.helpToolStripMenuItem = new ToolStripMenuItem();
 			this.helpToolStripMenuItem1 = new ToolStripMenuItem();
 			this.aboutToolStripMenuItem = new ToolStripMenuItem();
 			this.destinationsToolStrip = new ToolStripEx();
-			this.btnSave = new ToolStripButton();
+			this.btnSave = new ToolStripAccentButton();
 			this.btnClipboard = new ToolStripButton();
-			this.btnPrint = new ToolStripButton();
-			this.toolStripSeparator2 = new System.Windows.Forms.ToolStripSeparator();
-			this.btnDelete = new ToolStripButton();
-			this.toolStripSeparator3 = new System.Windows.Forms.ToolStripSeparator();
-			this.btnCut = new ToolStripButton();
-			this.btnCopy = new ToolStripButton();
-			this.btnPaste = new ToolStripButton();
 			this.btnUndo = new ToolStripButton();
 			this.btnRedo = new ToolStripButton();
 			this.toolStripSeparator6 = new System.Windows.Forms.ToolStripSeparator();
-			this.btnSettings = new ToolStripButton();
-			this.toolStripSeparator11 = new System.Windows.Forms.ToolStripSeparator();
-			this.toolStripSeparator16 = new System.Windows.Forms.ToolStripSeparator();
-			this.btnHelp = new ToolStripButton();
 			this.propertiesToolStrip = new ToolStripEx();
 			this.obfuscateModeButton = new BindableToolStripDropDownButton();
 			this.btnCropDefault = new ToolStripButton();
@@ -169,19 +147,16 @@ namespace Greenshot.Editor.Forms
 			this.magnifyMenuItem = new ToolStripMenuItem();
 			this.btnFillColor = new ToolStripColorButton();
 			this.btnLineColor = new ToolStripColorButton();
-			this.lineThicknessLabel = new ToolStripLabel();
+			this.lineThicknessButton = new ToolStripDropDownButton();
 			this.lineThicknessUpDown = new ToolStripNumericUpDown();
+			this.textAlignmentButton = new ToolStripAlignmentButton();
+			this.toolStripSeparator17 = new System.Windows.Forms.ToolStripSeparator();
 			this.counterLabel = new ToolStripLabel();
 			this.counterUpDown = new ToolStripNumericUpDown();
 			this.fontFamilyComboBox = new FontFamilyComboBox();
-			this.fontSizeLabel = new ToolStripLabel();
 			this.fontSizeUpDown = new ToolStripNumericUpDown();
 			this.fontBoldButton = new BindableToolStripButton();
 			this.fontItalicButton = new BindableToolStripButton();
-			this.textVerticalAlignmentButton = new BindableToolStripDropDownButton();
-			this.alignTopToolStripMenuItem = new ToolStripMenuItem();
-			this.alignMiddleToolStripMenuItem = new ToolStripMenuItem();
-			this.alignBottomToolStripMenuItem = new ToolStripMenuItem();
 			this.blurRadiusLabel = new ToolStripLabel();
 			this.blurRadiusUpDown = new ToolStripNumericUpDown();
 			this.brightnessLabel = new ToolStripLabel();
@@ -190,7 +165,6 @@ namespace Greenshot.Editor.Forms
 			this.magnificationFactorUpDown = new ToolStripNumericUpDown();
 			this.pixelSizeLabel = new ToolStripLabel();
 			this.pixelSizeUpDown = new ToolStripNumericUpDown();
-			this.arrowHeadsLabel = new ToolStripLabel();
 			this.arrowHeadsDropDownButton = new BindableToolStripDropDownButton();
 			this.arrowHeadStartMenuItem = new ToolStripMenuItem();
 			this.arrowHeadEndMenuItem = new ToolStripMenuItem();
@@ -211,10 +185,6 @@ namespace Greenshot.Editor.Forms
             this.fileSavedStatusContextMenu = new System.Windows.Forms.ContextMenuStrip(this.components);
 			this.copyPathMenuItem = new ToolStripMenuItem();
 			this.openDirectoryMenuItem = new ToolStripMenuItem();
-			this.textHorizontalAlignmentButton = new BindableToolStripDropDownButton();
-			this.alignLeftToolStripMenuItem = new ToolStripMenuItem();
-			this.alignCenterToolStripMenuItem = new ToolStripMenuItem();
-			this.alignRightToolStripMenuItem = new ToolStripMenuItem();
 			this.zoomMenuStrip = new System.Windows.Forms.ContextMenuStrip(this.components);
 			this.zoomInMenuItem = new ToolStripMenuItem();
 			this.zoomOutMenuItem = new ToolStripMenuItem();
@@ -233,7 +203,6 @@ namespace Greenshot.Editor.Forms
 			this.zoom400MenuItem = new ToolStripMenuItem();
 			this.zoom600MenuItem = new ToolStripMenuItem();
 			this.zoomStatusDropDownBtn = new ToolStripDropDownButton();
-			this.zoomMainMenuItem = new ToolStripMenuItem();
 			this.statusStripSpacer = new System.Windows.Forms.ToolStripStatusLabel();
 			this.topToolStripContainer.BottomToolStripPanel.SuspendLayout();
 			this.topToolStripContainer.ContentPanel.SuspendLayout();
@@ -266,15 +235,12 @@ namespace Greenshot.Editor.Forms
 			this.topToolStripContainer.ContentPanel.Controls.Add(this.tabStrip);
 			this.topToolStripContainer.ContentPanel.Size = new System.Drawing.Size(761, 385);
 			this.topToolStripContainer.Dock = System.Windows.Forms.DockStyle.Fill;
-			this.topToolStripContainer.LeftToolStripPanel.Join(this.toolsToolStrip,0);
 			this.topToolStripContainer.Location = new System.Drawing.Point(0, 0);
 			this.topToolStripContainer.Name = "toolStripContainer1";
 			this.topToolStripContainer.Size = new System.Drawing.Size(785, 485);
 			this.topToolStripContainer.TabIndex = 2;
 			this.topToolStripContainer.Text = "toolStripContainer1";
-			this.topToolStripContainer.TopToolStripPanel.Join(this.menuStrip1,0);
-			this.topToolStripContainer.TopToolStripPanel.Join(this.destinationsToolStrip, 1);
-			this.topToolStripContainer.TopToolStripPanel.Join(this.propertiesToolStrip, 2);
+			this.topToolStripContainer.TopToolStripPanel.Join(this.propertiesToolStrip, 0);
 			// 
 			// statusStrip1
 			// 
@@ -564,10 +530,7 @@ namespace Greenshot.Editor.Forms
 			this.menuStrip1.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
 									this.fileStripMenuItem,
 									this.editToolStripMenuItem,
-									this.objectToolStripMenuItem,
-									this.recipesToolStripMenuItem,
 									this.pluginToolStripMenuItem,
-									this.zoomMainMenuItem,
 									this.helpToolStripMenuItem});
 			this.menuStrip1.Name = "menuStrip1";
 			this.menuStrip1.BackColor = System.Drawing.SystemColors.Control;
@@ -593,6 +556,8 @@ namespace Greenshot.Editor.Forms
 									this.pasteToolStripMenuItem,
 									this.toolStripSeparator4,
 									this.duplicateToolStripMenuItem,
+									this.selectAllToolStripMenuItem,
+									this.removeObjectToolStripMenuItem,
 									this.toolStripSeparator12,
 									this.preferencesToolStripMenuItem,
 									this.toolStripSeparator5,
@@ -677,68 +642,6 @@ namespace Greenshot.Editor.Forms
 			this.obfuscateTextToolStripMenuItem.Name = "obfuscateTextToolStripMenuItem";
 			this.obfuscateTextToolStripMenuItem.Click += new System.EventHandler(this.ObfuscateTextToolStripMenuItemClick);
 			// 
-			// objectToolStripMenuItem
-			// 
-			this.objectToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-									this.addRectangleToolStripMenuItem,
-									this.addEllipseToolStripMenuItem,
-									this.drawLineToolStripMenuItem,
-									this.drawArrowToolStripMenuItem,
-									this.drawFreehandToolStripMenuItem,
-									this.addTextBoxToolStripMenuItem,
-									this.addSpeechBubbleToolStripMenuItem,
-									this.addCounterToolStripMenuItem,
-									this.toolStripSeparator8,
-									this.selectAllToolStripMenuItem,
-									this.removeObjectToolStripMenuItem,
-									this.toolStripSeparator7,
-									this.arrangeToolStripMenuItem,
-									this.saveElementsToolStripMenuItem,
-									this.loadElementsToolStripMenuItem});
-			this.objectToolStripMenuItem.Name = "objectToolStripMenuItem";
-			this.objectToolStripMenuItem.Size = new System.Drawing.Size(54, 20);
-			this.objectToolStripMenuItem.Text = "Object";
-			// 
-			// addRectangleToolStripMenuItem
-			// 
-			this.addRectangleToolStripMenuItem.Name = "addRectangleToolStripMenuItem";
-			this.addRectangleToolStripMenuItem.Click += new System.EventHandler(this.AddRectangleToolStripMenuItemClick);
-			// 
-			// addEllipseToolStripMenuItem
-			// 
-			this.addEllipseToolStripMenuItem.Name = "addEllipseToolStripMenuItem";
-			this.addEllipseToolStripMenuItem.Click += new System.EventHandler(this.AddEllipseToolStripMenuItemClick);
-			// 
-			// drawLineToolStripMenuItem
-			// 
-			this.drawLineToolStripMenuItem.Name = "drawLineToolStripMenuItem";
-			this.drawLineToolStripMenuItem.Click += new System.EventHandler(this.DrawLineToolStripMenuItemClick);
-			// 
-			// drawArrowToolStripMenuItem
-			// 
-			this.drawArrowToolStripMenuItem.Name = "drawArrowToolStripMenuItem";
-			this.drawArrowToolStripMenuItem.Click += new System.EventHandler(this.DrawArrowToolStripMenuItemClick);
-			// 
-			// drawFreehandToolStripMenuItem
-			// 
-			this.drawFreehandToolStripMenuItem.Name = "drawFreehandToolStripMenuItem";
-			this.drawFreehandToolStripMenuItem.Click += new System.EventHandler(this.DrawFreehandToolStripMenuItemClick);
-			// 
-			// addTextBoxToolStripMenuItem
-			// 
-			this.addTextBoxToolStripMenuItem.Name = "addTextBoxToolStripMenuItem";
-			this.addTextBoxToolStripMenuItem.Click += new System.EventHandler(this.AddTextBoxToolStripMenuItemClick);
-			// 
-			// addSpeechBubbleToolStripMenuItem
-			// 
-			this.addSpeechBubbleToolStripMenuItem.Name = "addSpeechBubbleToolStripMenuItem";
-			this.addSpeechBubbleToolStripMenuItem.Click += new System.EventHandler(this.AddSpeechBubbleToolStripMenuItemClick);
-			// 
-			// addCounterToolStripMenuItem
-			// 
-			this.addCounterToolStripMenuItem.Name = "addCounterToolStripMenuItem";
-			this.addCounterToolStripMenuItem.Click += new System.EventHandler(this.AddCounterToolStripMenuItemClick);
-			// 
 			// toolStripSeparator8
 			// 
 			this.toolStripSeparator8.Name = "toolStripSeparator8";
@@ -760,59 +663,45 @@ namespace Greenshot.Editor.Forms
 			// 
 			this.toolStripSeparator7.Name = "toolStripSeparator7";
 			// 
-			// arrangeToolStripMenuItem
+			// upToTopButton
 			// 
-			this.arrangeToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-									this.upToTopToolStripMenuItem,
-									this.upOneLevelToolStripMenuItem,
-									this.downOneLevelToolStripMenuItem,
-									this.downToBottomToolStripMenuItem});
-			this.arrangeToolStripMenuItem.Enabled = false;
-			this.arrangeToolStripMenuItem.Name = "arrangeToolStripMenuItem";
+			this.upToTopButton.Enabled = false;
+			this.upToTopButton.Name = "upToTopButton";
+			this.upToTopButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.upToTopButton.Click += new System.EventHandler(this.UpToTopButtonClick);
 			// 
-			// upToTopToolStripMenuItem
+			// upOneLevelButton
 			// 
-			this.upToTopToolStripMenuItem.Enabled = false;
-			this.upToTopToolStripMenuItem.Name = "upToTopToolStripMenuItem";
-			this.upToTopToolStripMenuItem.ShortcutKeyDisplayString = "Home";
-			this.upToTopToolStripMenuItem.Click += new System.EventHandler(this.UpToTopToolStripMenuItemClick);
+			this.upOneLevelButton.Enabled = false;
+			this.upOneLevelButton.Name = "upOneLevelButton";
+			this.upOneLevelButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.upOneLevelButton.Click += new System.EventHandler(this.UpOneLevelButtonClick);
 			// 
-			// upOneLevelToolStripMenuItem
+			// downOneLevelButton
 			// 
-			this.upOneLevelToolStripMenuItem.Enabled = false;
-			this.upOneLevelToolStripMenuItem.Name = "upOneLevelToolStripMenuItem";
-			this.upOneLevelToolStripMenuItem.ShortcutKeyDisplayString = "PgUp";
-			this.upOneLevelToolStripMenuItem.Click += new System.EventHandler(this.UpOneLevelToolStripMenuItemClick);
+			this.downOneLevelButton.Enabled = false;
+			this.downOneLevelButton.Name = "downOneLevelButton";
+			this.downOneLevelButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.downOneLevelButton.Click += new System.EventHandler(this.DownOneLevelButtonClick);
 			// 
-			// downOneLevelToolStripMenuItem
+			// downToBottomButton
 			// 
-			this.downOneLevelToolStripMenuItem.Enabled = false;
-			this.downOneLevelToolStripMenuItem.Name = "downOneLevelToolStripMenuItem";
-			this.downOneLevelToolStripMenuItem.ShortcutKeyDisplayString = "PgDn";
-			this.downOneLevelToolStripMenuItem.Click += new System.EventHandler(this.DownOneLevelToolStripMenuItemClick);
+			this.downToBottomButton.Enabled = false;
+			this.downToBottomButton.Name = "downToBottomButton";
+			this.downToBottomButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.downToBottomButton.Click += new System.EventHandler(this.DownToBottomButtonClick);
 			// 
-			// downToBottomToolStripMenuItem
+			// saveElementsButton
 			// 
-			this.downToBottomToolStripMenuItem.Enabled = false;
-			this.downToBottomToolStripMenuItem.Name = "downToBottomToolStripMenuItem";
-			this.downToBottomToolStripMenuItem.ShortcutKeyDisplayString = "End";
-			this.downToBottomToolStripMenuItem.Click += new System.EventHandler(this.DownToBottomToolStripMenuItemClick);
+			this.saveElementsButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.saveElementsButton.Name = "saveElementsButton";
+			this.saveElementsButton.Click += new System.EventHandler(this.SaveElementsButtonClick);
 			// 
-			// saveElementsToolStripMenuItem
+			// loadElementsButton
 			// 
-			this.saveElementsToolStripMenuItem.Name = "saveElementsToolStripMenuItem";
-			this.saveElementsToolStripMenuItem.Click += new System.EventHandler(this.SaveElementsToolStripMenuItemClick);
-			// 
-			// loadElementsToolStripMenuItem
-			// 
-			this.loadElementsToolStripMenuItem.Name = "loadElementsToolStripMenuItem";
-			this.loadElementsToolStripMenuItem.Click += new System.EventHandler(this.LoadElementsToolStripMenuItemClick);
-			// 
-			// recipesToolStripMenuItem
-			// 
-			this.recipesToolStripMenuItem.Name = "recipesToolStripMenuItem";
-			this.recipesToolStripMenuItem.Text = "Recipes";
-			this.recipesToolStripMenuItem.Visible = false;
+			this.loadElementsButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.loadElementsButton.Name = "loadElementsButton";
+			this.loadElementsButton.Click += new System.EventHandler(this.LoadElementsButtonClick);
 			// 
 			// pluginToolStripMenuItem
 			// 
@@ -851,27 +740,15 @@ namespace Greenshot.Editor.Forms
 			this.destinationsToolStrip.BackColor = System.Drawing.SystemColors.Control;
 			this.destinationsToolStrip.OverflowButton.DropDown.BackColor = System.Drawing.SystemColors.Control;
 			this.destinationsToolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-									this.btnSave,
-									this.btnClipboard,
-									this.btnPrint,
-									this.toolStripSeparator2,
-									this.btnDelete,
-									this.toolStripSeparator3,
-									this.btnCut,
-									this.btnCopy,
-									this.btnPaste,
 									this.btnUndo,
 									this.btnRedo,
+									this.btnClipboard,
 									this.toolStripSeparator6,
-									this.btnSettings,
-									this.toolStripSeparator11,
-									this.toolStripSeparator16,
-									this.btnHelp});
+									this.btnSave});
 			// 
 			// btnSave
 			// 
-			this.btnSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnSave.ImageTransparentColor = System.Drawing.Color.Magenta;
+			this.btnSave.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
 			this.btnSave.Name = "btnSave";
 			this.btnSave.Click += new System.EventHandler(this.BtnSaveClick);
 			// 
@@ -881,54 +758,6 @@ namespace Greenshot.Editor.Forms
 			this.btnClipboard.ImageTransparentColor = System.Drawing.Color.Magenta;
 			this.btnClipboard.Name = "btnClipboard";
 			this.btnClipboard.Click += new System.EventHandler(this.BtnClipboardClick);
-			// 
-			// btnPrint
-			// 
-			this.btnPrint.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnPrint.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnPrint.Name = "btnPrint";
-			this.btnPrint.Text = "Print";
-			this.btnPrint.Click += new System.EventHandler(this.BtnPrintClick);
-			// 
-			// toolStripSeparator2
-			// 
-			this.toolStripSeparator2.Name = "toolStripSeparator2";
-			// 
-			// btnDelete
-			// 
-			this.btnDelete.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnDelete.Enabled = false;
-			this.btnDelete.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnDelete.Name = "btnDelete";
-			this.btnDelete.Click += new System.EventHandler(this.BtnDeleteClick);
-			// 
-			// toolStripSeparator3
-			// 
-			this.toolStripSeparator3.Name = "toolStripSeparator3";
-			// 
-			// btnCut
-			// 
-			this.btnCut.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnCut.Enabled = false;
-			this.btnCut.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnCut.Name = "btnCut";
-			this.btnCut.Click += new System.EventHandler(this.BtnCutClick);
-			// 
-			// btnCopy
-			// 
-			this.btnCopy.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnCopy.Enabled = false;
-			this.btnCopy.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnCopy.Name = "btnCopy";
-			this.btnCopy.Click += new System.EventHandler(this.BtnCopyClick);
-			// 
-			// btnPaste
-			// 
-			this.btnPaste.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnPaste.Enabled = false;
-			this.btnPaste.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnPaste.Name = "btnPaste";
-			this.btnPaste.Click += new System.EventHandler(this.BtnPasteClick);
 			// 
 			// btnUndo
 			// 
@@ -950,29 +779,6 @@ namespace Greenshot.Editor.Forms
 			// 
 			this.toolStripSeparator6.Name = "toolStripSeparator6";
 			// 
-			// btnSettings
-			// 
-			this.btnSettings.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnSettings.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnSettings.Name = "btnSettings";
-			this.btnSettings.Click += new System.EventHandler(this.BtnSettingsClick);
-			// 
-			// toolStripSeparator11
-			// 
-			this.toolStripSeparator11.Name = "toolStripSeparator11";
-			// 
-			// toolStripSeparator16
-			// 
-			this.toolStripSeparator16.Name = "toolStripSeparator16";
-			// 
-			// btnHelp
-			// 
-			this.btnHelp.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.btnHelp.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.btnHelp.Name = "btnHelp";
-			this.btnHelp.Text = "Help";
-			this.btnHelp.Click += new System.EventHandler(this.BtnHelpClick);
-			// 
 			// propertiesToolStrip
 			// 
 			this.propertiesToolStrip.ClickThrough = true;
@@ -986,19 +792,28 @@ namespace Greenshot.Editor.Forms
 			this.propertiesToolStrip.OverflowButton.DropDown.BackColor = System.Drawing.SystemColors.Control;
 			this.propertiesToolStrip.Paint += PropertiesToolStrip_Paint;
 			this.propertiesToolStrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
+									this.upToTopButton,
+									this.upOneLevelButton,
+									this.downOneLevelButton,
+									this.downToBottomButton,
+									this.toolStripSeparator7,
+									this.saveElementsButton,
+									this.loadElementsButton,
+									this.toolStripSeparator8,
+									this.btnLineColor,
+									this.btnFillColor,
+									this.toolStripSeparator,
+									this.lineThicknessButton,
+									this.lineThicknessUpDown,
+									this.toolStripSeparator10,
 									this.obfuscateModeButton,
 									this.highlightModeButton,
-									this.btnFillColor,
-									this.btnLineColor,
-									this.lineThicknessLabel,
-									this.lineThicknessUpDown,
+									this.arrowHeadsDropDownButton,
 									this.fontFamilyComboBox,
-									this.fontSizeLabel,
 									this.fontSizeUpDown,
 									this.fontBoldButton,
 									this.fontItalicButton,
-									this.textHorizontalAlignmentButton,
-									this.textVerticalAlignmentButton,
+									this.textAlignmentButton,
 									this.blurRadiusLabel,
 									this.blurRadiusUpDown,
 									this.brightnessLabel,
@@ -1007,13 +822,6 @@ namespace Greenshot.Editor.Forms
 									this.magnificationFactorUpDown,
 									this.pixelSizeLabel,
 									this.pixelSizeUpDown,
-									this.arrowHeadsLabel,
-									this.arrowHeadsDropDownButton,
-									this.shadowButton,
-									this.toolStripSeparator,
-									this.toolStripSeparator10,
-									this.btnConfirm,
-									this.btnCancel,
 									this.btnCropDefault,
 									this.btnCropVertical,
 									this.btnCropHorizontal,
@@ -1024,13 +832,17 @@ namespace Greenshot.Editor.Forms
 									this.toothHeightUpDown,
 									this.toothRangeLabel,
 									this.toothRangeUpDown,
-									this.btnApplyToImage,
 									this.counterLabel,
-									this.counterUpDown});
+									this.counterUpDown,
+									this.toolStripSeparator17,
+									this.shadowButton,
+									this.btnConfirm,
+									this.btnCancel,
+									this.btnApplyToImage});
 			// 
 			// obfuscateModeButton
 			// 
-			this.obfuscateModeButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.obfuscateModeButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
 			this.obfuscateModeButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
 									this.pixelizeToolStripMenuItem,
 									this.blurToolStripMenuItem});
@@ -1128,7 +940,7 @@ namespace Greenshot.Editor.Forms
 			// 
 			// highlightModeButton
 			// 
-			this.highlightModeButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.highlightModeButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
 			this.highlightModeButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
 									this.textHighlightMenuItem,
 									this.areaHighlightMenuItem,
@@ -1162,15 +974,12 @@ namespace Greenshot.Editor.Forms
 			// 
 			// btnFillColor
 			// 
-			this.btnFillColor.BackColor = System.Drawing.Color.Transparent;
-			this.btnFillColor.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.btnFillColor.Name = "btnFillColor";
+			this.btnFillColor.AllowsTransparent = true;
 			this.btnFillColor.SelectedColor = System.Drawing.Color.Transparent;
 			// 
 			// btnLineColor
 			// 
-			this.btnLineColor.BackColor = System.Drawing.Color.Transparent;
-			this.btnLineColor.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
 			this.btnLineColor.Name = "btnLineColor";
 			this.btnLineColor.SelectedColor = System.Drawing.Color.FromArgb(((int)(((byte)(203)))), ((int)(((byte)(222)))), ((int)(((byte)(250)))));
 			// 
@@ -1254,9 +1063,19 @@ namespace Greenshot.Editor.Forms
 			this.toothRangeUpDown.GotFocus += new System.EventHandler(this.ToolBarFocusableElementGotFocus);
 			this.toothRangeUpDown.LostFocus += new System.EventHandler(this.ToolBarFocusableElementLostFocus);
 			// 
-			// lineThicknessLabel
+			// lineThicknessButton
 			// 
-			this.lineThicknessLabel.Name = "lineThicknessLabel";
+			this.lineThicknessButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.lineThicknessButton.Name = "lineThicknessButton";
+			// 
+			// textAlignmentButton
+			// 
+			this.textAlignmentButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.textAlignmentButton.Name = "textAlignmentButton";
+			// 
+			// toolStripSeparator17
+			// 
+			this.toolStripSeparator17.Name = "toolStripSeparator17";
 			// 
 			// lineThicknessUpDown
 			// 
@@ -1297,10 +1116,6 @@ namespace Greenshot.Editor.Forms
 			this.fontFamilyComboBox.GotFocus += new System.EventHandler(this.ToolBarFocusableElementGotFocus);
 			this.fontFamilyComboBox.LostFocus += new System.EventHandler(this.ToolBarFocusableElementLostFocus);
             this.fontFamilyComboBox.PropertyChanged += FontPropertyChanged;
-			// 
-			// fontSizeLabel
-			// 
-			this.fontSizeLabel.Name = "fontSizeLabel";
 			// 
 			// fontSizeUpDown
 			// 
@@ -1347,36 +1162,6 @@ namespace Greenshot.Editor.Forms
 			this.fontItalicButton.Name = "fontItalicButton";
 			this.fontItalicButton.Text = "Italic";
 			this.fontItalicButton.Click += new System.EventHandler(this.FontItalicButtonClick);
-			// 
-			// textVerticalAlignmentButton
-			// 
-			this.textVerticalAlignmentButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-									this.alignTopToolStripMenuItem,
-									this.alignMiddleToolStripMenuItem,
-									this.alignBottomToolStripMenuItem});
-			this.textVerticalAlignmentButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.textVerticalAlignmentButton.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.textVerticalAlignmentButton.Name = "textVerticalAlignmentButton";
-			this.textVerticalAlignmentButton.SelectedTag = System.Drawing.StringAlignment.Center;
-			this.textVerticalAlignmentButton.Tag = System.Drawing.StringAlignment.Center;
-			// 
-			// alignTopToolStripMenuItem
-			// 
-			this.alignTopToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-			this.alignTopToolStripMenuItem.Name = "alignTopToolStripMenuItem";
-			this.alignTopToolStripMenuItem.Tag = System.Drawing.StringAlignment.Near;
-			// 
-			// alignMiddleToolStripMenuItem
-			// 
-			this.alignMiddleToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-			this.alignMiddleToolStripMenuItem.Name = "alignMiddleToolStripMenuItem";
-			this.alignMiddleToolStripMenuItem.Tag = System.Drawing.StringAlignment.Center;
-			// 
-			// alignBottomToolStripMenuItem
-			// 
-			this.alignBottomToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-			this.alignBottomToolStripMenuItem.Name = "alignBottomToolStripMenuItem";
-			this.alignBottomToolStripMenuItem.Tag = System.Drawing.StringAlignment.Far;
 			// 
 			// blurRadiusLabel
 			// 
@@ -1509,13 +1294,9 @@ namespace Greenshot.Editor.Forms
 			this.pixelSizeUpDown.GotFocus += new System.EventHandler(this.ToolBarFocusableElementGotFocus);
 			this.pixelSizeUpDown.LostFocus += new System.EventHandler(this.ToolBarFocusableElementLostFocus);
 			// 
-			// arrowHeadsLabel
-			// 
-			this.arrowHeadsLabel.Name = "arrowHeadsLabel";
-			// 
 			// arrowHeadsDropDownButton
 			// 
-			this.arrowHeadsDropDownButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
+			this.arrowHeadsDropDownButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
 			this.arrowHeadsDropDownButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
 									this.arrowHeadStartMenuItem,
 									this.arrowHeadEndMenuItem,
@@ -1629,43 +1410,6 @@ namespace Greenshot.Editor.Forms
 			// 
 			this.openDirectoryMenuItem.Name = "openDirectoryMenuItem";
 			this.openDirectoryMenuItem.Click += new System.EventHandler(this.OpenDirectoryMenuItemClick);
-			// 
-			// textHorizontalAlignmentButton
-			// 
-			this.textHorizontalAlignmentButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-									this.alignLeftToolStripMenuItem,
-									this.alignCenterToolStripMenuItem,
-									this.alignRightToolStripMenuItem});
-			this.textHorizontalAlignmentButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Image;
-			this.textHorizontalAlignmentButton.ImageTransparentColor = System.Drawing.Color.Magenta;
-			this.textHorizontalAlignmentButton.Name = "textHorizontalAlignmentButton";
-			this.textHorizontalAlignmentButton.SelectedTag = System.Drawing.StringAlignment.Center;
-			this.textHorizontalAlignmentButton.Tag = System.Drawing.StringAlignment.Center;
-			// 
-			// alignLeftToolStripMenuItem
-			// 
-			this.alignLeftToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-			this.alignLeftToolStripMenuItem.Name = "alignLeftToolStripMenuItem";
-			this.alignLeftToolStripMenuItem.Tag = System.Drawing.StringAlignment.Near;
-			// 
-			// alignCenterToolStripMenuItem
-			// 
-			this.alignCenterToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-			this.alignCenterToolStripMenuItem.Name = "alignCenterToolStripMenuItem";
-			this.alignCenterToolStripMenuItem.Tag = System.Drawing.StringAlignment.Center;
-			// 
-			// alignRightToolStripMenuItem
-			// 
-			this.alignRightToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
-			this.alignRightToolStripMenuItem.Name = "alignRightToolStripMenuItem";
-			this.alignRightToolStripMenuItem.Tag = System.Drawing.StringAlignment.Far;
-			// 
-			// zoomMainMenuItem
-			// 
-			this.zoomMainMenuItem.DropDown = this.zoomMenuStrip;
-			this.zoomMainMenuItem.Name = "zoomMainMenuItem";
-			this.zoomMainMenuItem.Size = new System.Drawing.Size(51, 20);
-			this.zoomMainMenuItem.Text = "Zoom";
 			// 
 			// zoomMenuStrip
 			// 
@@ -1848,14 +1592,6 @@ namespace Greenshot.Editor.Forms
 			this.ResumeLayout(false);
 		}
 
-        private ToolStripMenuItem alignRightToolStripMenuItem;
-		private ToolStripMenuItem alignCenterToolStripMenuItem;
-		private ToolStripMenuItem alignLeftToolStripMenuItem;
-		private BindableToolStripDropDownButton textHorizontalAlignmentButton;
-		private ToolStripMenuItem alignMiddleToolStripMenuItem;
-		private ToolStripMenuItem alignBottomToolStripMenuItem;
-		private ToolStripMenuItem alignTopToolStripMenuItem;
-		private BindableToolStripDropDownButton textVerticalAlignmentButton;
 		private ToolStripMenuItem invertToolStripMenuItem;
 		private ToolStripMenuItem removeTransparencyToolStripMenuItem;
 		private ToolStripButton btnResize;
@@ -1901,8 +1637,8 @@ namespace Greenshot.Editor.Forms
 		private ToolStripMenuItem blurToolStripMenuItem;
 		private BindableToolStripDropDownButton obfuscateModeButton;
 		private ToolStripButton btnHighlight;
-		private ToolStripMenuItem loadElementsToolStripMenuItem;
-		private ToolStripMenuItem saveElementsToolStripMenuItem;
+		private ToolStripButton loadElementsButton;
+		private ToolStripButton saveElementsButton;
 		private FontFamilyComboBox fontFamilyComboBox;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator10;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator;
@@ -1910,13 +1646,10 @@ namespace Greenshot.Editor.Forms
 		private BindableToolStripButton fontItalicButton;
 		private BindableToolStripButton fontBoldButton;
 		private ToolStripNumericUpDown fontSizeUpDown;
-		private ToolStripLabel fontSizeLabel;
 		private ToolStripNumericUpDown brightnessUpDown;
 		private ToolStripLabel brightnessLabel;
-		private ToolStripMenuItem recipesToolStripMenuItem;
 		private ToolStripMenuItem pluginToolStripMenuItem;
 		private BindableToolStripDropDownButton arrowHeadsDropDownButton;
-		private ToolStripLabel arrowHeadsLabel;
 
 		private ToolStripNumericUpDown pixelSizeUpDown;
 		private ToolStripLabel pixelSizeLabel;
@@ -1925,13 +1658,11 @@ namespace Greenshot.Editor.Forms
 		private ToolStripNumericUpDown blurRadiusUpDown;
 		private ToolStripLabel blurRadiusLabel;
 		private ToolStripEx propertiesToolStrip;
-		private ToolStripLabel lineThicknessLabel;
 		private ToolStripNumericUpDown lineThicknessUpDown;
 		private ToolStripLabel counterLabel;
 		private ToolStripNumericUpDown counterUpDown;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator14;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator15;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator16;
 		private ToolStripButton btnFreehand;
 		private ToolStripButton btnObfuscate;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator13;
@@ -1939,25 +1670,18 @@ namespace Greenshot.Editor.Forms
 		private ToolStripMenuItem openDirectoryMenuItem;
 		private ToolStripMenuItem copyPathMenuItem;
 		private System.Windows.Forms.ContextMenuStrip fileSavedStatusContextMenu;
-		private ToolStripMenuItem downToBottomToolStripMenuItem;
-		private ToolStripMenuItem upToTopToolStripMenuItem;
-		private ToolStripMenuItem downOneLevelToolStripMenuItem;
-		private ToolStripMenuItem upOneLevelToolStripMenuItem;
-		private ToolStripMenuItem arrangeToolStripMenuItem;
+		private ToolStripButton downToBottomButton;
+		private ToolStripButton upToTopButton;
+		private ToolStripButton downOneLevelButton;
+		private ToolStripButton upOneLevelButton;
 		private ToolStripButton btnCursor;
 		private ToolStripEx toolsToolStrip;
 		private ToolStripButton btnArrow;
-		private ToolStripMenuItem drawArrowToolStripMenuItem;
-		private ToolStripMenuItem drawFreehandToolStripMenuItem;
 		private ToolStripButton btnText;
 		private ToolStripButton btnSpeechBubble;
 		private ToolStripButton btnStepLabel;
 		private ToolStripButton btnEmoji;
-		private ToolStripMenuItem drawLineToolStripMenuItem;
 		private ToolStripButton btnLine;
-		private ToolStripButton btnSettings;
-		private ToolStripButton btnHelp;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator11;
 		private ToolStripMenuItem aboutToolStripMenuItem;
 		private ToolStripMenuItem helpToolStripMenuItem1;
 		private ToolStripMenuItem helpToolStripMenuItem;
@@ -1971,17 +1695,10 @@ namespace Greenshot.Editor.Forms
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator7;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator8;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator6;
-		private ToolStripButton btnPrint;
 		private ToolStripMenuItem duplicateToolStripMenuItem;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator4;
 		private ToolStripMenuItem fileStripMenuItem;
 		private ToolStripMenuItem removeObjectToolStripMenuItem;
-		private ToolStripMenuItem addTextBoxToolStripMenuItem;
-		private ToolStripMenuItem addSpeechBubbleToolStripMenuItem;
-		private ToolStripMenuItem addCounterToolStripMenuItem;
-		private ToolStripMenuItem addEllipseToolStripMenuItem;
-		private ToolStripMenuItem addRectangleToolStripMenuItem;
-		private ToolStripMenuItem objectToolStripMenuItem;
 		private ToolStripMenuItem obfuscateTextToolStripMenuItem;
 		private ToolStripMenuItem undoToolStripMenuItem;
 		private ToolStripMenuItem redoToolStripMenuItem;
@@ -1992,19 +1709,16 @@ namespace Greenshot.Editor.Forms
 		private MenuStripEx menuStrip1;
 		private System.Windows.Forms.ToolStripStatusLabel statusLabel;
 		private System.Windows.Forms.StatusStrip statusStrip1;
-		private ToolStripButton btnCut;
-		private ToolStripButton btnCopy;
-		private ToolStripButton btnPaste;
 		private ToolStripButton btnUndo;
 		private ToolStripButton btnRedo;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator3;
 		private ToolStripButton btnClipboard;
-		private ToolStripButton btnDelete;
 		private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
-		private System.Windows.Forms.ToolStripSeparator toolStripSeparator2;
 		private System.Windows.Forms.ToolStripSeparator toolStripSeparator1;
 		private ToolStripButton btnEllipse;
-		private ToolStripButton btnSave;
+		private ToolStripAccentButton btnSave;
+		private ToolStripDropDownButton lineThicknessButton;
+		private ToolStripAlignmentButton textAlignmentButton;
+		private System.Windows.Forms.ToolStripSeparator toolStripSeparator17;
 		private ToolStripButton btnRect;
 		private System.Windows.Forms.ToolStripContainer topToolStripContainer;
 		private ToolStripEx destinationsToolStrip;
@@ -2029,7 +1743,6 @@ namespace Greenshot.Editor.Forms
 		private ToolStripMenuItem zoom400MenuItem;
 		private ToolStripMenuItem zoom600MenuItem;
 		private ToolStripDropDownButton zoomStatusDropDownBtn;
-		private ToolStripMenuItem zoomMainMenuItem;
 		private System.Windows.Forms.ToolStripStatusLabel statusStripSpacer;
 	}
 }

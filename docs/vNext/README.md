@@ -39,6 +39,7 @@ work differently there, and they can still change before the release. The docume
 | [code-structure.md](code-structure.md) | Where code goes and how it is named |
 | [accessibility.md](accessibility.md) | Rules for screen readers, keyboard, high contrast and text size, and how to check them |
 | [ui-how-to.md](ui-how-to.md) | Building windows and settings pages: styles, texts, settings |
+| [icons.md](icons.md) | The icons of the windows, where they come from and their licenses |
 | [translation](translation/README.md) | Language packs and how to translate Greenshot |
 | [hdr.md](hdr.md) | HDR captures: SDR and HDR, tone mapping, the HDR image, the edits of the editor and writing JPEG XR files |
 | [editor-panels.md](editor-panels.md#for-developers) | Adding panels and sections to the panel area of the editor |

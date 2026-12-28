@@ -33,8 +33,9 @@ namespace Greenshot.Base.Interfaces
         /// <param name="hasDynamicDestinations">True when <see cref="IDestination.GetDynamicDestinationsAsync"/> can return sub destinations</param>
         /// <param name="useDynamicsOnly">True when the destination itself can't be used, only its dynamic destinations</param>
         /// <param name="isLinkable">True when the destination returns a link</param>
+        /// <param name="loadDynamicsWhenOpened">True when finding the dynamic destinations is slow: a menu only asks for them when the user opens the sub menu</param>
         public DestinationDescriptor(string displayName, int priority = 10, string iconKey = null, string shortcut = null,
-            bool hasDynamicDestinations = false, bool useDynamicsOnly = false, bool isLinkable = false)
+            bool hasDynamicDestinations = false, bool useDynamicsOnly = false, bool isLinkable = false, bool loadDynamicsWhenOpened = false)
         {
             DisplayName = displayName;
             Priority = priority;
@@ -43,6 +44,7 @@ namespace Greenshot.Base.Interfaces
             HasDynamicDestinations = hasDynamicDestinations;
             UseDynamicsOnly = useDynamicsOnly;
             IsLinkable = isLinkable;
+            LoadDynamicsWhenOpened = loadDynamicsWhenOpened;
         }
 
         public string DisplayName { get; }
@@ -58,6 +60,8 @@ namespace Greenshot.Base.Interfaces
         public bool UseDynamicsOnly { get; }
 
         public bool IsLinkable { get; }
+
+        public bool LoadDynamicsWhenOpened { get; }
 
         public override string ToString() => DisplayName;
     }

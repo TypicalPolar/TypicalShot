@@ -130,7 +130,6 @@ namespace Greenshot.Shell
             SimpleServiceProvider.Current.AddService<IClipboardService>(new ClipboardService(UiDispatcher));
             // The destinations talk to the user only through IUserInteraction, the dialogs are the registered views
             var userInteraction = new InteractiveUserInteraction(UiDispatcher);
-            userInteraction.Register<PrintRequest, bool>(PrintRequest.Print);
             userInteraction.Register<ShareRequest, string>(ShareHostWindow.Show);
             userInteraction.Register<PreviewPromptRequest, PreviewPromptResult>(RecipeUserPromptWindow.Show);
             userInteraction.Register<ErrorDetailsRequest, bool>(ErrorDetailsWindow.Show);
@@ -376,7 +375,6 @@ namespace Greenshot.Shell
                 new FileDestination(),
                 new FileWithDialogDestination(),
                 new ClipboardDestination(),
-                new PrinterDestination(),
                 new EmailDestination(),
                 new PickerDestination(),
                 new DestinationWindowDestination(),

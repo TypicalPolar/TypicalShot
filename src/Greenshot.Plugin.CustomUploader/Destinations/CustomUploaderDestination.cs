@@ -22,6 +22,7 @@
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
+using Greenshot.Base.Core;
 using Greenshot.Base.Definitions;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Languages;
@@ -44,7 +45,7 @@ internal sealed class CustomUploaderDestination : DefinitionDestination<Uploader
     }
 
     public override DestinationDescriptor Descriptor =>
-        new DestinationDescriptor(Texts.Get<ICustomUploaderLanguage>().UploadMenuItem, iconKey: CustomUploaderIconProvider.GenericKey, hasDynamicDestinations: true,
+        new DestinationDescriptor(Texts.Get<ICustomUploaderLanguage>().UploadMenuItem, iconKey: DestinationIcons.Symbol("CloudUpload"), hasDynamicDestinations: true,
             useDynamicsOnly: true, isLinkable: true);
 
     protected override IReadOnlyList<UploaderDefinition> GetDefinitions() => CustomUploaderPlugin.GetUploaders();

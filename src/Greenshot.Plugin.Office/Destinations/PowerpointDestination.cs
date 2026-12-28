@@ -23,6 +23,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 using Greenshot.Plugin.Office.OfficeExport;
 
@@ -52,7 +53,7 @@ namespace Greenshot.Plugin.Office.Destinations
         public override string Designation => "Powerpoint";
 
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(_presentationName ?? "Microsoft Powerpoint", 4,
-            IconKeyFor(ExePath, !string.IsNullOrEmpty(_presentationName) ? IconPresentation : IconApplication), hasDynamicDestinations: _presentationName == null);
+            DestinationIcons.Symbol("PresentationFilled"), hasDynamicDestinations: _presentationName == null);
 
         public override bool IsAvailableFor(ICaptureDetails metadata) => base.IsAvailableFor(metadata) && ExePath != null;
 

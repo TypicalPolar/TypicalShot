@@ -23,6 +23,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
+using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 using Greenshot.Plugin.Office.OfficeExport;
 
@@ -56,7 +57,7 @@ namespace Greenshot.Plugin.Office.Destinations
         public override string Designation => "Word";
 
         public override DestinationDescriptor Descriptor => new DestinationDescriptor(_documentCaption ?? "Microsoft Word", 4,
-            IconKeyFor(ExePath, !string.IsNullOrEmpty(_documentCaption) ? IconDocument : IconApplication), hasDynamicDestinations: _documentCaption == null);
+            DestinationIcons.Symbol("FileWordFilled"), hasDynamicDestinations: _documentCaption == null);
 
         public override bool IsAvailableFor(ICaptureDetails metadata) => base.IsAvailableFor(metadata) && ExePath != null;
 

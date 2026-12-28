@@ -48,6 +48,28 @@ namespace Greenshot.Settings.ViewModels
 
         public ObservableCollection<PluginViewModel> Plugins { get; private set; }
 
+        /// <summary>
+        /// The cards of the plugins which were switched on when the settings opened. A plugin which is switched on or off stays where it is
+        /// until the settings are opened again, so its card doesn't jump away under the mouse.
+        /// </summary>
+        public ObservableCollection<PluginViewModel> EnabledPlugins { get; } = new ObservableCollection<PluginViewModel>();
+
+        /// <summary>
+        /// The cards of the plugins which were switched off when the settings opened
+        /// </summary>
+        public ObservableCollection<PluginViewModel> DisabledPlugins { get; } = new ObservableCollection<PluginViewModel>();
+
+        public string EnabledPluginsTitle => string.Format(Texts.Settings.PluginsEnabled, EnabledPlugins.Count);
+
+        public string DisabledPluginsTitle => string.Format(Texts.Settings.PluginsDisabled, DisabledPlugins.Count);
+
+        public bool HasEnabledPlugins => EnabledPlugins.Count > 0;
+
+        public bool HasDisabledPlugins => DisabledPlugins.Count > 0;
+
+        /// <summary>
+        /// The plugin whose options are shown instead of the cards, null for the cards
+        /// </summary>
         public PluginViewModel SelectedPlugin
         {
             get => _selectedPlugin;
@@ -57,6 +79,7 @@ namespace Greenshot.Settings.ViewModels
                 {
                     _selectedPlugin = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(HasSelectedPlugin));
                     OnPropertyChanged(nameof(CanConfigureSelectedPlugin));
                     OnPropertyChanged(nameof(SelectedPluginControl));
                     OnPropertyChanged(nameof(HasSelectedPluginControl));
@@ -65,6 +88,8 @@ namespace Greenshot.Settings.ViewModels
                 }
             }
         }
+
+        public bool HasSelectedPlugin => SelectedPlugin != null;
 
         public UIElement SelectedPluginControl => SelectedPlugin?.GetConfigurationControl();
         public bool HasSelectedPluginControl => SelectedPluginControl != null;
@@ -179,7 +204,11 @@ namespace Greenshot.Settings.ViewModels
                 };
             }
 
-            Plugins = new ObservableCollection<PluginViewModel>(items.OrderBy(item => item.Name, StringComparer.CurrentCultureIgnoreCase));
+            Plugins = new ObservableCollection<PluginViewModel>(items.OrderBy(item => item.DisplayName, StringComparer.CurrentCultureIgnoreCase));
+            foreach (var item in Plugins)
+            {
+                (item.IsAllowed ? EnabledPlugins : DisabledPlugins).Add(item);
+            }
 
             // The signatures are checked while the window opens, about 6 ms per file
             LoadPluginSignaturesAsync(items.Where(item => !string.IsNullOrEmpty(item.Location)).ToList()).FireAndLog("Check the plugin signatures");
@@ -233,7 +262,11 @@ namespace Greenshot.Settings.ViewModels
 
             var item = new PluginViewModel { PluginName = name, Name = name, Version = Texts.Settings.PluginNotInstalled, IsAllowed = isAllowed };
             Plugins.Add(item);
-            SelectedPlugin = item;
+            (isAllowed ? EnabledPlugins : DisabledPlugins).Add(item);
+            OnPropertyChanged(nameof(EnabledPluginsTitle));
+            OnPropertyChanged(nameof(DisabledPluginsTitle));
+            OnPropertyChanged(nameof(HasEnabledPlugins));
+            OnPropertyChanged(nameof(HasDisabledPlugins));
             return true;
         }
 

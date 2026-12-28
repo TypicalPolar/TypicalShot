@@ -262,6 +262,11 @@ namespace Greenshot.Base.Languages
         string DestinationFileas { get; }
 
         /// <summary>
+        /// Copy text to clipboard (OCR)
+        /// </summary>
+        string DestinationOcr { get; }
+
+        /// <summary>
         /// Ask for destination every time
         /// </summary>
         string DestinationPicker { get; }
@@ -342,9 +347,24 @@ namespace Greenshot.Base.Languages
         string DestinationOffered { get; }
 
         /// <summary>
-        /// A destination which is switched off isn't in the menus, the destination window or recipes.
+        /// A destination which is switched off isn't in the menus, the destination window or recipes. The menus and the editor use this order.
         /// </summary>
         string DestinationOfferedHint { get; }
+
+        /// <summary>
+        /// Move up
+        /// </summary>
+        string DestinationMoveUp { get; }
+
+        /// <summary>
+        /// Move down
+        /// </summary>
+        string DestinationMoveDown { get; }
+
+        /// <summary>
+        /// Drag to change the order
+        /// </summary>
+        string DestinationMoveHint { get; }
 
         /// <summary>
         /// Not loaded (shown on a destination of a plugin which isn't loaded)
@@ -365,6 +385,131 @@ namespace Greenshot.Base.Languages
         /// Switched off
         /// </summary>
         string PluginOff { get; }
+
+        /// <summary>
+        /// Enabled ({0})
+        /// </summary>
+        string PluginsEnabled { get; }
+
+        /// <summary>
+        /// Disabled ({0})
+        /// </summary>
+        string PluginsDisabled { get; }
+
+        /// <summary>
+        /// Options
+        /// </summary>
+        string PluginsOptions { get; }
+
+        /// <summary>
+        /// Options of {0}
+        /// </summary>
+        string PluginsOptionsOf { get; }
+
+        /// <summary>
+        /// All plugins
+        /// </summary>
+        string PluginsAll { get; }
+
+        /// <summary>
+        /// Custom uploader
+        /// </summary>
+        string PluginNameCustomuploader { get; }
+
+        /// <summary>
+        /// External command
+        /// </summary>
+        string PluginNameExternalcommand { get; }
+
+        /// <summary>
+        /// Printing
+        /// </summary>
+        string PluginNamePrint { get; }
+
+        /// <summary>
+        /// Recipe editor
+        /// </summary>
+        string PluginNameRecipeeditor { get; }
+
+        /// <summary>
+        /// Stamps
+        /// </summary>
+        string PluginNameStamps { get; }
+
+        /// <summary>
+        /// Send captures to Jira and Confluence.
+        /// </summary>
+        string PluginDescriptionAtlassian { get; }
+
+        /// <summary>
+        /// Upload captures to Box.
+        /// </summary>
+        string PluginDescriptionBox { get; }
+
+        /// <summary>
+        /// Combine several captures into one image.
+        /// </summary>
+        string PluginDescriptionCollage { get; }
+
+        /// <summary>
+        /// Upload to your own server or service.
+        /// </summary>
+        string PluginDescriptionCustomuploader { get; }
+
+        /// <summary>
+        /// Upload captures to Dropbox.
+        /// </summary>
+        string PluginDescriptionDropbox { get; }
+
+        /// <summary>
+        /// Open captures in another program.
+        /// </summary>
+        string PluginDescriptionExternalcommand { get; }
+
+        /// <summary>
+        /// Draw on the screen while presenting.
+        /// </summary>
+        string PluginDescriptionGreenboard { get; }
+
+        /// <summary>
+        /// Send captures to Word, Excel, PowerPoint and Outlook.
+        /// </summary>
+        string PluginDescriptionOffice { get; }
+
+        /// <summary>
+        /// Save captures as a PDF file.
+        /// </summary>
+        string PluginDescriptionPdf { get; }
+
+        /// <summary>
+        /// Print captures. Switched off, TypicalShot never talks to printers or the print spooler.
+        /// </summary>
+        string PluginDescriptionPrint { get; }
+
+        /// <summary>
+        /// Read the text in a capture.
+        /// </summary>
+        string PluginDescriptionRapidocr { get; }
+
+        /// <summary>
+        /// Build your own capture steps.
+        /// </summary>
+        string PluginDescriptionRecipeeditor { get; }
+
+        /// <summary>
+        /// Insert small images into a capture.
+        /// </summary>
+        string PluginDescriptionStamps { get; }
+
+        /// <summary>
+        /// Send captures to a T3 Code thread.
+        /// </summary>
+        string PluginDescriptionT3code { get; }
+
+        /// <summary>
+        /// Read QR codes and barcodes.
+        /// </summary>
+        string PluginDescriptionZxing { get; }
 
         /// <summary>
         /// Not installed
@@ -580,6 +725,11 @@ namespace Greenshot.Base.Languages
         /// Open new captures as a tab in the editor window used last
         /// </summary>
         string OpenCaptureAsTab { get; }
+
+        /// <summary>
+        /// Show the name of the capture in the top row
+        /// </summary>
+        string EditorTitle { get; }
 
         /// <summary>
         /// Show the captures of an editor window as tabs

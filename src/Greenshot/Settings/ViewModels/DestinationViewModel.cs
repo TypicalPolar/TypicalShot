@@ -21,6 +21,7 @@
 
 using System.ComponentModel;
 using System.Windows.Media;
+using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 
 namespace Greenshot.Settings.ViewModels
@@ -41,6 +42,11 @@ namespace Greenshot.Settings.ViewModels
         /// </summary>
         public string Designation { get; set; }
         public string Description { get; set; }
+        /// <summary>
+        /// The icon when it is one of TypicalShot, null when it has a picture (IconSource)
+        /// </summary>
+        public string IconSymbol => DestinationIcons.SymbolOf(Destination?.Descriptor?.IconKey);
+
         public ImageSource IconSource
         {
             get => _iconSource;

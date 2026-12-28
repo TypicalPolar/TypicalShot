@@ -78,16 +78,12 @@ namespace Greenshot.Settings.Views
 #else
             PluginsTabItem.Content = new PluginsSettingsPage();
             AiToolsTabItem.Content = new AiToolsSettingsPage();
-
-            // Lazy plugin configuration: only select/load first plugin if the user navigates to the Plugins tab
-            SettingsTabControl.SelectionChanged += (s, e) =>
-            {
-                if (SettingsTabControl.SelectedItem == PluginsTabItem && _viewModel.SelectedPlugin == null && _viewModel.Plugins?.Count > 0)
-                {
-                    _viewModel.SelectedPlugin = _viewModel.Plugins[0];
-                }
-            };
 #endif
+            // The options of the Print plugin
+            if (DestinationHelper.GetDestination(nameof(WellKnownDestinations.Printer)) == null)
+            {
+                SettingsTabControl.Items.Remove(PrinterTabItem);
+            }
 
             if (!string.IsNullOrEmpty(initialTabName))
             {
@@ -124,7 +120,8 @@ namespace Greenshot.Settings.Views
                     break;
                 case "printer":
                 case "print":
-                    SettingsTabControl.SelectedIndex = 5;
+                    // Without the Print plugin: where it can be switched on
+                    SettingsTabControl.SelectedItem = SettingsTabControl.Items.Contains(PrinterTabItem) ? PrinterTabItem : PluginsTabItem;
                     break;
                 case "viewer":
                     SettingsTabControl.SelectedItem = ViewerTabItem;
@@ -569,6 +566,76 @@ namespace Greenshot.Settings.Views
             AddFixedCaptureSizeButton.Focus();
         }
 
+        #region The order of the destinations
+
+        private DestinationViewModel _draggedDestination;
+
+        private void DestinationGrip_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            // The list has the mouse, not the row: that leaves the list for a moment when it moves
+            if (((FrameworkElement)sender).DataContext is DestinationViewModel item && DestinationOrderList.CaptureMouse())
+            {
+                _draggedDestination = item;
+                e.Handled = true;
+            }
+        }
+
+        private void DestinationOrderList_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (_draggedDestination == null)
+            {
+                return;
+            }
+
+            double position = e.GetPosition(DestinationOrderList).Y;
+            int index = 0;
+            while (index < DestinationOrderList.Items.Count - 1 && RowOf(DestinationOrderList.Items[index]) is { } row
+                   && position > row.TranslatePoint(new Point(0, row.ActualHeight), DestinationOrderList).Y)
+            {
+                index++;
+            }
+
+            if (_viewModel.MoveDestination(_draggedDestination, index))
+            {
+                DestinationOrderList.UpdateLayout();
+                RowOf(_draggedDestination)?.BringIntoView();
+            }
+        }
+
+        private void DestinationOrderList_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => DestinationOrderList.ReleaseMouseCapture();
+
+        private void DestinationOrderList_LostMouseCapture(object sender, MouseEventArgs e)
+        {
+            if (ReferenceEquals(e.OriginalSource, DestinationOrderList))
+            {
+                _draggedDestination = null;
+            }
+        }
+
+        private void MoveDestinationUp_Click(object sender, RoutedEventArgs e) => MoveDestination((Button)sender, -1);
+
+        private void MoveDestinationDown_Click(object sender, RoutedEventArgs e) => MoveDestination((Button)sender, 1);
+
+        private void MoveDestination(Button button, int offset)
+        {
+            if (button.DataContext is not DestinationViewModel item || !_viewModel.MoveDestination(item, _viewModel.Destinations.IndexOf(item) + offset))
+            {
+                return;
+            }
+
+            // The row is a new one at its new place: the keyboard stays on the button
+            DestinationOrderList.UpdateLayout();
+            if (RowOf(item) is ContentPresenter row)
+            {
+                row.BringIntoView();
+                (row.ContentTemplate.FindName(button.Name, row) as Button)?.Focus();
+            }
+        }
+
+        private FrameworkElement RowOf(object item) => DestinationOrderList.ItemContainerGenerator.ContainerFromItem(item) as FrameworkElement;
+
+        #endregion
+
         /// <returns>true when a setting of the drafts or the language changed</returns>
         private bool SaveSettings()
         {
@@ -592,6 +659,7 @@ namespace Greenshot.Settings.Views
             
             _viewModel.CoreConfiguration.OutputDestinations = destinations;
             _viewModel.SaveRestrictions();
+            _viewModel.SaveDestinationOrder();
 
             _viewModel.SaveRecipeOptions();
             _viewModel.SaveHotkeys();

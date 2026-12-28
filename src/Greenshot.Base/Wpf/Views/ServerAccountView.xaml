@@ -11,9 +11,9 @@
     </UserControl.Resources>
 
     <StackPanel>
-        <TextBlock Text="{wpf:Text Core.SigninAccount}" FontWeight="SemiBold" FontSize="{wpf:FontSize 12}" Margin="0,0,0,4"
+        <TextBlock Text="{wpf:Text Core.SigninAccount}" FontWeight="SemiBold" FontSize="{wpf:FontSize 12.5}" Margin="0,0,0,4"
                    Foreground="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=ForegroundBrush}"/>
-        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontSize="{wpf:FontSize 12}" Margin="0,0,0,8" wpf:LiveRegion.Mode="Polite">
+        <TextBlock Text="{Binding Status}" TextWrapping="Wrap" FontSize="{wpf:FontSize 12.5}" Margin="0,0,0,8" wpf:LiveRegion.Mode="Polite">
             <TextBlock.Style>
                 <Style TargetType="TextBlock">
                     <Setter Property="Foreground" Value="{Binding Source={x:Static wpf:ThemeManager.Instance}, Path=MutedBrush}"/>

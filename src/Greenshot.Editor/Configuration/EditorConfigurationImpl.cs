@@ -29,6 +29,7 @@ namespace Greenshot.Editor.Configuration
         public EditorConfigurationImpl()
         {
             RecentColors = new List<Color>();
+            PinnedColors = new List<Color>();
             RecentEmojis = new List<string>();
             CollapsedEditorSections = new List<string>();
         }
@@ -38,6 +39,14 @@ namespace Greenshot.Editor.Configuration
             if (value == null)
             {
                 _recentColors = value = new List<Color>();
+            }
+        }
+
+        partial void OnPinnedColorsGet(ref List<Color> value)
+        {
+            if (value == null)
+            {
+                _pinnedColors = value = new List<Color>();
             }
         }
 
@@ -78,6 +87,7 @@ namespace Greenshot.Editor.Configuration
         public void OnAfterLoad()
         {
             RecentColors ??= new List<Color>();
+            PinnedColors ??= new List<Color>();
             RecentEmojis ??= new List<string>();
             CollapsedEditorSections ??= new List<string>();
         }

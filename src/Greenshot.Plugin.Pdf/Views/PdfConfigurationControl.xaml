@@ -6,126 +6,67 @@
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/GreenshotStyles.xaml"/>
+                <ResourceDictionary Source="/Greenshot.Base;component/Wpf/Styles/SettingsStyles.xaml"/>
             </ResourceDictionary.MergedDictionaries>
-
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <StackPanel Margin="8">
-        <GroupBox Header="{wpf:Text Pdf.LabelPdfDocument}" Margin="0,4,0,8">
-            <StackPanel>
-                <Grid Margin="0,4">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelUnit}" Margin="0,0,12,0" Target="{Binding ElementName=UnitCombo}"/>
-                    <ComboBox x:Name="UnitCombo" Grid.Column="1" Width="200" HorizontalAlignment="Right"
+    <StackPanel>
+        <GroupBox Header="{wpf:Text Pdf.LabelPdfDocument}">
+            <wpf:RowsPanel>
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelUnit}">
+                    <ComboBox x:Name="UnitCombo" Width="200"
                               ItemsSource="{Binding MeasurementUnits}"
                               DisplayMemberPath="Value"
                               SelectedValuePath="Key"
                               SelectedValue="{Binding MeasurementUnit, Mode=TwoWay}"/>
-                </Grid>
+                </wpf:SettingRow>
 
-                <Grid Margin="0,4">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelPageSize}" Margin="0,0,12,0" Target="{Binding ElementName=PageSizeCombo}"/>
-                    <ComboBox x:Name="PageSizeCombo" Grid.Column="1" Width="200" HorizontalAlignment="Right"
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelPageSize}">
+                    <ComboBox x:Name="PageSizeCombo" Width="200"
                               ItemsSource="{Binding PageSizes}"
                               DisplayMemberPath="Value"
                               SelectedValuePath="Key"
                               SelectedValue="{Binding PageSize, Mode=TwoWay}"/>
-                </Grid>
+                </wpf:SettingRow>
 
-                <Grid Margin="0,4">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
-                    <Grid Grid.Column="0">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelPageHeight}" Target="{Binding ElementName=PageHeightTextBox}"/>
-                        <TextBox x:Name="PageHeightTextBox" Grid.Column="1" Width="90" Margin="4,0" IsEnabled="{Binding IsPageDimensionsEnabled}"
-                                 Text="{Binding PageHeight, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}"
-                                 ToolTip="1–10000"/>
-                    </Grid>
-                    <Grid Grid.Column="1">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelPageWidth}" Target="{Binding ElementName=PageWidthTextBox}"/>
-                        <TextBox x:Name="PageWidthTextBox" Grid.Column="1" Width="90" Margin="4,0" IsEnabled="{Binding IsPageDimensionsEnabled}"
-                                 Text="{Binding PageWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}"
-                                 ToolTip="1–10000"/>
-                    </Grid>
-                </Grid>
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelPageHeight}">
+                    <TextBox x:Name="PageHeightTextBox" Width="90" TextAlignment="Right" IsEnabled="{Binding IsPageDimensionsEnabled}"
+                             Text="{Binding PageHeight, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}"
+                             ToolTip="1–10000"/>
+                </wpf:SettingRow>
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelPageWidth}">
+                    <TextBox x:Name="PageWidthTextBox" Width="90" TextAlignment="Right" IsEnabled="{Binding IsPageDimensionsEnabled}"
+                             Text="{Binding PageWidth, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}"
+                             ToolTip="1–10000"/>
+                </wpf:SettingRow>
 
-                <Grid Margin="0,4">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelScaling}" Margin="0,0,12,0" Target="{Binding ElementName=ScalingCombo}"/>
-                    <ComboBox x:Name="ScalingCombo" Grid.Column="1" Width="200" HorizontalAlignment="Right"
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelScaling}">
+                    <ComboBox x:Name="ScalingCombo" Width="200"
                               IsEnabled="{Binding IsFixedPage}"
                               ItemsSource="{Binding ScalingModes}"
                               DisplayMemberPath="Value"
                               SelectedValuePath="Key"
                               SelectedValue="{Binding ScalingMode, Mode=TwoWay}"/>
-                </Grid>
-            </StackPanel>
+                </wpf:SettingRow>
+            </wpf:RowsPanel>
         </GroupBox>
 
-        <GroupBox Header="{wpf:Text Pdf.LabelMargins}" Margin="0,8,0,4">
-            <Grid Margin="6">
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-                <Grid.RowDefinitions>
-                    <RowDefinition Height="Auto"/>
-                    <RowDefinition Height="Auto"/>
-                </Grid.RowDefinitions>
-                <Grid Grid.Row="0" Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelTop}" Target="{Binding ElementName=TopTextBox}"/>
-                    <TextBox x:Name="TopTextBox" Grid.Column="1" Width="90" Margin="4" Text="{Binding MarginTop, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
-                </Grid>
-                <Grid Grid.Row="0" Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelBottom}" Target="{Binding ElementName=BottomTextBox}"/>
-                    <TextBox x:Name="BottomTextBox" Grid.Column="1" Width="90" Margin="4" Text="{Binding MarginBottom, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
-                </Grid>
-                <Grid Grid.Row="1" Grid.Column="0">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelLeft}" Target="{Binding ElementName=LeftTextBox}"/>
-                    <TextBox x:Name="LeftTextBox" Grid.Column="1" Width="90" Margin="4" Text="{Binding MarginLeft, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
-                </Grid>
-                <Grid Grid.Row="1" Grid.Column="1">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="Auto"/>
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Content="{wpf:Text Pdf.LabelRight}" Target="{Binding ElementName=RightTextBox}"/>
-                    <TextBox x:Name="RightTextBox" Grid.Column="1" Width="90" Margin="4" Text="{Binding MarginRight, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
-                </Grid>
-            </Grid>
+        <GroupBox Header="{wpf:Text Pdf.LabelMargins}">
+            <wpf:RowsPanel>
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelTop}">
+                    <TextBox x:Name="TopTextBox" Width="90" TextAlignment="Right" Text="{Binding MarginTop, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
+                </wpf:SettingRow>
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelBottom}">
+                    <TextBox x:Name="BottomTextBox" Width="90" TextAlignment="Right" Text="{Binding MarginBottom, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
+                </wpf:SettingRow>
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelLeft}">
+                    <TextBox x:Name="LeftTextBox" Width="90" TextAlignment="Right" Text="{Binding MarginLeft, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
+                </wpf:SettingRow>
+                <wpf:SettingRow Header="{wpf:Text Pdf.LabelRight}">
+                    <TextBox x:Name="RightTextBox" Width="90" TextAlignment="Right" Text="{Binding MarginRight, Mode=TwoWay, UpdateSourceTrigger=LostFocus, StringFormat={}{0:F2}}" ToolTip="0–10000"/>
+                </wpf:SettingRow>
+            </wpf:RowsPanel>
         </GroupBox>
     </StackPanel>
 </UserControl>

@@ -37,7 +37,7 @@ using log4net;
 
 using Greenshot.Base.Languages;
 
-namespace Greenshot.Helpers
+namespace Greenshot.Plugin.Print
 {
     /// <summary>
     /// Description of PrintHelper.
@@ -200,7 +200,7 @@ namespace Greenshot.Helpers
             DialogResult? ret = null;
             if (PromptOptions)
             {
-                var printOptionsWindow = new Greenshot.Views.PrintOptionsWindow();
+                var printOptionsWindow = new PrintOptionsWindow();
                 bool? result = printOptionsWindow.ShowDialog();
                 ret = result == true ? DialogResult.OK : DialogResult.Cancel;
             }
