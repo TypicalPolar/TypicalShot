@@ -19,7 +19,7 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-using System;
+using System.Linq;
 using System.Numerics;
 using SixLabors.ImageSharp;
 using SixLabors.ImageSharp.Drawing;
@@ -36,7 +36,7 @@ namespace Greenshot.ImageSharpDrawing
     public static class SpeechBubbles
     {
         /// <summary>
-        /// Like SpeechbubbleContainer.Draw without the text: the shadow (the outline of box and tail, 1 to 5 pixels away), the inside, then the line
+        /// Like SpeechbubbleContainer.Draw without the text: the shadow (the outline, 1 to 5 pixels away), the inside, then the line
         /// around box and tail
         /// </summary>
         /// <param name="image">The image, any pixel type</param>
@@ -52,56 +52,18 @@ namespace Greenshot.ImageSharpDrawing
         public static void Bubble(Image image, ImageValues values, Rectangle rect, Point target, int lineThickness, Rgba32 lineColor, Rgba32 fillColor, bool shadow,
             Matrix3x2? turn = null)
         {
-            // The editor draws the line of the tail outside of the box and the line of the box outside of the tail: the line around both together
-            var bubble = BoxShape(rect, lineThickness).Clip(new ShapeOptions { ClippingOperation = ClippingOperation.Union }, TailShape(rect, target));
+            var bubble = Outline(rect, target);
             // The editor's bubble shadow starts one pixel further than that of the other elements
             Shapes.Draw(image, values, bubble, lineThickness, lineColor, fillColor, shadow, shadowOffset: 1, turn: turn);
         }
 
         /// <summary>
-        /// The box with round corners, like SpeechbubbleContainer.CreateBubble: the corners are quarter circles of a diameter up to 30 which leaves
-        /// room for the line
+        /// Box and tail as one shape, the same as the editor's (SpeechbubbleContainer.CreateOutline)
         /// </summary>
-        internal static IPath BoxShape(Rectangle rect, int lineThickness)
+        internal static IPath Outline(Rectangle rect, Point target)
         {
-            int smallerSideLength = Math.Min(rect.Width, rect.Height);
-            // The diameter of the round corners
-            int cornerSize = Math.Min(30, smallerSideLength / 2 - lineThickness);
-            float left = rect.X, top = rect.Y;
-            if (cornerSize <= 0)
-            {
-                return new RectangularPolygon(left, top, rect.Width, rect.Height);
-            }
-            // Quarter circles, clockwise from the top left corner
-            var radius = new SizeF(cornerSize / 2f, cornerSize / 2f);
-            float right = left + rect.Width - radius.Width, bottom = top + rect.Height - radius.Height;
-            return new Polygon(
-                new ArcLineSegment(new PointF(left + radius.Width, top + radius.Height), radius, 0, 180, 90),
-                new ArcLineSegment(new PointF(right, top + radius.Height), radius, 0, 270, 90),
-                new ArcLineSegment(new PointF(right, bottom), radius, 0, 0, 90),
-                new ArcLineSegment(new PointF(left + radius.Width, bottom), radius, 0, 90, 90));
-        }
-
-        /// <summary>
-        /// The tail, like SpeechbubbleContainer.CreateTail: a triangle from the middle of the box (its base across the direction, as wide as a tenth
-        /// of width and height together, at most half of either) with its tip exactly on the target
-        /// </summary>
-        internal static IPath TailShape(Rectangle rect, Point target)
-        {
-            float centerX = rect.Left + rect.Width / 2f;
-            float centerY = rect.Top + rect.Height / 2f;
-            float tailWidth = (Math.Abs(rect.Width) + Math.Abs(rect.Height)) / 20;
-            tailWidth = Math.Min(Math.Abs(rect.Width) / 2, tailWidth);
-            tailWidth = Math.Min(Math.Abs(rect.Height) / 2, tailWidth);
-            float dx = target.X - centerX;
-            float dy = target.Y - centerY;
-            double length = Math.Sqrt(dx * dx + dy * dy);
-            float normalX = length > 0 ? (float)(-dy / length) : 1;
-            float normalY = length > 0 ? (float)(dx / length) : 0;
-            return new Polygon(new LinearLineSegment(
-                new PointF(centerX + normalX * tailWidth, centerY + normalY * tailWidth),
-                new PointF(centerX - normalX * tailWidth, centerY - normalY * tailWidth),
-                new PointF(target.X, target.Y)));
+            var points = SpeechBubbleOutline.Create(rect.X, rect.Y, rect.Width, rect.Height, target.X, target.Y);
+            return new Polygon(new CubicBezierLineSegment(points.Select(point => new PointF(point.X, point.Y)).ToArray()));
         }
     }
 }

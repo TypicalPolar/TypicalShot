@@ -33,6 +33,8 @@ namespace Greenshot.Editor.Drawing.Adorners
     /// </summary>
     public sealed class TargetAdorner : AbstractAdorner
     {
+        private bool _isMoveMadeUndoable;
+
         public TargetAdorner(IDrawableContainer owner, Point location, Color? fillColor = null, Color? outlineColor = null) : base(owner)
         {
             Location = location;
@@ -48,6 +50,7 @@ namespace Greenshot.Editor.Drawing.Adorners
         public override void MouseDown(object sender, MouseEventArgs mouseEventArgs)
         {
             EditStatus = EditStatus.MOVING;
+            _isMoveMadeUndoable = false;
         }
 
         /// <summary>
@@ -60,6 +63,13 @@ namespace Greenshot.Editor.Drawing.Adorners
             if (EditStatus != EditStatus.MOVING)
             {
                 return;
+            }
+
+            if (!_isMoveMadeUndoable)
+            {
+                // One undo step per drag. Undoing a move of the owner restores this location too, so a drag needs its own step
+                _isMoveMadeUndoable = true;
+                Owner.MakeBoundsChangeUndoable(false);
             }
 
             Owner.Invalidate();

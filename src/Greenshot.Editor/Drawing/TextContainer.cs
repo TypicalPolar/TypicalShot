@@ -24,7 +24,9 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Drawing2D;
+using System.Drawing.Imaging;
 using System.Drawing.Text;
+using System.Runtime.InteropServices;
 using System.Runtime.Serialization;
 using System.Windows.Forms;
 using Dapplo.Windows.Common.Extensions;
@@ -34,6 +36,7 @@ using Greenshot.Base.Core;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Drawing;
 using Greenshot.Base.Languages;
+using Greenshot.Editor.Controls;
 using Greenshot.Editor.Drawing.Fields;
 using Greenshot.Editor.Memento;
 
@@ -53,7 +56,7 @@ namespace Greenshot.Editor.Drawing
         [NonSerialized] private Font _font;
         public Font Font => _font;
 
-        [NonSerialized] private TextBox _textBox;
+        [NonSerialized] private AlignedTextBox _textBox;
 
         /// <summary>
         /// The StringFormat object is not serializable!!
@@ -294,10 +297,9 @@ namespace Greenshot.Editor.Drawing
 
         private void CreateTextBox()
         {
-            _textBox = new TextBox
+            _textBox = new AlignedTextBox
             {
                 ImeMode = ImeMode.NoControl,
-                Multiline = true,
                 AcceptsTab = true,
                 AcceptsReturn = true,
                 BorderStyle = BorderStyle.None,
@@ -603,6 +605,8 @@ namespace Greenshot.Editor.Drawing
                     break;
             }
 
+            _textBox.VerticalAlignment = (StringAlignment) GetFieldValue(FieldType.TEXT_VERTICAL_ALIGNMENT);
+
             var lineColor = GetFieldValueAsColor(FieldType.LINE_COLOR);
             _textBox.ForeColor = lineColor;
         }
@@ -671,7 +675,7 @@ namespace Greenshot.Editor.Drawing
             graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
             graphics.CompositingQuality = CompositingQuality.HighQuality;
             graphics.PixelOffsetMode = PixelOffsetMode.None;
-            graphics.TextRenderingHint = TextRenderingHint.SystemDefault;
+            SetTextRendering(graphics);
 
             var rect = new NativeRect(Left, Top, Width, Height).Normalize();
             if (Selected && rm == RenderMode.EDIT)
@@ -692,6 +696,51 @@ namespace Greenshot.Editor.Drawing
             bool drawShadow = shadow && (fillColor == Color.Transparent || fillColor == Color.Empty);
 
             DrawText(graphics, rect, lineThickness, lineColor, drawShadow, _stringFormat, text, _font);
+        }
+
+        /// <summary>
+        /// Draw the text with ClearType, like the text box in which it is edited, so it doesn't change when the editing ends. Not with
+        /// SystemDefault: Windows can switch the smoothing off, e.g. over Remote Desktop, and the picture would keep the jagged letters.
+        /// ClearType needs something solid behind the letters, on transparent pixels it leaves black edges.
+        /// </summary>
+        protected void SetTextRendering(Graphics graphics) =>
+            graphics.TextRenderingHint = IsOnSolidGround() ? TextRenderingHint.ClearTypeGridFit : TextRenderingHint.AntiAlias;
+
+        private bool IsOnSolidGround()
+        {
+            if (GetFieldValueAsColor(FieldType.FILL_COLOR).A == 255 || InternalParent?.Image is not Bitmap image || !Image.IsAlphaPixelFormat(image.PixelFormat))
+            {
+                return true;
+            }
+
+            var area = Rectangle.Intersect(new NativeRect(Left, Top, Width, Height).Normalize(), new Rectangle(Point.Empty, image.Size));
+            if (area.Width <= 0 || area.Height <= 0)
+            {
+                return true;
+            }
+
+            var data = image.LockBits(area, ImageLockMode.ReadOnly, PixelFormat.Format32bppArgb);
+            try
+            {
+                var row = new int[area.Width];
+                for (int y = 0; y < area.Height; y++)
+                {
+                    Marshal.Copy(data.Scan0 + y * data.Stride, row, 0, row.Length);
+                    foreach (int pixel in row)
+                    {
+                        if (((pixel >> 24) & 0xFF) != 255)
+                        {
+                            return false;
+                        }
+                    }
+                }
+
+                return true;
+            }
+            finally
+            {
+                image.UnlockBits(data);
+            }
         }
 
         /// <summary>
