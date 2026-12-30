@@ -11,8 +11,7 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/images/editor-dark.png">
-    <img src="docs/images/editor-light.png" alt="The editor of TypicalShot: a chart with a red frame, an arrow, a numbered label and a text drawn on it, and an email address made unreadable">
+    <img src="docs/images/editor-dark.png" alt="The editor of TypicalShot: a chart with a red frame, an arrow, a numbered label and a text drawn on it, and an email address made unreadable">
   </picture>
 </p>
 
