@@ -171,6 +171,11 @@ namespace Greenshot.Plugin.T3Code
         string PasteYourself { get; }
 
         /// <summary>
+        /// The capture is on the clipboard, but not in a new thread yet: start the thread in T3 Code if it isn't shown, click its message box and press Ctrl+V.
+        /// </summary>
+        string StartYourself { get; }
+
+        /// <summary>
         /// Recognized text, you can correct it before you send it:
         /// </summary>
         string RecognizedText { get; }

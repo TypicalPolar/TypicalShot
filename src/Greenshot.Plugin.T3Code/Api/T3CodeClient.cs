@@ -29,10 +29,12 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Dapplo.Windows.Input.Enums;
 using Greenshot.Base.Core;
 using Greenshot.Base.Http;
 using Greenshot.Base.Languages;
 using Greenshot.Base.Threading;
+using log4net;
 
 namespace Greenshot.Plugin.T3Code.Api;
 
@@ -42,6 +44,7 @@ namespace Greenshot.Plugin.T3Code.Api;
 /// </summary>
 public sealed class T3CodeClient
 {
+    private static readonly ILog Log = LogManager.GetLogger(typeof(T3CodeClient));
     internal const string ThreadsPath = "/api/orchestration/shell?omitIdleSubagents=1&compactShell=1";
     private static readonly TimeSpan KeyLifetime = TimeSpan.FromMinutes(30);
     private readonly string _home;
@@ -120,18 +123,63 @@ public sealed class T3CodeClient
     }
 
     /// <summary>
-    /// Show the thread, or a new thread of the project, in the T3 Code app
+    /// Show the thread, or a new thread of the project, in the T3 Code app. For a new thread on another computer this shows the
+    /// thread to start it from, <see cref="T3CodeComposer"/> does the rest.
     /// </summary>
     public async Task OpenAsync(T3Target target, CancellationToken cancellationToken)
     {
-        if (target.IsNewThread)
+        if (target.IsNewThread && target.StartFrom == null)
         {
             // Returns when the app shows the new thread. The path can't end with a backslash, that would escape the quote
             await RunAsync($"app \"{target.Project.WorkspaceRoot.TrimEnd('\\')}\"", cancellationToken).ConfigureAwait(false);
             return;
         }
 
-        using var process = Process.Start(new ProcessStartInfo(target.Link) { UseShellExecute = true });
+        using var process = Process.Start(new ProcessStartInfo((target.StartFrom ?? target).Link) { UseShellExecute = true });
+    }
+
+    /// <summary>
+    /// The keys which start a new thread in the project of the shown thread, the user can change them in T3 Code
+    /// </summary>
+    internal VirtualKeyCode[] GetNewThreadKeys()
+    {
+        try
+        {
+            using var bindings = JsonDocument.Parse(File.ReadAllText(Path.Combine(_home, "userdata", "keybindings.json")));
+            // The last one counts
+            var keys = bindings.RootElement.EnumerateArray()
+                .Where(binding => binding.GetProperty("command").GetString() == "chat.newLocal")
+                .Select(binding => ParseKeys(binding.GetProperty("key").GetString()))
+                .LastOrDefault(parsed => parsed != null);
+            if (keys != null)
+            {
+                return keys;
+            }
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or JsonException or KeyNotFoundException or InvalidOperationException)
+        {
+            Log.Warn("The keyboard shortcuts of T3 Code can't be read, its default is used.", exception);
+        }
+
+        return ParseKeys("mod+shift+n");
+    }
+
+    /// <returns>null for keys which aren't a letter or digit with Ctrl or Alt</returns>
+    private static VirtualKeyCode[] ParseKeys(string text)
+    {
+        var parts = (text ?? "").ToLowerInvariant().Split('+');
+        string key = parts[parts.Length - 1];
+        var modifiers = parts.Take(parts.Length - 1).Select(part => part switch
+        {
+            "mod" or "ctrl" or "control" => VirtualKeyCode.Control,
+            "shift" => VirtualKeyCode.Shift,
+            "alt" => VirtualKeyCode.Menu,
+            _ => VirtualKeyCode.None
+        }).ToList();
+        bool valid = key.Length == 1 && key[0] is (>= 'a' and <= 'z') or (>= '0' and <= '9') && !modifiers.Contains(VirtualKeyCode.None)
+            && (modifiers.Contains(VirtualKeyCode.Control) || modifiers.Contains(VirtualKeyCode.Menu));
+        // The codes of letters and digits are those of the capital letters and digits
+        return valid ? modifiers.Append((VirtualKeyCode)char.ToUpperInvariant(key[0])).ToArray() : null;
     }
 
     /// <summary>

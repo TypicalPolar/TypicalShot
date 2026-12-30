@@ -66,9 +66,14 @@ public sealed class T3Target
     public bool IsNewThread => ThreadId == null;
 
     /// <summary>
-    /// Remembered in the configuration
+    /// For a new thread on another computer: the thread of the same project from which T3 Code starts it, null: not needed
     /// </summary>
-    public string Key => IsNewThread ? "project:" + Project.Id : ThreadId;
+    public T3Target StartFrom { get; set; }
+
+    /// <summary>
+    /// Remembered in the configuration. Projects of two computers can have the same id
+    /// </summary>
+    public string Key => !IsNewThread ? ThreadId : StartFrom == null ? "project:" + Project.Id : $"project:{EnvironmentId}:{Project.Id}";
 
     /// <summary>
     /// Opens the thread in the T3 Code app
@@ -98,7 +103,7 @@ public sealed class T3Target
     /// <param name="json">the answer of the server</param>
     /// <param name="environmentId">the id of its computer</param>
     /// <param name="computer">the name of another computer, null: this one. T3 Code can't be told from outside to start a new thread
-    /// on another computer, so these projects only have their threads.</param>
+    /// on another computer, only from a thread of the project: a project there without threads isn't listed.</param>
     public static IReadOnlyList<T3Target> Parse(string json, string environmentId, string computer = null)
     {
         using var document = JsonDocument.Parse(json);
@@ -124,9 +129,14 @@ public sealed class T3Target
 
         return projects.Values
             .OrderByDescending(project => threads[project].Select(thread => thread.LastActivity).DefaultIfEmpty().Max())
-            .SelectMany(project => (computer == null ? new[] { new T3Target { EnvironmentId = environmentId, Project = project } } : Array.Empty<T3Target>())
-                .Concat(threads[project].OrderByDescending(thread => thread.LastActivity)))
+            .SelectMany(project => WithNewThread(project, threads[project].OrderByDescending(thread => thread.LastActivity).ToList()))
             .ToList();
+
+        IEnumerable<T3Target> WithNewThread(T3Project project, IReadOnlyList<T3Target> own)
+        {
+            var newThread = new T3Target { EnvironmentId = environmentId, Project = project, StartFrom = computer == null ? null : own.FirstOrDefault() };
+            return computer == null || newThread.StartFrom != null ? new[] { newThread }.Concat(own) : own;
+        }
     }
 
     private static bool IsSubAgent(JsonElement thread) =>

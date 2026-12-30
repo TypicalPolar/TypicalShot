@@ -37,8 +37,9 @@ Its projects are then in the list, with the name of the computer behind them.
   (or with the label of the link) under *Sharing & access*; revoke it there.
 - The key is renewed when it is used. After 30 days without use the computer has to be added again.
 - The address in the link must be reachable from this computer. Without https it is only accepted in your own network (or Tailscale).
-- **+ New thread** is only there for the projects of this computer: T3 Code has no way to ask for one on another computer. Start the
-  thread in T3 Code, then it is in the list.
+- **+ New thread** works there too: T3 Code first shows the latest thread of the project, then TypicalShot presses the T3 Code shortcut
+  for a new thread in the same project (Ctrl+Shift+N, or what you chose in T3 Code). A project there without any thread isn't in the
+  list, start its first thread in T3 Code.
 - A computer which doesn't answer within 10 seconds is named above the buttons, the others are listed anyway.
 
 ## What it needs
@@ -66,7 +67,9 @@ T3 Code has no official way for another program to do this, so an update of T3 C
    can only read and ends by itself from `t3 auth session issue`, and reads the thread list. The key is kept in memory only and
    only sent to this computer. The lists of paired computers come from `T3Computers`: a token of `/oauth/token` with the scope
    `orchestration:read`, bound to a key pair (DPoP).
-2. It opens the thread with a `t3code://threads/...` link, or a new thread with `t3 app <project folder>`.
+2. It opens the thread with a `t3code://threads/...` link, or a new thread with `t3 app <project folder>`. For a new thread
+   on another computer it opens the latest thread of the project, and `T3CodeComposer` presses the keys of `chat.newLocal` (from
+   `keybindings.json` of T3 Code) once that thread is shown.
 3. `T3CodeComposer` waits with UI Automation until the window shows the thread, then presses Ctrl+V. A message which isn't sent exists
    only in the window of T3 Code, the server can't add to it.
 
