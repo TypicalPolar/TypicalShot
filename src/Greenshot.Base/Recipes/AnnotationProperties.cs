@@ -91,7 +91,7 @@ namespace Greenshot.Base.Recipes
                 Number("TailOffsetX", "Moves the tail point to the right"), Number("TailOffsetY", "Moves the tail point down"),
                 Number("TailX", "The tail point, with TailY"), Number("TailY", "The tail point, with TailX")
             },
-            ["StepLabel"] = new[] { Number("Number", "The number shown"), FillColor, LineColor, Shadow },
+            ["StepLabel"] = new[] { Number("Number", "The number shown"), FillColor, LineColor, Shadow, new ParameterContract("Shape", description: "RoundedSquare, Circle, Drop or ClassicCircle (without it)") },
             ["Image"] = new[] { FilePath, ImageData, Shadow },
             ["Icon"] = new[] { FilePath },
             ["Cursor"] = new[] { new ParameterContract("CursorName", description: "A Windows cursor: Arrow, Hand, IBeam, ..."), FilePath, ImageData, Number("HotspotX", "The hot spot of the cursor image"), Number("HotspotY", "The hot spot of the cursor image") },

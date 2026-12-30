@@ -325,6 +325,7 @@ namespace Greenshot.Tests.ImageSharpDrawing
             var label = new StepLabelContainer(surface) { Left = 30, Top = 20, Width = 40, Height = 40 };
             surface.AddElement(label, false, false);
             label.SetFieldValue(FieldType.LINE_THICKNESS, lineThickness);
+            label.SetFieldValue(FieldType.COUNTER_SHAPE, CounterShape.ClassicCircle);
             label.SetFieldValue(FieldType.LINE_COLOR, Color.White);
             label.SetFieldValue(FieldType.FILL_COLOR, Color.DarkRed);
             label.SetFieldValue(FieldType.SHADOW, shadow);
@@ -341,6 +342,30 @@ namespace Greenshot.Tests.ImageSharpDrawing
 
             // The glyph of the number differs a little
             AssertSame(expected, actual, 0.06);
+        }
+
+        [Theory]
+        [InlineData(CounterShape.RoundedSquare, 0, false, 7)]
+        [InlineData(CounterShape.RoundedSquare, 3, true, 24)]
+        [InlineData(CounterShape.Circle, 0, false, 7)]
+        [InlineData(CounterShape.Circle, 2, true, 24)]
+        [InlineData(CounterShape.Drop, 0, false, 7)]
+        [InlineData(CounterShape.Drop, 2, true, 100)]
+        public void CounterShapes_AsTheEditor(CounterShape shape, int lineThickness, bool shadow, int number)
+        {
+            using var surface = CreateSurface();
+            var label = new StepLabelContainer(surface) { Left = 30, Top = 20, Width = 40, Height = 40 };
+            surface.AddElement(label, false, false);
+            surface.CounterStart = number;
+            label.SetFieldValue(FieldType.COUNTER_SHAPE, shape);
+            label.SetFieldValue(FieldType.LINE_THICKNESS, lineThickness);
+            label.SetFieldValue(FieldType.LINE_COLOR, Color.White);
+            label.SetFieldValue(FieldType.FILL_COLOR, Color.DarkRed);
+            label.SetFieldValue(FieldType.SHADOW, shadow);
+            Assert.Equal(number.ToString(), label.NumberText);
+
+            var draw = ElementDrawing.Of(label, new Dapplo.Windows.Common.Structs.NativePoint(0, 0));
+            AssertSame(Gdi(graphics => label.Draw(graphics, RenderMode.EXPORT)), Sharp(image => draw(image, ImageValues.Srgb)));
         }
 
         /// <summary>

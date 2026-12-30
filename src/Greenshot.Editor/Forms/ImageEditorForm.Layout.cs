@@ -201,6 +201,7 @@ namespace Greenshot.Editor.Forms
             obfuscateModeButton.Label = Texts.Editor.ObfuscateMode;
             highlightModeButton.Label = Texts.Editor.HighlightMode;
             arrowHeadsDropDownButton.Label = Texts.Editor.Arrowheads;
+            counterShapeButton.Label = Texts.Editor.CounterShape;
         }
 
         #region Tabs

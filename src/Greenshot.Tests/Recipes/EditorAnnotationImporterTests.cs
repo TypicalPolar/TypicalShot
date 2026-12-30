@@ -142,12 +142,14 @@ namespace Greenshot.Tests.Recipes
                 Height = 28,
                 Number = 5
             };
+            label.SetFieldValue(FieldType.COUNTER_SHAPE, CounterShape.Circle);
 
             var dict = EditorAnnotationImporter.ConvertContainerToAnnotation(label);
 
             Assert.NotNull(dict);
             Assert.Equal("StepLabel", dict["Type"]);
             Assert.Equal(5, dict["Number"]);
+            Assert.Equal("Circle", dict["Shape"]);
             Assert.Equal("5", dict["Text"]);
         }
 

@@ -398,6 +398,8 @@ namespace Greenshot.Recipes.Steps
             stepLabel.SetFieldValue(FieldType.FILL_COLOR, GetColor(p, "FillColor", Color.DarkRed));
             stepLabel.SetFieldValue(FieldType.LINE_COLOR, GetColor(p, "LineColor", Color.White));
             stepLabel.SetFieldValue(FieldType.SHADOW, GetBool(p, "Shadow", false));
+            // A recipe from before there was a choice keeps its look
+            stepLabel.SetFieldValue(FieldType.COUNTER_SHAPE, Enum.TryParse<CounterShape>(GetString(p, "Shape"), true, out var shape) && Enum.IsDefined(typeof(CounterShape), shape) ? shape : CounterShape.ClassicCircle);
             return stepLabel;
         }
 

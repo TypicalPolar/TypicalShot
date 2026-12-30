@@ -245,6 +245,7 @@ namespace Greenshot.Tests.Recipes
             {
                 Type = "StepLabel",
                 StepNumber = 7,
+                CounterShape = "Drop",
                 FillColor = "#AA0000",
                 LineColor = "#FFFFFF",
                 Shadow = true
@@ -261,6 +262,10 @@ namespace Greenshot.Tests.Recipes
             var restored = DrawableItemViewModel.FromDictionary(dict);
             Assert.Equal("StepLabel", restored.Type);
             Assert.Equal(7, restored.StepNumber);
+            Assert.Equal("Drop", restored.CounterShape);
+            // A recipe from before there was a choice
+            dict.Remove("Shape");
+            Assert.Equal("ClassicCircle", DrawableItemViewModel.FromDictionary(dict).CounterShape);
             Assert.True(restored.Shadow);
             Assert.Equal("#AA0000", restored.FillColor);
             Assert.Equal("#FFFFFF", restored.LineColor);

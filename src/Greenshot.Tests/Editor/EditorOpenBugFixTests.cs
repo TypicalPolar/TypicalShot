@@ -23,6 +23,7 @@ using System;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 using System.Threading;
 using System.Windows.Forms;
@@ -135,6 +136,35 @@ namespace Greenshot.Tests.Editor
             Assert.True(counter.ClickableAt(65, 65));
             Assert.False(counter.ClickableAt(120, 120));
             Assert.Same(counter, surface.Elements.ClickableElementAt(65, 65));
+        });
+
+        /// <summary>
+        /// The shape of a counter is stored with it; a counter from before there was a choice stays the circle it was
+        /// </summary>
+        [Theory]
+        [InlineData(CounterShape.Drop, true, CounterShape.Drop)]
+        [InlineData(CounterShape.RoundedSquare, false, CounterShape.ClassicCircle)]
+        public void TheShapeOfACounterIsStored(CounterShape shape, bool hasShape, CounterShape expected) => Sta(() =>
+        {
+            using var surface = new Surface(new Bitmap(200, 200));
+            var counter = new StepLabelContainer(surface) { Left = 50, Top = 50, Width = 30, Height = 30 };
+            counter.SetFieldValue(FieldType.COUNTER_SHAPE, shape);
+            surface.AddElement(counter, false);
+            if (!hasShape)
+            {
+                counter.RemoveField(counter.GetField(FieldType.COUNTER_SHAPE));
+            }
+
+            using var stream = new MemoryStream();
+            surface.SaveElementsToStream(stream);
+            stream.Position = 0;
+            using var loadedSurface = new Surface(new Bitmap(200, 200));
+            loadedSurface.LoadElementsFromStream(stream);
+
+            Assert.Equal(expected, Assert.Single(loadedSurface.Elements.OfType<StepLabelContainer>()).GetFieldValue(FieldType.COUNTER_SHAPE));
+            // The shape used last is kept in the configuration
+            var converter = new Greenshot.Editor.Configuration.GreenshotEditorObjectValueConverter();
+            Assert.Equal(shape, converter.ConvertFromString(converter.ConvertToString(shape)));
         });
 
         /// <summary>

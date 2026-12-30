@@ -119,6 +119,13 @@ namespace Greenshot.Editor.Drawing
                         return (_, _) => { };
                     }
                     string number = label.NumberText;
+                    if (label.Shape != CounterShape.ClassicCircle)
+                    {
+                        var outline = label.CreateOutline(origin).Select(point => new PointF(point.X, point.Y)).ToArray();
+                        float numberSize = CounterOutline.NumberFontSize(label.Shape, rect.Width, rect.Height, lineThickness, number);
+                        return (image, values) => Texts.Counter(image, values, outline, bounds, number, CounterOutline.NumberFont, numberSize,
+                            lineThickness, lineColor, fillColor, shadow);
+                    }
                     float fontSize = label.NumberFontSize(number);
                     string labelFont = FontFamily.GenericSansSerif.Name;
                     bool asRectangle = label.DrawAsRectangle;

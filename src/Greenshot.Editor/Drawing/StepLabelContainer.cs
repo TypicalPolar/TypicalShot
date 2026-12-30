@@ -23,6 +23,8 @@ using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using System.Linq;
+using System.Numerics;
 using System.Runtime.Serialization;
 using System.Windows.Forms;
 using Dapplo.Windows.Common.Extensions;
@@ -30,6 +32,7 @@ using Dapplo.Windows.Common.Structs;
 using Greenshot.Base.Interfaces;
 using Greenshot.Base.Interfaces.Drawing;
 using Greenshot.Editor.Drawing.Fields;
+using Greenshot.Editor.Helpers;
 
 namespace Greenshot.Editor.Drawing
 {
@@ -107,6 +110,12 @@ namespace Greenshot.Editor.Drawing
                 // actively set because AddField above uses false as default but overrides it with current value from config file
                 SetFieldValue(FieldType.SHADOW, false);
             }
+            if (!HasField(FieldType.COUNTER_SHAPE))
+            {
+                AddField(GetType(), FieldType.COUNTER_SHAPE, CounterShape.ClassicCircle);
+                // actively set because a counter from before there was a choice keeps its look, whatever was used last
+                SetFieldValue(FieldType.COUNTER_SHAPE, CounterShape.ClassicCircle);
+            }
         }
 
         /// <summary>
@@ -164,6 +173,7 @@ namespace Greenshot.Editor.Drawing
             AddField(GetType(), FieldType.LINE_COLOR, Color.White);
             AddField(GetType(), FieldType.LINE_THICKNESS, 0);
             AddField(GetType(), FieldType.SHADOW, false);
+            AddField(GetType(), FieldType.COUNTER_SHAPE, CounterShape.RoundedSquare);
             AddField(GetType(), FieldType.FLAGS, FieldFlag.COUNTER);
         }
 
@@ -211,12 +221,18 @@ namespace Greenshot.Editor.Drawing
             graphics.CompositingQuality = CompositingQuality.HighQuality;
             graphics.PixelOffsetMode = PixelOffsetMode.None;
             graphics.TextRenderingHint = TextRenderingHint.AntiAliasGridFit;
-            string text = ((Surface) Parent).CountStepLabels(this).ToString();
+            string text = NumberText;
             var rect = new NativeRect(Left, Top, Width, Height).Normalize();
             Color fillColor = GetFieldValueAsColor(FieldType.FILL_COLOR);
             Color lineColor = GetFieldValueAsColor(FieldType.LINE_COLOR);
             int lineThickness = GetFieldValueAsInt(FieldType.LINE_THICKNESS);
             bool shadow = GetFieldValueAsBool(FieldType.SHADOW);
+
+            if (Shape != CounterShape.ClassicCircle)
+            {
+                DrawModern(graphics, text, lineThickness, lineColor, fillColor, shadow);
+                return;
+            }
 
             if (_drawAsRectangle)
             {
@@ -233,6 +249,89 @@ namespace Greenshot.Editor.Drawing
         }
 
         /// <summary>
+        /// The shape with its shadow, then the number exactly in the middle
+        /// </summary>
+        private void DrawModern(Graphics graphics, string text, int lineThickness, Color lineColor, Color fillColor, bool shadow)
+        {
+            using var outline = new GraphicsPath();
+            outline.AddBeziers(CreateOutline(Point.Empty).Select(point => new PointF(point.X, point.Y)).ToArray());
+            outline.CloseFigure();
+
+            bool lineVisible = lineThickness > 0 && Colors.IsVisible(lineColor);
+            if (shadow && (lineVisible || Colors.IsVisible(fillColor)))
+            {
+                DrawShadow(lineThickness, (alpha, currentStep, shadowPen, nil) =>
+                {
+                    var state = graphics.Save();
+                    graphics.TranslateTransform(currentStep, currentStep);
+                    graphics.DrawPath(shadowPen, outline);
+                    graphics.Restore(state);
+                });
+            }
+
+            if (Colors.IsVisible(fillColor))
+            {
+                using var brush = new SolidBrush(fillColor);
+                graphics.FillPath(brush, outline);
+            }
+
+            if (lineVisible)
+            {
+                using var pen = new Pen(lineColor, lineThickness);
+                graphics.DrawPath(pen, outline);
+            }
+
+            // As a path: Windows places text on whole pixels, which isn't the middle
+            using var number = new GraphicsPath(FillMode.Winding);
+            using (var family = CreateNumberFamily())
+            {
+                var style = family.IsStyleAvailable(FontStyle.Bold) ? FontStyle.Bold : FontStyle.Regular;
+                number.AddString(text, family, (int)style, CounterOutline.NumberFontSize(Shape, Width, Height, lineThickness, text), PointF.Empty, StringFormat.GenericTypographic);
+            }
+
+            // Flat, as the bounds of curves have their control points in them
+            number.Flatten(null, 0.05f);
+            var numberBounds = number.GetBounds();
+            var rect = new NativeRect(Left, Top, Width, Height).Normalize();
+            using (var toMiddle = new Matrix())
+            {
+                toMiddle.Translate(rect.Left + (rect.Width - 1 - numberBounds.Width) / 2 - numberBounds.Left, rect.Top + (rect.Height - 1 - numberBounds.Height) / 2 - numberBounds.Top);
+                number.Transform(toMiddle);
+            }
+
+            using var numberBrush = new SolidBrush(lineColor);
+            graphics.FillPath(numberBrush, number);
+        }
+
+        private static FontFamily CreateNumberFamily()
+        {
+            try
+            {
+                return new FontFamily(CounterOutline.NumberFont);
+            }
+            catch (ArgumentException)
+            {
+                // Not installed
+                return new FontFamily(FontFamily.GenericSansSerif.Name);
+            }
+        }
+
+        /// <summary>
+        /// The outline of the shape, see <see cref="CounterOutline.Create"/>
+        /// </summary>
+        /// <param name="origin">Point of the surface which becomes 0,0</param>
+        internal Vector2[] CreateOutline(Point origin)
+        {
+            var rect = new NativeRect(Left, Top, Width, Height).Normalize();
+            return CounterOutline.Create(Shape, rect.Left - origin.X, rect.Top - origin.Y, rect.Width, rect.Height, GetFieldValueAsInt(FieldType.LINE_THICKNESS));
+        }
+
+        /// <summary>
+        /// The shape of this label
+        /// </summary>
+        internal CounterShape Shape => GetFieldValue(FieldType.COUNTER_SHAPE) is CounterShape shape ? shape : CounterShape.ClassicCircle;
+
+        /// <summary>
         /// The number of this label, as drawn
         /// </summary>
         internal string NumberText => ((Surface) Parent).CountStepLabels(this).ToString();
@@ -243,7 +342,7 @@ namespace Greenshot.Editor.Drawing
         internal bool DrawAsRectangle => _drawAsRectangle;
 
         /// <summary>
-        /// The size in pixels of the bold number in the generic sans serif family, so it fits the label
+        /// The size in pixels of the bold number of the classic circle in the generic sans serif family, so it fits the label
         /// </summary>
         internal float NumberFontSize(string text)
         {

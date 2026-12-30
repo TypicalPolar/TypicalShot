@@ -457,6 +457,31 @@ namespace Greenshot.Base.Languages
         string CounterStartvalue { get; }
 
         /// <summary>
+        /// Shape
+        /// </summary>
+        string CounterShape { get; }
+
+        /// <summary>
+        /// Rounded square
+        /// </summary>
+        string CounterShapeRoundedSquare { get; }
+
+        /// <summary>
+        /// Circle
+        /// </summary>
+        string CounterShapeCircle { get; }
+
+        /// <summary>
+        /// Drop
+        /// </summary>
+        string CounterShapeDrop { get; }
+
+        /// <summary>
+        /// Classic circle
+        /// </summary>
+        string CounterShapeClassicCircle { get; }
+
+        /// <summary>
         /// Crop (C)
         /// </summary>
         string Crop { get; }

@@ -166,6 +166,11 @@ namespace Greenshot.Editor.Forms
 			this.pixelSizeLabel = new ToolStripLabel();
 			this.pixelSizeUpDown = new ToolStripNumericUpDown();
 			this.arrowHeadsDropDownButton = new BindableToolStripDropDownButton();
+			this.counterShapeButton = new BindableToolStripDropDownButton();
+			this.counterRoundedSquareMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			this.counterCircleMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			this.counterDropMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+			this.counterClassicCircleMenuItem = new System.Windows.Forms.ToolStripMenuItem();
 			this.arrowHeadStartMenuItem = new ToolStripMenuItem();
 			this.arrowHeadEndMenuItem = new ToolStripMenuItem();
 			this.arrowHeadBothMenuItem = new ToolStripMenuItem();
@@ -832,6 +837,7 @@ namespace Greenshot.Editor.Forms
 									this.toothHeightUpDown,
 									this.toothRangeLabel,
 									this.toothRangeUpDown,
+									this.counterShapeButton,
 									this.counterLabel,
 									this.counterUpDown,
 									this.toolStripSeparator17,
@@ -1294,6 +1300,38 @@ namespace Greenshot.Editor.Forms
 			this.pixelSizeUpDown.GotFocus += new System.EventHandler(this.ToolBarFocusableElementGotFocus);
 			this.pixelSizeUpDown.LostFocus += new System.EventHandler(this.ToolBarFocusableElementLostFocus);
 			// 
+			// counterShapeButton
+			// 
+			this.counterShapeButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
+			this.counterShapeButton.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+									this.counterRoundedSquareMenuItem,
+									this.counterCircleMenuItem,
+									this.counterDropMenuItem,
+									this.counterClassicCircleMenuItem});
+			this.counterShapeButton.Name = "counterShapeButton";
+			this.counterShapeButton.SelectedTag = CounterShape.RoundedSquare;
+			this.counterShapeButton.Tag = CounterShape.RoundedSquare;
+			// 
+			// counterRoundedSquareMenuItem
+			// 
+			this.counterRoundedSquareMenuItem.Name = "counterRoundedSquareMenuItem";
+			this.counterRoundedSquareMenuItem.Tag = CounterShape.RoundedSquare;
+			// 
+			// counterCircleMenuItem
+			// 
+			this.counterCircleMenuItem.Name = "counterCircleMenuItem";
+			this.counterCircleMenuItem.Tag = CounterShape.Circle;
+			// 
+			// counterDropMenuItem
+			// 
+			this.counterDropMenuItem.Name = "counterDropMenuItem";
+			this.counterDropMenuItem.Tag = CounterShape.Drop;
+			// 
+			// counterClassicCircleMenuItem
+			// 
+			this.counterClassicCircleMenuItem.Name = "counterClassicCircleMenuItem";
+			this.counterClassicCircleMenuItem.Tag = CounterShape.ClassicCircle;
+			// 
 			// arrowHeadsDropDownButton
 			// 
 			this.arrowHeadsDropDownButton.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.ImageAndText;
@@ -1650,6 +1688,11 @@ namespace Greenshot.Editor.Forms
 		private ToolStripLabel brightnessLabel;
 		private ToolStripMenuItem pluginToolStripMenuItem;
 		private BindableToolStripDropDownButton arrowHeadsDropDownButton;
+		private BindableToolStripDropDownButton counterShapeButton;
+		private System.Windows.Forms.ToolStripMenuItem counterRoundedSquareMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem counterCircleMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem counterDropMenuItem;
+		private System.Windows.Forms.ToolStripMenuItem counterClassicCircleMenuItem;
 
 		private ToolStripNumericUpDown pixelSizeUpDown;
 		private ToolStripLabel pixelSizeLabel;

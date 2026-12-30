@@ -1809,6 +1809,14 @@
                                                                              FontFamily="Consolas" FontSize="{wpf:FontSize 11}"
                                                                              Background="{Binding DataContext.WindowBackgroundBrush, RelativeSource={RelativeSource AncestorType=Window}}"
                                                                              Foreground="{Binding DataContext.TextPrimaryBrush, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                                                    <TextBlock Text="{wpf:Text Editor.CounterShape}" FontSize="{wpf:FontSize 10}" Margin="0,4,0,0" Foreground="{Binding DataContext.TextSecondaryBrush, RelativeSource={RelativeSource AncestorType=Window}}"/>
+                                                                    <ComboBox AutomationProperties.Name="{wpf:Text Editor.CounterShape}" SelectedValue="{Binding CounterShape, Mode=TwoWay}" SelectedValuePath="Tag"
+                                                                              Height="24" FontSize="{wpf:FontSize 11}" Margin="0,2,0,0">
+                                                                        <ComboBoxItem Content="{wpf:Text Editor.CounterShapeRoundedSquare}" Tag="RoundedSquare"/>
+                                                                        <ComboBoxItem Content="{wpf:Text Editor.CounterShapeCircle}" Tag="Circle"/>
+                                                                        <ComboBoxItem Content="{wpf:Text Editor.CounterShapeDrop}" Tag="Drop"/>
+                                                                        <ComboBoxItem Content="{wpf:Text Editor.CounterShapeClassicCircle}" Tag="ClassicCircle"/>
+                                                                    </ComboBox>
                                                                 </StackPanel>
 
                                                                 <!-- QR / Barcode Payload / Text -->

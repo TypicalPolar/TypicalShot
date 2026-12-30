@@ -569,6 +569,11 @@ namespace Greenshot.Editor.Forms
             EditorIcons.Bind(arrowHeadEndMenuItem, "ArrowRight");
             EditorIcons.Bind(arrowHeadBothMenuItem, "ArrowsHorizontal");
             EditorIcons.Bind(arrowHeadNoneMenuItem, "Minus");
+            EditorIcons.Bind(counterShapeButton, "Counter");
+            EditorIcons.Bind(counterRoundedSquareMenuItem, "Counter");
+            EditorIcons.Bind(counterCircleMenuItem, "CounterCircle");
+            EditorIcons.Bind(counterDropMenuItem, "CounterDrop");
+            EditorIcons.Bind(counterClassicCircleMenuItem, "CounterClassicCircle");
             EditorIcons.Bind(shadowButton, "Shadow");
             EditorIcons.Bind(btnConfirm, "Confirm");
             EditorIcons.Bind(btnApplyToImage, "Confirm");
@@ -2566,6 +2571,7 @@ namespace Greenshot.Editor.Forms
             Bind(highlightModeButton, "SelectedTag", _surface.FieldAggregator.GetField(FieldType.PREPARED_FILTER_HIGHLIGHT), "Value");
             Bind(arrowHeadsDropDownButton, "SelectedTag", _surface.FieldAggregator.GetField(FieldType.ARROWHEADS), "Value",
                 NotNullValidator.GetInstance());
+            Bind(counterShapeButton, "SelectedTag", _surface.FieldAggregator.GetField(FieldType.COUNTER_SHAPE), "Value", NotNullValidator.GetInstance());
             Bind(counterUpDown, "Value", _surface, "CounterStart", DecimalIntConverter.GetInstance(), NotNullValidator.GetInstance());
         }
 
@@ -2620,6 +2626,7 @@ namespace Greenshot.Editor.Forms
                 fontItalicButton.Visible = props.HasFieldValue(FieldType.FONT_ITALIC);
                 textAlignmentButton.Visible = props.HasFieldValue(FieldType.TEXT_HORIZONTAL_ALIGNMENT) || props.HasFieldValue(FieldType.TEXT_VERTICAL_ALIGNMENT);
                 shadowButton.Visible = props.HasFieldValue(FieldType.SHADOW);
+                counterShapeButton.Visible = props.HasFieldValue(FieldType.COUNTER_SHAPE);
                 counterLabel.Visible = counterUpDown.Visible = props.HasFieldValue(FieldType.FLAGS) && ((FieldFlag)props.GetFieldValue(FieldType.FLAGS)).HasFlag(FieldFlag.COUNTER);
 
                 btnConfirm.Visible = btnCancel.Visible = props.HasFieldValue(FieldType.FLAGS) && ((FieldFlag)props.GetFieldValue(FieldType.FLAGS)).HasFlag(FieldFlag.CONFIRMABLE);
@@ -3667,6 +3674,10 @@ namespace Greenshot.Editor.Forms
             this.btnFillColor.Text = Texts.Editor.Backcolor;
             this.btnLineColor.Text = Texts.Editor.Forecolor;
             this.counterLabel.Text = Texts.Editor.CounterStartvalue;
+            this.counterRoundedSquareMenuItem.Text = Texts.Editor.CounterShapeRoundedSquare;
+            this.counterCircleMenuItem.Text = Texts.Editor.CounterShapeCircle;
+            this.counterDropMenuItem.Text = Texts.Editor.CounterShapeDrop;
+            this.counterClassicCircleMenuItem.Text = Texts.Editor.CounterShapeClassicCircle;
             this.toothHeightLabel.Text = Texts.Editor.TornedgeToothsize;
             this.toothRangeLabel.Text = Texts.Editor.CutMarkToothRange;
             this.fontBoldButton.Text = Texts.Editor.Bold;
