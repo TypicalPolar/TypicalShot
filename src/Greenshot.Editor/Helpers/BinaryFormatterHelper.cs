@@ -77,6 +77,7 @@ namespace Greenshot.Editor.Helpers
             {"Greenshot.Editor.Drawing.StepLabelContainer", typeof(StepLabelContainer) },
             // Only used for the last used field values in the .ini
             {"Greenshot.Editor.Drawing.CutMarkStyle", typeof(CutMarkStyle) },
+            {"Greenshot.Editor.Drawing.CounterShape", typeof(CounterShape) },
             {"Greenshot.Editor.Drawing.CropContainer+CropModes", typeof(CropContainer.CropModes) },
             {"Greenshot.Editor.Drawing.SvgContainer", typeof(SvgContainer) },
             {"Greenshot.Editor.Drawing.Emoji.EmojiContainer", typeof(EmojiContainer) },

@@ -190,7 +190,7 @@ namespace Greenshot.Tests.Editor
                 ["btnFreehand"] = new[] { "btnLineColor", "lineThicknessUpDown" },
                 ["btnText"] = new[] { "btnLineColor", "btnFillColor", "lineThicknessUpDown", "fontFamilyComboBox", "fontSizeUpDown", "fontBoldButton", "fontItalicButton", "textAlignmentButton", "shadowButton" },
                 ["btnSpeechBubble"] = new[] { "btnLineColor", "btnFillColor", "lineThicknessUpDown", "fontFamilyComboBox", "fontSizeUpDown", "fontBoldButton", "fontItalicButton", "textAlignmentButton", "shadowButton" },
-                ["btnStepLabel"] = new[] { "btnLineColor", "btnFillColor", "counterUpDown", "shadowButton" },
+                ["btnStepLabel"] = new[] { "btnLineColor", "btnFillColor", "counterShapeButton", "counterUpDown", "shadowButton" },
                 ["btnHighlight"] = new[] { "highlightModeButton" },
                 ["btnObfuscate"] = new[] { "obfuscateModeButton" },
                 ["btnCrop"] = new[] { "btnCropDefault", "btnCropVertical", "btnCropHorizontal", "btnCropAuto", "cutMarkStyleButton", "btnConfirm", "btnCancel" }

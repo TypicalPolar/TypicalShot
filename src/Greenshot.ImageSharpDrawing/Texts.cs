@@ -166,6 +166,36 @@ namespace Greenshot.ImageSharpDrawing
         }
 
         /// <summary>
+        /// Like StepLabelContainer.DrawModern: a shape with its shadow, then the bold number, in the line color, with its digits exactly in the middle
+        /// </summary>
+        /// <param name="image">The image</param>
+        /// <param name="values">The values of the image's pixels</param>
+        /// <param name="outline">The shape in the editor's coordinates, connected Bezier curves: the start point, then three points per curve</param>
+        /// <param name="rect">The label, normalized, in the editor's coordinates</param>
+        /// <param name="number">The number of the label</param>
+        /// <param name="fontFamily">The family of the number</param>
+        /// <param name="fontSize">The size of the number in pixels</param>
+        /// <param name="lineThickness">The width of the line, 0 for none</param>
+        /// <param name="lineColor">The color of the line and the number</param>
+        /// <param name="fillColor">The color of the inside</param>
+        /// <param name="shadow">Draw the shadow of the shape</param>
+        /// <param name="turn">Turns (moves, scales) the drawing, e.g. around the centre of a turned element; null for none</param>
+        public static void Counter(Image image, ImageValues values, PointF[] outline, Rectangle rect, string number, string fontFamily, float fontSize,
+            int lineThickness, Rgba32 lineColor, Rgba32 fillColor, bool shadow, Matrix3x2? turn = null)
+        {
+            Shapes.Draw(image, values, new Polygon(new CubicBezierLineSegment(outline)), lineThickness, lineColor, fillColor, shadow, turn: turn);
+            var font = Resolve(new TextFont(fontFamily, fontSize, bold: true));
+            if (font == null || lineColor.A == 0 || string.IsNullOrEmpty(number))
+            {
+                return;
+            }
+            var digits = TextBuilder.GenerateGlyphs(number, new TextOptions(font));
+            var bounds = digits.Bounds;
+            digits = digits.Translate(rect.X + (rect.Width - 1 - bounds.Width) / 2 - bounds.Left, rect.Y + (rect.Height - 1 - bounds.Height) / 2 - bounds.Top);
+            image.Mutate(context => context.Fill(values.ColorOf(lineColor), Painting.OnPixelCenters(Painting.Turned(digits, turn))));
+        }
+
+        /// <summary>
         /// The text wrapped in the box and placed in it, cut off at the box; turned, the letters are cut off at the box, then turned
         /// </summary>
         private static void DrawIn(IImageProcessingContext context, Rectangle box, string text, Font font, Color color, TextPlacement horizontal,

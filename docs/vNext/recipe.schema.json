@@ -869,6 +869,10 @@
           "type": "integer",
           "description": "Counter sequence number for StepLabel annotations."
         },
+        "Shape": {
+          "type": "string",
+          "description": "Shape of a StepLabel annotation: RoundedSquare, Circle, Drop or ClassicCircle (the default)."
+        },
         "BlurRadius": {
           "type": "integer",
           "description": "Blur kernel radius in pixels for Blur annotations."

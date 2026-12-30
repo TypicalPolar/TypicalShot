@@ -600,7 +600,7 @@ below (`FontSize`, not `fontSize`). Loading a recipe reports a property the type
 | `Freehand` | `LineThickness`, `LineColor`, `Shadow`, `Points` |
 | `Text` | `Text`, `FontFamily`, `FontSize`, `Bold`, `Italic`, `TextAlign`, `FitToText`, `LineColor`, `LineThickness`, `FillColor`, `Shadow` |
 | `Speechbubble` | `Text`, `FontFamily`, `FontSize`, `Bold`, `LineColor`, `LineThickness`, `FillColor`, `Shadow`, `TailDirection`, `TailOffsetX`, `TailOffsetY`, `TailX`, `TailY` |
-| `StepLabel` | `Number`, `FillColor`, `LineColor`, `Shadow` |
+| `StepLabel` | `Number`, `FillColor`, `LineColor`, `Shadow`, `Shape` (`RoundedSquare`, `Circle`, `Drop` or `ClassicCircle`, which it is without it) |
 | `Image` | `FilePath`, `ImageData`, `Shadow` |
 | `Icon` | `FilePath` |
 | `Cursor` | `CursorName`, `FilePath`, `ImageData`, `HotspotX`, `HotspotY` |

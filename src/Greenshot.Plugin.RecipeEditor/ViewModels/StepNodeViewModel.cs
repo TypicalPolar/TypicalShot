@@ -308,6 +308,7 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
         private bool _fontItalic = false;
         private string _textAlignment = "Center";
         private string _arrowHeads = "END_POINT";
+        private string _counterShape = "RoundedSquare";
         private int _stepNumber = 1;
         private int _blurRadius = 10;
         private int _pixelSize = 5;
@@ -336,6 +337,7 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
         public static IReadOnlyList<string> AvailableFontFamilies { get; } = GetAvailableFonts();
         public static IReadOnlyList<string> AvailableTextAlignments { get; } = new[] { "Left", "Center", "Right" };
         public static IReadOnlyList<string> AvailableArrowHeads { get; } = new[] { "END_POINT", "START_POINT", "BOTH", "NONE" };
+        public static IReadOnlyList<string> AvailableCounterShapes { get; } = new[] { "RoundedSquare", "Circle", "Drop", "ClassicCircle" };
         public static IReadOnlyList<string> AvailableCursors { get; } = new[] { "AppStarting", "Arrow", "Cross", "Hand", "Help", "IBeam", "No", "SizeAll", "SizeNESW", "SizeNS", "SizeNWSE", "SizeWE", "UpArrow", "Wait" };
 
         private static List<string> GetAvailableFonts()
@@ -891,6 +893,12 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
             set { if (SetField(ref _arrowHeads, value)) _onChanged?.Invoke(); }
         }
 
+        public string CounterShape
+        {
+            get => _counterShape;
+            set { if (SetField(ref _counterShape, value)) _onChanged?.Invoke(); }
+        }
+
         public int StepNumber
         {
             get => _stepNumber;
@@ -1115,6 +1123,7 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
             if (IsStepLabelType)
             {
                 dict["Number"] = StepNumber;
+                dict["Shape"] = CounterShape;
                 dict["Text"] = StepNumber.ToString();
             }
             if (IsBlurType) dict["BlurRadius"] = BlurRadius;
@@ -1307,6 +1316,9 @@ namespace Greenshot.Plugin.RecipeEditor.ViewModels
 
             string ah = GetKey("ArrowHeads");
             if (ah != null) item._arrowHeads = ah;
+
+            // A recipe from before there was a choice has the classic circle
+            item._counterShape = AvailableCounterShapes.FirstOrDefault(shape => string.Equals(shape, GetKey("Shape"), StringComparison.OrdinalIgnoreCase)) ?? "ClassicCircle";
 
             int? sn = GetInt("Number");
             if (sn.HasValue) item._stepNumber = sn.Value;

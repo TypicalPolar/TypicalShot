@@ -428,6 +428,7 @@ namespace Greenshot.Plugin.RecipeEditor.Helpers
                 dict["Type"] = "StepLabel";
                 int num = stepLabel.Number;
                 dict["Number"] = num;
+                dict["Shape"] = GetVal(stepLabel, FieldType.COUNTER_SHAPE)?.ToString() ?? nameof(CounterShape.ClassicCircle);
                 dict["Text"] = num.ToString();
             }
             else if (container is IEmojiContainer emojiContainer)
