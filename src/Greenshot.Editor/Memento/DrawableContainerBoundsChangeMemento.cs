@@ -34,6 +34,8 @@ namespace Greenshot.Editor.Memento
     {
         private readonly List<Point> _points = new();
         private readonly List<Size> _sizes = new();
+        // Where the tail of a speech bubble points to, it moves along; null for other elements
+        private readonly List<Point?> _targets = new();
         private IDrawableContainerList _listOfDrawableContainer;
 
         private void StoreBounds()
@@ -42,6 +44,7 @@ namespace Greenshot.Editor.Memento
             {
                 _points.Add(drawableContainer.Location);
                 _sizes.Add(drawableContainer.Size);
+                _targets.Add((drawableContainer as DrawableContainer)?.TargetAdorner?.Location);
             }
         }
 
@@ -96,6 +99,11 @@ namespace Greenshot.Editor.Memento
                 drawableContainer.Top = _points[index].Y;
                 drawableContainer.Width = _sizes[index].Width;
                 drawableContainer.Height = _sizes[index].Height;
+                if (_targets[index] is Point target && drawableContainer is DrawableContainer { TargetAdorner: { } targetAdorner })
+                {
+                    targetAdorner.Location = target;
+                }
+
                 // After
                 drawableContainer.Invalidate();
                 drawableContainer.Parent.Modified = true;

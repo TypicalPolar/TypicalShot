@@ -52,10 +52,21 @@ internal sealed class T3CodeComposer
     }
 
     /// <summary>
-    /// Wait until the window shows the target, then paste
+    /// Wait until the window shows the target, then paste. A new thread on another computer is started first, from the thread the
+    /// window was told to show.
     /// </summary>
+    /// <param name="target">where to paste</param>
+    /// <param name="newThreadKeys">start a new thread in the project of the shown one</param>
+    /// <param name="cancellationToken">stops waiting</param>
     /// <returns>false when that didn't happen in time, nothing was pasted then</returns>
-    public async Task<bool> PasteAsync(T3Target target, CancellationToken cancellationToken)
+    public async Task<bool> PasteAsync(T3Target target, VirtualKeyCode[] newThreadKeys, CancellationToken cancellationToken) =>
+        (target.StartFrom == null || await PressAsync(target.StartFrom, newThreadKeys, cancellationToken).ConfigureAwait(false))
+        && await PressAsync(target, new[] { VirtualKeyCode.Control, VirtualKeyCode.KeyV }, cancellationToken).ConfigureAwait(false);
+
+    /// <summary>
+    /// Press the keys as soon as the window shows the target with the focus in its message box
+    /// </summary>
+    private async Task<bool> PressAsync(T3Target target, VirtualKeyCode[] keys, CancellationToken cancellationToken)
     {
         var watch = Stopwatch.StartNew();
         while (watch.Elapsed < _timeout)
@@ -80,11 +91,11 @@ internal sealed class T3CodeComposer
                     FindMessageBox(window)?.SetFocus();
                 }
 
-                // The page can still be busy with the change of the thread: look again before the paste
+                // The page can still be busy with the change of the thread: look again before the keys
                 await Task.Delay(PollInterval, cancellationToken).ConfigureAwait(false);
                 if (User32Api.GetForegroundWindow() == window && IsShown(window, target) && IsMessageBox(AutomationElement.FocusedElement))
                 {
-                    KeyboardInputGenerator.KeyCombinationPress(VirtualKeyCode.Control, VirtualKeyCode.KeyV);
+                    KeyboardInputGenerator.KeyCombinationPress(keys);
                     return true;
                 }
             }

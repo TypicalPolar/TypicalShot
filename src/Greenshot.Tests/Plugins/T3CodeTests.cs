@@ -31,6 +31,7 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Threading;
 using Dapplo.Windows.Common.Structs;
+using Dapplo.Windows.Input.Enums;
 using Greenshot.Base.Core;
 using Greenshot.Base.Core.Enums;
 using Greenshot.Base.Interfaces;
@@ -76,6 +77,39 @@ namespace Greenshot.Tests.Plugins
             Assert.Equal(@"C:\Busy", targets[0].Project.WorkspaceRoot);
             Assert.Null(targets[0].Link);
             Assert.Equal("t3code://threads/env/t3", targets[1].Link);
+        }
+
+        [Fact]
+        public void Parse_AnotherComputer_NoNewThreadInAProjectWithoutThreads()
+        {
+            const string json = @"{ ""projects"": [ { ""id"": ""p1"", ""title"": ""Empty"" } ], ""threads"": [] }";
+            Assert.Empty(T3Target.Parse(json, "remote", "Workshop"));
+            Assert.Null(Assert.Single(T3Target.Parse(json, "env")).StartFrom);
+        }
+
+        [Theory]
+        [InlineData(null, "Control,Shift,KeyN")]
+        [InlineData("not json", "Control,Shift,KeyN")]
+        [InlineData(@"[{""key"":""mod+n"",""command"":""chat.new""}]", "Control,Shift,KeyN")]
+        [InlineData(@"[{""key"":""mod+shift+n"",""command"":""chat.newLocal""},{""key"":""ctrl+alt+7"",""command"":""chat.newLocal""}]", "Control,Menu,Key7")]
+        [InlineData(@"[{""key"":""n"",""command"":""chat.newLocal""}]", "Control,Shift,KeyN")]
+        public void NewThreadKeys_AreThoseOfT3Code(string keybindings, string expected)
+        {
+            string home = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
+            Directory.CreateDirectory(Path.Combine(home, "userdata"));
+            try
+            {
+                if (keybindings != null)
+                {
+                    File.WriteAllText(Path.Combine(home, "userdata", "keybindings.json"), keybindings);
+                }
+
+                Assert.Equal(expected.Split(',').Select(key => (VirtualKeyCode)Enum.Parse(typeof(VirtualKeyCode), key)), new T3CodeClient(home).GetNewThreadKeys());
+            }
+            finally
+            {
+                Directory.Delete(home, true);
+            }
         }
 
         [Theory]
@@ -230,9 +264,11 @@ namespace Greenshot.Tests.Plugins
             computer = Assert.Single(computers.All);
             var home = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"));
             var list = await new T3CodeClient(home, computers).GetTargetsAsync(CancellationToken.None);
-            Assert.Equal(new[] { "t3", "t4", "t2", "t1" }, list.Targets.Select(target => target.Key));
+            Assert.Equal(new[] { "project:remote:p2", "t3", "t4", "t2", "project:remote:p1", "t1" }, list.Targets.Select(target => target.Key));
             Assert.Equal("Busy (Workshop)", list.Targets[0].Project.ToString());
-            Assert.Equal("t3code://threads/remote/t3", list.Targets[0].Link);
+            Assert.Equal("t3code://threads/remote/t3", list.Targets[1].Link);
+            // T3 Code starts a new thread there from the latest one of the project
+            Assert.Same(list.Targets[1], list.Targets[0].StartFrom);
             // The T3 Code of this computer isn't running: said, but the others are listed
             Assert.Contains("not running", list.Problem);
 
@@ -536,12 +572,12 @@ namespace Greenshot.Tests.Plugins
             var targets = T3Target.Parse(Snapshot, "env");
             using var image = new Bitmap(40, 30);
             await ClipboardService.Current.SetImageAsync(image, new[] { ClipboardFormat.PNG, ClipboardFormat.DIB }, cancellationToken: cancellationToken);
-            Assert.False(await new T3CodeComposer("msedge", TimeSpan.FromSeconds(3)).PasteAsync(targets[5], cancellationToken));
-            Assert.True(await new T3CodeComposer("msedge").PasteAsync(targets[1], cancellationToken));
+            Assert.False(await new T3CodeComposer("msedge", TimeSpan.FromSeconds(3)).PasteAsync(targets[5], null, cancellationToken));
+            Assert.True(await new T3CodeComposer("msedge").PasteAsync(targets[1], null, cancellationToken));
             // The page reads the clipboard a moment after the keys
             await Task.Delay(1000, cancellationToken);
             await ClipboardService.Current.SetTextAsync("first line\r\nsecond line", cancellationToken);
-            Assert.True(await new T3CodeComposer("msedge").PasteAsync(targets[1], cancellationToken));
+            Assert.True(await new T3CodeComposer("msedge").PasteAsync(targets[1], null, cancellationToken));
         }
 
         private static void RunOnSta(Action action)

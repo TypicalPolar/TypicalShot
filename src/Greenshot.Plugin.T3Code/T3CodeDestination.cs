@@ -115,9 +115,9 @@ public sealed class T3CodeDestination : DestinationBase
             }
 
             await _client.OpenAsync(choice.Target, cancellationToken).ConfigureAwait(false);
-            if (!await new T3CodeComposer().PasteAsync(choice.Target, cancellationToken).ConfigureAwait(false))
+            if (!await new T3CodeComposer().PasteAsync(choice.Target, _client.GetNewThreadKeys(), cancellationToken).ConfigureAwait(false))
             {
-                await request.Ui.NotifyAsync(new Notification(NotificationKind.Warning, texts.PasteYourself)).ConfigureAwait(false);
+                await request.Ui.NotifyAsync(new Notification(NotificationKind.Warning, choice.Target.StartFrom == null ? texts.PasteYourself : texts.StartYourself)).ConfigureAwait(false);
             }
 
             return ExportResult.Succeeded(target: "T3 Code", clearsModified: false);

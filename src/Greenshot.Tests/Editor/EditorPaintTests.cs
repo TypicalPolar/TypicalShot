@@ -24,6 +24,7 @@ using System.Reflection;
 using System.Windows.Forms;
 using Dapplo.Windows.Common.Structs;
 using Greenshot.Base.Core;
+using Greenshot.Base.Interfaces.Drawing;
 using Greenshot.Editor.Drawing;
 using Greenshot.Editor.Drawing.Fields;
 using Xunit;
@@ -159,9 +160,94 @@ namespace Greenshot.Tests.Editor
             {
                 bubble.Left = left;
                 bubble.SetTailLocation(new NativePoint(targetX, targetY));
-                using var tail = bubble.CreateTail();
-                var points = tail.PathPoints;
+                using var outline = bubble.CreateOutline();
+                var points = outline.PathPoints;
                 Assert.Contains(points, point => System.Math.Abs(point.X - targetX) < 0.01 && System.Math.Abs(point.Y - targetY) < 0.01);
+            }
+        }
+
+        private static SpeechbubbleContainer AddBubble(Surface surface)
+        {
+            var bubble = new SpeechbubbleContainer(surface) { Left = 100, Top = 100, Width = 80, Height = 40 };
+            surface.AddElement(bubble, false, false);
+            bubble.SetTailLocation(new NativePoint(150, 200));
+            return bubble;
+        }
+
+        [Fact]
+        public void SpeechBubbleTail_MovesAlong_AlsoOnUndoAndRedo()
+        {
+            using var surface = new Surface(new Bitmap(400, 400));
+            var bubble = AddBubble(surface);
+
+            bubble.MakeBoundsChangeUndoable(false);
+            bubble.MoveBy(30, -20);
+            Assert.Equal(new NativePoint(180, 180), bubble.TargetAdorner.Location);
+
+            surface.Undo();
+            Assert.Equal(new NativePoint(100, 100), bubble.Location);
+            Assert.Equal(new NativePoint(150, 200), bubble.TargetAdorner.Location);
+
+            surface.Redo();
+            Assert.Equal(new NativePoint(180, 180), bubble.TargetAdorner.Location);
+        }
+
+        [Fact]
+        public void SpeechBubbleTail_StaysOnTheTargetWhenResized_MovesWhenSnapped()
+        {
+            using var surface = new Surface(new Bitmap(400, 400));
+            var bubble = AddBubble(surface);
+
+            bubble.ApplyBounds(new NativeRectFloat(90, 90, 90, 50));
+            Assert.Equal(new NativePoint(150, 200), bubble.TargetAdorner.Location);
+
+            bubble.SnapToEdge(Direction.LEFT, new Size(400, 400));
+            Assert.Equal(new NativePoint(60, 200), bubble.TargetAdorner.Location);
+        }
+
+        [Fact]
+        public void SpeechBubbleTail_DragOfTheTipIsUndoable()
+        {
+            using var surface = new Surface(new Bitmap(400, 400));
+            var bubble = AddBubble(surface);
+
+            bubble.TargetAdorner.MouseDown(null, new MouseEventArgs(MouseButtons.Left, 1, 150, 200, 0));
+            bubble.TargetAdorner.MouseMove(null, new MouseEventArgs(MouseButtons.Left, 1, 200, 210, 0));
+            bubble.TargetAdorner.MouseMove(null, new MouseEventArgs(MouseButtons.Left, 1, 250, 220, 0));
+            Assert.Equal(new NativePoint(250, 220), bubble.TargetAdorner.Location);
+
+            surface.Undo();
+            Assert.Equal(new NativePoint(150, 200), bubble.TargetAdorner.Location);
+        }
+
+        [Fact]
+        public void SpeechBubble_OfAnySizeAndTarget_CanBeDrawn()
+        {
+            using var surface = new Surface(new Bitmap(100, 100));
+            var bubble = new SpeechbubbleContainer(surface) { Left = 50, Top = 50 };
+            surface.AddElement(bubble, false, false);
+            using var target = new Bitmap(100, 100);
+            using var graphics = Graphics.FromImage(target);
+            foreach (int width in new[] { -40, -1, 0, 1, 2, 7, 40 })
+            {
+                foreach (int height in new[] { -30, 0, 1, 2, 7, 30 })
+                {
+                    bubble.Width = width;
+                    bubble.Height = height;
+                    for (int x = 0; x <= 100; x += 5)
+                    {
+                        for (int y = 0; y <= 100; y += 5)
+                        {
+                            bubble.SetTailLocation(x, y);
+                            using var outline = bubble.CreateOutline();
+                            // The round tip is up to 3 pixels to the side of the target
+                            Assert.DoesNotContain(outline.PathPoints, point => float.IsNaN(point.X) || float.IsNaN(point.Y)
+                                || point.X < -3 || point.X > 103 || point.Y < -3 || point.Y > 103);
+                            bubble.Draw(graphics, RenderMode.EXPORT);
+                            bubble.Contains(x, y);
+                        }
+                    }
+                }
             }
         }
     }

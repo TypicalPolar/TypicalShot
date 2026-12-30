@@ -242,8 +242,6 @@ namespace Greenshot.Tests.ImageSharpDrawing
             AssertSame(expected, actual);
         }
 
-        // The editor draws the tail as its own shape over the box: its shadow shows inside a box without fill, and with a line thickness of 0 its
-        // line is drawn one pixel wide while the box has none. Here the bubble is one shape, so these cases are compared by the tests below.
         [Theory]
         [InlineData(2, true, true, 100, 80)]
         [InlineData(1, true, false, 10, 85)]
@@ -281,11 +279,11 @@ namespace Greenshot.Tests.ImageSharpDrawing
             var pixels = Sharp(image => SpeechBubbles.Bubble(image, ImageValues.Srgb, new Rectangle(25, 15, 60, 35), new SixLabors.ImageSharp.Point(110, 5), 4,
                 Rgba(Red), new Rgba32(0, 0, 0, 0), true));
 
-            // Inside the box, away from its line and shadow: no shadow of the tail
+            // Inside the box, away from its line, round corners and shadow: no shadow of the tail
             var drawn = new List<string>();
             for (int y = 25; y < 44; y++)
             {
-                for (int x = 34; x < 78; x++)
+                for (int x = 36; x < 78; x++)
                 {
                     if (pixels[y * Width + x].A > 0)
                     {
@@ -344,6 +342,84 @@ namespace Greenshot.Tests.ImageSharpDrawing
             // The glyph of the number differs a little
             AssertSame(expected, actual, 0.06);
         }
+
+        /// <summary>
+        /// The text box in which the text is edited is drawn by Windows with ClearType, the finished text must look the same
+        /// </summary>
+        [Theory]
+        [InlineData("Tahoma", 11, false)]
+        [InlineData("Tahoma", 20, false)]
+        [InlineData("Tahoma", 20, true)]
+        [InlineData("Arial", 16, true)]
+        public void Text_IsDrawnWithClearType_AsWhileEditing(string family, float size, bool bubble)
+        {
+            using var picture = new Bitmap(120, 40, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var graphics = Graphics.FromImage(picture))
+            {
+                graphics.Clear(Color.White);
+            }
+
+            using var surface = WinFormsContextGuard.CreateWithoutContext(() => new Surface(new Capture(new Bitmap(picture))));
+            var element = TextElement(surface, family, size, bubble, Color.Blue);
+            using var actual = new Bitmap(picture);
+            using (var graphics = Graphics.FromImage(actual))
+            {
+                element.Draw(graphics, RenderMode.EXPORT);
+            }
+
+            using var expected = new Bitmap(picture);
+            using (var graphics = Graphics.FromImage(expected))
+            {
+                graphics.CompositingQuality = System.Drawing.Drawing2D.CompositingQuality.HighQuality;
+                graphics.TextRenderingHint = System.Drawing.Text.TextRenderingHint.ClearTypeGridFit;
+                TextContainer.DrawText(graphics, new Dapplo.Windows.Common.Structs.NativeRect(0, 0, 120, 40), 0, Color.Blue, false, element.StringFormat, element.Text, element.Font);
+            }
+
+            // The colored edges of ClearType: with other smoothing red and green are the same in blue letters on white
+            Assert.Contains(Pixels(actual), pixel => pixel.R != pixel.G);
+            Assert.Equal(Pixels(expected), Pixels(actual));
+        }
+
+        /// <summary>
+        /// ClearType on transparent pixels leaves black edges
+        /// </summary>
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void Text_OnATransparentPicture_HasNoBlackEdges(bool bubble)
+        {
+            using var surface = CreateSurface();
+            var element = TextElement(surface, "Tahoma", 16, bubble, Color.White);
+            using var bitmap = new Bitmap(120, 40, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+            using (var graphics = Graphics.FromImage(bitmap))
+            {
+                element.Draw(graphics, RenderMode.EXPORT);
+            }
+
+            var ink = Pixels(bitmap).Where(pixel => pixel.A > 20).ToList();
+            Assert.NotEmpty(ink);
+            Assert.All(ink, pixel => Assert.True(pixel.R > 200 && pixel.G > 200 && pixel.B > 200, $"{pixel} is dark"));
+        }
+
+        private static TextContainer TextElement(Surface surface, string family, float size, bool bubble, Color color)
+        {
+            TextContainer element = bubble ? new SpeechbubbleContainer(surface) : new TextContainer(surface);
+            element.Left = 0;
+            element.Top = 0;
+            element.Width = 120;
+            element.Height = 40;
+            element.SetFieldValue(FieldType.FONT_FAMILY, family);
+            element.SetFieldValue(FieldType.FONT_SIZE, size);
+            element.SetFieldValue(FieldType.LINE_COLOR, color);
+            element.SetFieldValue(FieldType.LINE_THICKNESS, 0);
+            element.SetFieldValue(FieldType.FILL_COLOR, Color.Transparent);
+            element.SetFieldValue(FieldType.SHADOW, false);
+            element.Text = "fdgfd CS";
+            return element;
+        }
+
+        private static List<Color> Pixels(Bitmap bitmap) => Enumerable.Range(0, bitmap.Width * bitmap.Height)
+            .Select(index => bitmap.GetPixel(index % bitmap.Width, index / bitmap.Width)).ToList();
 
         [Theory]
         [InlineData(StringAlignment.Near, StringAlignment.Near)]
